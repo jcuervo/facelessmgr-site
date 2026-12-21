@@ -1,0 +1,22 @@
+export const links = {
+  signIn: 'https://app.facelessmgr.com/login',
+  privacy: 'https://app.facelessmgr.com/privacy',
+  email: 'contact@facelessmgr.com',
+};
+
+const waitlistBody = [
+  'Your channel(s):',
+  'Platforms (YouTube, Facebook):',
+  'Roughly how many videos a month:',
+  'What you would want it to do:',
+  '',
+].join('\n');
+
+export const waitlistHref =
+  `mailto:${links.email}?subject=${encodeURIComponent('Faceless Manager waitlist')}&body=${encodeURIComponent(waitlistBody)}`;
+
+/** The date FEATURES.md was copied from; shown on the Features page and in the footer. */
+export const asOf = { iso: '2026-12-21', text: '21 December 2026' };
+
+/** Byline: name and link still to come from the owner. Until then a marked placeholder. */
+export const byline: { name: string | null; href: string | null } = { name: null, href: null };

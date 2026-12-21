@@ -1,0 +1,19 @@
+---
+import Sample from './Sample.astro';
+const rows = [
+  { where: 'YouTube', kind: 'Long-form', when: 'Thu 18 Dec · 15:00' },
+  { where: 'Facebook Page', kind: 'Reel · 58 s', when: 'Thu 18 Dec · 16:30' },
+  { where: 'YouTube', kind: 'Short', when: 'Fri 19 Dec · 09:00' },
+];
+---
+<Sample name="Releases · The lighthouse that moved inland" caption="three approved releases uploaded to YouTube and Facebook and scheduled for their times.">
+  <ul class="divide-y divide-line">
+    {rows.map((r) => (
+      <li class="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-4 py-3">
+        <span><span class="font-semibold text-ink">{r.where}</span> <span class="text-muted">· {r.kind}</span></span>
+        <span class="chip chip-ok row-span-2">Scheduled</span>
+        <span class="tnum text-muted">{r.when}</span>
+      </li>
+    ))}
+  </ul>
+</Sample>

@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T14:00:04.359732+00:00",
+  "title": "Design System: Faceless Manager (site)",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Studio Slate",
+        "canonical": "#f5f7fb",
+        "dark": "#0f1623",
+        "tonalRamp": [
+          "#0f1623",
+          "#141d2b",
+          "#1a2332",
+          "#2b3545",
+          "#6c788b",
+          "#858e9c",
+          "#e2e5ea",
+          "#f5f7fb"
+        ]
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Studio Slate (dark)",
+        "canonical": "#0f1623"
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#ffffff",
+        "dark": "#1a2332"
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Card White (dark)",
+        "canonical": "#1a2332"
+      },
+      "sunken": {
+        "role": "neutral",
+        "displayName": "Recess",
+        "canonical": "#f5f6f9",
+        "dark": "#141d2b"
+      },
+      "sunken-dark": {
+        "role": "neutral",
+        "displayName": "Recess (dark)",
+        "canonical": "#141d2b"
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#e2e5ea",
+        "dark": "#2b3545"
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Rule (dark)",
+        "canonical": "#2b3545"
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "#858e9c",
+        "dark": "#6c788b"
+      },
+      "line-strong-dark": {
+        "role": "neutral",
+        "displayName": "Control Edge (dark)",
+        "canonical": "#6c788b"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1e2633",
+        "dark": "#e6ebf2"
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#e6ebf2"
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Body",
+        "canonical": "#3b4554",
+        "dark": "#c9d2de"
+      },
+      "body-dark": {
+        "role": "neutral",
+        "displayName": "Body (dark)",
+        "canonical": "#c9d2de"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#5d6878",
+        "dark": "#a3adbc"
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Muted (dark)",
+        "canonical": "#a3adbc"
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Tally Teal",
+        "canonical": "#0f7d68",
+        "dark": "#1abb9c",
+        "tonalRamp": [
+          "#06342c",
+          "#0a4f42",
+          "#0b6655",
+          "#0f7d68",
+          "#1abb9c",
+          "#3fd0b4",
+          "#a6e6d8",
+          "#e3f4f0"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Tally Teal (dark)",
+        "canonical": "#1abb9c"
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Tally Teal Hover",
+        "canonical": "#0b6655",
+        "dark": "#3fd0b4"
+      },
+      "accent-hover-dark": {
+        "role": "primary",
+        "displayName": "Tally Teal Hover (dark)",
+        "canonical": "#3fd0b4"
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "On Teal",
+        "canonical": "#ffffff",
+        "dark": "#0f1623"
+      },
+      "on-accent-dark": {
+        "role": "primary",
+        "displayName": "On Teal (dark)",
+        "canonical": "#0f1623"
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "On-Air Wash",
+        "canonical": "#e3f4f0",
+        "dark": "#1a3a41"
+      },
+      "accent-soft-dark": {
+        "role": "primary",
+        "displayName": "On-Air Wash (dark)",
+        "canonical": "#1a3a41"
+      },
+      "amber": {
+        "role": "tertiary",
+        "displayName": "Waiting Amber",
+        "canonical": "#a14a08",
+        "dark": "#f5b544",
+        "tonalRamp": [
+          "#3a1a03",
+          "#5e2b05",
+          "#a14a08",
+          "#c9670f",
+          "#f5b544",
+          "#f8cd7f",
+          "#fbe3b8",
+          "#fdf3e1"
+        ]
+      },
+      "amber-dark": {
+        "role": "tertiary",
+        "displayName": "Waiting Amber (dark)",
+        "canonical": "#f5b544"
+      },
+      "amber-soft": {
+        "role": "tertiary",
+        "displayName": "Amber Ground",
+        "canonical": "#fdf3e1",
+        "dark": "#3a3223"
+      },
+      "amber-soft-dark": {
+        "role": "tertiary",
+        "displayName": "Amber Ground (dark)",
+        "canonical": "#3a3223"
+      },
+      "red": {
+        "role": "tertiary",
+        "displayName": "Missed Red",
+        "canonical": "#bb2828",
+        "dark": "#f98a8a",
+        "tonalRamp": [
+          "#3d0d0d",
+          "#6b1717",
+          "#bb2828",
+          "#d94848",
+          "#f98a8a",
+          "#fbb0b0",
+          "#fdd4d4",
+          "#fcecec"
+        ]
+      },
+      "red-dark": {
+        "role": "tertiary",
+        "displayName": "Missed Red (dark)",
+        "canonical": "#f98a8a"
+      },
+      "red-soft": {
+        "role": "tertiary",
+        "displayName": "Red Ground",
+        "canonical": "#fcecec",
+        "dark": "#3d2833"
+      },
+      "red-soft-dark": {
+        "role": "tertiary",
+        "displayName": "Red Ground (dark)",
+        "canonical": "#3d2833"
+      },
+      "blue": {
+        "role": "tertiary",
+        "displayName": "Hand Blue",
+        "canonical": "#0560b6",
+        "dark": "#6cb4f0",
+        "tonalRamp": [
+          "#04243f",
+          "#043f75",
+          "#0560b6",
+          "#2b82d1",
+          "#6cb4f0",
+          "#9ccdf5",
+          "#c9e2f9",
+          "#e8f1fb"
+        ]
+      },
+      "blue-dark": {
+        "role": "tertiary",
+        "displayName": "Hand Blue (dark)",
+        "canonical": "#6cb4f0"
+      },
+      "blue-soft": {
+        "role": "tertiary",
+        "displayName": "Blue Ground",
+        "canonical": "#e8f1fb",
+        "dark": "#1b3350"
+      },
+      "blue-soft-dark": {
+        "role": "tertiary",
+        "displayName": "Blue Ground (dark)",
+        "canonical": "#1b3350"
+      },
+      "disc": {
+        "role": "neutral",
+        "displayName": "Logo Disc",
+        "canonical": "#ffffff",
+        "dark": "#e6ebf2"
+      },
+      "disc-dark": {
+        "role": "neutral",
+        "displayName": "Logo Disc (dark)",
+        "canonical": "#e6ebf2"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "One h1 per page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2 on Home and the waitlist close."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3; larger where it heads a Read-page section or the Approve step."
+      },
+      "timecode": {
+        "displayName": "Timecode",
+        "purpose": "Rundown and step-slot times, tabular figures."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The paragraph under a display heading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Status chips and the rundown header line."
+      },
+      "sample-tag": {
+        "displayName": "Sample tag",
+        "purpose": "The Sample mark on drawn screens and the rundown."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sample-lift",
+        "value": "0 18px 40px -24px rgb(15 22 35 / 0.35)",
+        "purpose": "Under drawn product samples only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Button colour transitions (0.2s) and the rundown's chip swap (0.45s) and live-row wash (0.6s)."
+      },
+      {
+        "name": "rundown-play",
+        "value": "Needs you to Approved at 1.2s, Approved to Published at 2.4s; chips cross-fade with a 4px vertical shift",
+        "purpose": "Plays once on load; final state shown at once under prefers-reduced-motion."
+      },
+      {
+        "name": "tally-blink",
+        "value": "opacity 1 to 0.25, 1.2s ease-in-out, 4 alternations",
+        "purpose": "The rundown header's tally dot; off under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Join the waitlist; the only solid teal button.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Join the waitlist</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.25rem;padding:0 1.5rem;border-radius:6px;font:600 1.0625rem Inter,ui-sans-serif,sans-serif;text-decoration:none;transition:background-color .2s cubic-bezier(0.16,1,0.3,1),border-color .2s cubic-bezier(0.16,1,0.3,1),color .2s}.ds-btn-primary{background:var(--c-accent,#0f7d68);color:var(--c-on-accent,#fff)}.ds-btn-primary:hover{background:var(--c-accent-hover,#0b6655)}.ds-btn:focus-visible{outline:3px solid var(--c-accent,#0f7d68);outline-offset:3px}.ds-btn:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outline button beside the primary.",
+      "html": "<a class=\"ds-btn ds-btn-secondary\" href=\"#\">See every feature</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.25rem;padding:0 1.5rem;border-radius:6px;font:600 1.0625rem Inter,ui-sans-serif,sans-serif;text-decoration:none;transition:border-color .2s cubic-bezier(0.16,1,0.3,1),background-color .2s}.ds-btn-secondary{border:1px solid var(--c-line-strong,#858e9c);color:var(--c-ink,#1e2633);background:transparent}.ds-btn-secondary:hover{border-color:var(--c-ink,#1e2633);background:var(--c-surface,#fff)}.ds-btn:focus-visible{outline:3px solid var(--c-accent,#0f7d68);outline-offset:3px}.ds-btn:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Status Chips",
+      "kind": "chip",
+      "refersTo": "chip-approved",
+      "description": "Worded state chips; colour is never the only signal.",
+      "html": "<span class=\"ds-chip ds-on\">Published</span> <span class=\"ds-chip ds-ok\">Approved</span> <span class=\"ds-chip ds-wait\">Needs you</span> <span class=\"ds-chip ds-miss\">Missed · not sent</span> <span class=\"ds-chip ds-hand\">By hand</span> <span class=\"ds-chip ds-muted\">Built</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;border-radius:4px;padding:.4rem .65rem;font:700 .8125rem/1 Inter,ui-sans-serif,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor}.ds-on{background:var(--c-accent,#0f7d68);border-color:var(--c-accent,#0f7d68);color:var(--c-on-accent,#fff)}.ds-ok{color:var(--c-accent,#0f7d68)}.ds-wait{color:var(--c-amber,#a14a08);background:var(--c-amber-soft,#fdf3e1)}.ds-miss{color:var(--c-red,#bb2828);background:var(--c-red-soft,#fcecec)}.ds-hand{color:var(--c-blue,#0560b6);background:var(--c-blue-soft,#e8f1fb)}.ds-muted{color:var(--c-muted,#5d6878)}"
+    },
+    {
+      "name": "Running Order",
+      "kind": "custom",
+      "refersTo": "rundown-row-live",
+      "description": "Signature rundown: timecode, title and channel, worded status; the live row on the on-air wash.",
+      "html": "<figure class=\"ds-frame ds-rundown\"><div class=\"ds-rh\"><p><span class=\"ds-tally\"></span>Running order · Thu 18 Dec</p><span class=\"ds-tag\">Sample</span></div><ol><li class=\"ds-live\"><span class=\"ds-tc\">15:00</span><span><b>The lighthouse that moved inland</b><small>Lantern Atlas · YouTube</small></span><span class=\"ds-chip ds-on\">Published</span></li><li><span class=\"ds-tc\">19:30</span><span><b>Why the bridge sang</b><small>Lantern Atlas · YouTube Short</small></span><span class=\"ds-chip ds-miss\">Missed · not sent</span></li></ol></figure>",
+      "css": ".ds-frame{background:var(--c-surface,#fff);border:1px solid var(--c-line,#e2e5ea);border-radius:8px;overflow:hidden;margin:0;font-family:Inter,ui-sans-serif,sans-serif}.ds-rh{display:flex;justify-content:space-between;align-items:center;padding:.875rem 1.5rem;border-bottom:1px solid var(--c-line,#e2e5ea)}.ds-rh p{margin:0;display:flex;align-items:center;gap:.625rem;font:700 .8125rem Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted,#5d6878)}.ds-tally{width:10px;height:10px;border-radius:50%;background:var(--c-accent,#0f7d68)}.ds-tag{font:700 .75rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c-muted,#5d6878)}.ds-rundown ol{list-style:none;margin:0;padding:0}.ds-rundown li{display:grid;grid-template-columns:5.5rem 1fr auto;align-items:center;gap:1rem;padding:1rem 1.5rem;border-top:1px solid var(--c-line,#e2e5ea)}.ds-rundown li:first-child{border-top:0}.ds-live{background:var(--c-accent-soft,#e3f4f0)}.ds-tc{font:700 1.5rem 'Schibsted Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--c-ink,#1e2633)}.ds-rundown b{display:block;font-weight:600;color:var(--c-ink,#1e2633)}.ds-rundown small{display:block;font-size:.875rem;color:var(--c-muted,#5d6878)}.ds-chip{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;border-radius:4px;padding:.4rem .65rem;font:700 .8125rem/1 Inter,ui-sans-serif,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor}.ds-on{background:var(--c-accent,#0f7d68);border-color:var(--c-accent,#0f7d68);color:var(--c-on-accent,#fff)}.ds-miss{color:var(--c-red,#bb2828);background:var(--c-red-soft,#fcecec)}"
+    },
+    {
+      "name": "Step Slot",
+      "kind": "custom",
+      "description": "The 15:00 slot carried through the steps, chips joined by an SVG arrow.",
+      "html": "<div class=\"ds-slot\"><span class=\"ds-tc\">15:00</span><span class=\"ds-chip ds-wait\">Needs you</span><svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"transform:rotate(90deg);margin-left:.75rem;color:var(--c-muted,#5d6878)\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg><span class=\"ds-chip ds-ok\">Approved</span></div>",
+      "css": ".ds-slot{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem;width:9rem;padding-top:.75rem;border-top:2px solid var(--c-line-strong,#858e9c)}.ds-tc{font:700 1.5rem/1 'Schibsted Grotesk',Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--c-ink,#1e2633)}.ds-chip{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;border-radius:4px;padding:.4rem .65rem;font:700 .8125rem/1 Inter,ui-sans-serif,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor}.ds-wait{color:var(--c-amber,#a14a08);background:var(--c-amber-soft,#fdf3e1)}.ds-ok{color:var(--c-accent,#0f7d68)}"
+    },
+    {
+      "name": "Drawn Sample Frame",
+      "kind": "card",
+      "refersTo": "frame",
+      "description": "Frame for a code-drawn app screen, tagged Sample, the only shadowed element.",
+      "html": "<figure class=\"ds-sample\"><div class=\"ds-sbar\"><span>Releases · The lighthouse that moved inland</span><span class=\"ds-tag\">Sample</span></div><div class=\"ds-sbody\">YouTube · Long-form · Thu 18 Dec · 15:00</div></figure>",
+      "css": ".ds-sample{margin:0;background:var(--c-surface,#fff);border:1px solid var(--c-line,#e2e5ea);border-radius:8px;overflow:hidden;box-shadow:0 18px 40px -24px rgb(15 22 35/.35);font-family:Inter,sans-serif}.ds-sbar{display:flex;justify-content:space-between;padding:.625rem 1rem;background:var(--c-sunken,#f5f6f9);border-bottom:1px solid var(--c-line,#e2e5ea);font:600 .8125rem Inter,sans-serif;color:var(--c-muted,#5d6878)}.ds-tag{font:700 .75rem Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase}.ds-sbody{padding:.75rem 1rem;font-size:.875rem;line-height:1.45;color:var(--c-ink,#1e2633)}"
+    },
+    {
+      "name": "Row List",
+      "kind": "card",
+      "refersTo": "frame",
+      "description": "Default container on Read pages: rows divided by rules, worded state on the right.",
+      "html": "<ul class=\"ds-list\"><li><span>Upload from Drive to YouTube, scheduled for the release time.</span><span class=\"ds-chip ds-ok\">In use</span></li><li><span>Reels with a cover on a Facebook Page.</span><span class=\"ds-chip ds-muted\">Built</span></li></ul>",
+      "css": ".ds-list{list-style:none;margin:0;padding:0;background:var(--c-surface,#fff);border:1px solid var(--c-line,#e2e5ea);border-radius:8px;font-family:Inter,sans-serif}.ds-list li{display:flex;justify-content:space-between;gap:1.5rem;padding:1rem 1.5rem;border-top:1px solid var(--c-line,#e2e5ea);color:var(--c-ink,#1e2633)}.ds-list li:first-child{border-top:0}.ds-chip{display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;border-radius:4px;padding:.4rem .65rem;font:700 .8125rem/1 Inter,ui-sans-serif,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid currentColor}.ds-ok{color:var(--c-accent,#0f7d68)}.ds-muted{color:var(--c-muted,#5d6878)}"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "description": "Logo disc and Schibsted wordmark, muted Inter links.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-disc\"></span>Faceless Manager</a><nav><a href=\"#\" aria-current=\"page\">Features</a><a href=\"#\">How it's built</a><a href=\"#\">Sign in</a></nav></header>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:2rem;padding:1rem 2.5rem;border-bottom:1px solid var(--c-line,#e2e5ea);font-family:Inter,sans-serif}.ds-brand{margin-right:auto;display:flex;align-items:center;gap:.75rem;font:900 1.375rem 'Schibsted Grotesk',Inter,sans-serif;letter-spacing:-.01em;color:var(--c-ink,#1e2633);text-decoration:none}.ds-disc{width:40px;height:40px;border-radius:50%;background:var(--c-disc,#fff);box-shadow:0 0 0 1px var(--c-line,#e2e5ea)}.ds-nav nav{display:flex;gap:2rem}.ds-nav nav a{color:var(--c-muted,#5d6878);text-decoration:none;border-radius:2px}.ds-nav nav a:hover{color:var(--c-ink,#1e2633);text-decoration:underline}.ds-nav nav a[aria-current]{color:var(--c-ink,#1e2633);font-weight:600}.ds-nav a:focus-visible{outline:3px solid var(--c-accent,#0f7d68);outline-offset:3px}.ds-nav nav a:active{color:var(--c-accent,#0f7d68)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Running Order",
+    "overview": "**Creative North Star: \"The Running Order\"**\n\nThe site is set like a broadcast rundown: every release has a slot, a time and a status, and nothing airs until it is cleared. Pages are built from rows, not cards: thin rules between items, a tabular timecode at the left, a status chip that always says its state in a word at the right. The app's slate is the studio ground, brand teal is the on-air tally, and amber and red are kept for what waits on a person and what was missed.\n\nHome persuades; Features and How it's built read. They share one system and differ only in volume: Home gives a signature step (Approve) a teal-ruled band and shows drawn product samples, while the Read pages are lists of rows with a sticky section index. Product screens are drawn in code with made-up channels and carry a \"Sample\" tag until real screens exist.\n\nThe world refuses the category's split hero with a screenshot in a browser frame, icon cards, gradients and glow. Light and dark follow the system setting; there is no toggle.",
+    "keyCharacteristics": [
+      "Rows divided by 1px rules inside an 8px-radius frame, not floating cards.",
+      "Tabular timecodes in Schibsted Grotesk Bold as the left column of every schedule.",
+      "Uppercase status chips with a 1px border in their own colour, always carrying a word.",
+      "One teal tally: the solid fill belongs to the primary action and the Published state.",
+      "Flat surfaces; the only shadow sits under drawn product samples."
+    ],
+    "rules": [
+      {
+        "name": "The Tally Rule",
+        "body": "Teal is the on-air light, not decoration: it marks the one action to take, a state that is cleared, or the item that is live. A solid teal fill appears only on the primary button and the Published chip (and the Approve button inside the drawn episode sample).",
+        "section": "colors"
+      },
+      {
+        "name": "The Lamp Rule",
+        "body": "Amber means a person is needed; red means it was missed or broke; blue means it stays by hand. None of them appears without that meaning and a word beside it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Schibsted Grotesk speaks only in headings, the wordmark and timecodes; everything a visitor reads or clicks is Inter.",
+        "section": "typography"
+      },
+      {
+        "name": "The No Glow Rule",
+        "body": "No gradients, glows or blurred backgrounds anywhere; the tally dot blinks, it does not glow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** set every schedule as rows with a tabular timecode at the left and a worded status chip at the right.",
+      "**Do** keep the solid teal fill (#0f7d68 / #1abb9c) for the primary button and the Published state.",
+      "**Do** give every chip a word; colour is a second signal, never the only one.",
+      "**Do** mark every drawn product screen with the \"Sample\" tag and made-up channels, and say so in its caption.",
+      "**Do** use Schibsted Grotesk only for headings, the wordmark and timecodes; Inter for everything else.",
+      "**Do** keep radii to 4px (chips), 6px (controls) and 8px (frames).",
+      "**Do** ship light and dark together from the system setting, and a static final state under reduced motion."
+    ],
+    "donts": [
+      "**Don't** use a split hero with a screenshot in a browser frame, or rows of icon cards.",
+      "**Don't** use gradients, glows or shadows beyond sample-lift.",
+      "**Don't** use amber, red or blue without their meanings (needs you, missed or broken, by hand).",
+      "**Don't** put uppercase labels or eyebrows above headings; uppercase labels belong only to chips, the Sample tag and the rundown header line.",
+      "**Don't** use text glyphs as icons; icons are stroked 24px SVGs at 1.75 weight.",
+      "**Don't** show real channel names, figures or screens."
+    ]
+  }
+}

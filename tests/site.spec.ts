@@ -1,0 +1,60 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const pages = [
+  { path: '/', h1: /Nothing goes public until you approve/ },
+  { path: '/features', h1: /What Faceless Manager does today/ },
+  { path: '/how-its-built', h1: /How it's built/ },
+];
+
+for (const p of pages) {
+  test.describe(p.path, () => {
+    test('loads with its heading, nav and footer', async ({ page }) => {
+      const res = await page.goto(p.path);
+      expect(res?.status()).toBe(200);
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(p.h1);
+      await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
+      const footer = page.getByRole('contentinfo');
+      await expect(footer.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', 'https://app.facelessmgr.com/privacy');
+      await expect(footer.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', 'https://app.facelessmgr.com/login');
+    });
+
+    test('has no WCAG 2.2 AA violations', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(p.path);
+      const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
+      expect(results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
+    });
+
+    test('matches its screenshot', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.goto(p.path);
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page).toHaveScreenshot({ fullPage: true });
+    });
+  });
+}
+
+test('internal links resolve', async ({ page, request }) => {
+  const seen = new Set<string>();
+  for (const p of pages) {
+    await page.goto(p.path);
+    const hrefs = await page.$$eval('a[href^="/"]', (as) => as.map((a) => (a as HTMLAnchorElement).getAttribute('href')!));
+    for (const h of hrefs) seen.add(h.split('#')[0] || '/');
+  }
+  for (const h of seen) expect((await request.get(h)).status(), h).toBe(200);
+});
+
+test('waitlist button opens a pre-filled e-mail', async ({ page }) => {
+  await page.goto('/');
+  const href = await page.getByRole('link', { name: 'Join the waitlist' }).first().getAttribute('href');
+  expect(href).toMatch(/^mailto:contact@facelessmgr\.com\?subject=Faceless%20Manager%20waitlist&body=/);
+  expect(decodeURIComponent(href!.split('body=')[1])).toContain('Roughly how many videos a month:');
+});
+
+test('the running order ends on Published, Approved and Missed', async ({ page }) => {
+  await page.goto('/');
+  const rundown = page.getByRole('figure', { name: /Sample running order/ });
+  await expect(rundown.getByText('Missed · not sent')).toBeVisible();
+  await expect(rundown.getByText('Published', { exact: true })).toBeVisible({ timeout: 5000 });
+});

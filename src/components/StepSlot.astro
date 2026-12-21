@@ -1,0 +1,14 @@
+---
+/** The hero's 15:00 lighthouse release, carried through the steps as a rundown slot whose status advances. */
+import Icon from './Icon.astro';
+interface Props { chips: { cls: string; text: string }[] }
+const { chips } = Astro.props;
+const spoken = `The 15:00 release: ${chips.map((c) => c.text.toLowerCase()).join(', then ')}.`;
+---
+<div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-line py-3 lg:flex-col lg:items-start lg:gap-2 lg:border-y-0 lg:border-t-2 lg:border-t-line-strong lg:pt-3 lg:pb-0">
+  <p class="sr-only">{spoken}</p>
+  <span class="tnum font-display text-[1.5rem] leading-none font-bold text-ink" aria-hidden="true">15:00</span>
+  <span class="flex flex-wrap items-center gap-1.5 lg:flex-col lg:items-start" aria-hidden="true">
+    {chips.map((c, i) => <>{i > 0 && <Icon name="arrow" class="size-4 text-muted lg:ml-3 lg:rotate-90" />}<span class={`chip ${c.cls}`}>{c.text}</span></>)}
+  </span>
+</div>
