@@ -55,7 +55,8 @@
 - Waitlist mailto button; no client JS unless needed.
 - Set up Playwright: smoke, axe and visual tests.
 - Verify in browser; `critique`, `audit` (WCAG 2.2 AA), `polish`.
-- [x] Built 2026-12-21: Astro 6.4.8 (7.x needs Node ≥22.23; machine has 22.13.1) + Tailwind 4.3.5; Home, Features (46 rows, `src/data/features.ts`), How it's built; fonts self-hosted; new logo. Playwright: 48 checks (smoke, links, mailto, rundown, axe WCAG 2.2 AA, screenshots) in desktop/phone × light/dark, all pass. Impeccable finish review: **ship** after two fix rounds (scope: the fixes, not a second whole-site review). DESIGN.md written from the build. Open: real demo-mode screens; Linux screenshot baselines for CI (M5).
+- [x] Built 2026-12-21: Astro 6.4.8 (7.x needs Node ≥22.23; machine has 22.13.1) + Tailwind 4.3.5; Home, Features (46 rows, `src/data/features.ts`), How it's built; fonts self-hosted; new logo. Playwright: 48 checks (smoke, links, mailto, rundown, axe WCAG 2.2 AA, screenshots) in desktop/phone × light/dark, all pass. Impeccable finish review: **ship** after two fix rounds (scope: the fixes, not a second whole-site review). DESIGN.md written from the build. Open: Linux screenshot baselines for CI (M5).
+- [x] Real app screens 2026-12-21: five screens (episodes, the all-channels calendar week, episode, schedule, and the whole Overview window with its menu) captured from the app's local demo kit (`FacelessManager` branch `feat/demo-data`, `demo/`: made-up Lantern Atlas and Tidewater Stories, local `faceless_manager_demo` database, offline, fresh secrets) by `scripts/capture-app-screens.mjs`, desktop and phone × light and dark. Home's steps now stack text over a full-width screen. Drawn samples removed. 56 checks pass.
 
 ## Milestone 5 — Launch (Sprint 5, each step needs your OK)
 - [x] GitHub repo `jcuervo/facelessmgr-site` (public), `main` pushed 2026-12-21; BRIEF.md kept out of git.
@@ -64,4 +65,4 @@
 - Check e-mail still routes; link privacy page for Google verification.
 
 ## Milestone 6 — Later
-- Real screenshots from app demo mode; recorded walkthrough; `document` DESIGN.md.
+- Recorded walkthrough (the app's demo kit can drive it); `document` DESIGN.md.

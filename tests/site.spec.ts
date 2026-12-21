@@ -1,5 +1,15 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
+
+/** Lazy images load before a full-page screenshot, and fonts are ready. */
+async function loadImages(page: Page) {
+  await page.evaluate(async () => {
+    for (const img of document.images) img.loading = 'eager';
+    await Promise.all([...document.images].map((img) => img.decode().catch(() => {})));
+    await document.fonts.ready;
+  });
+}
 
 const pages = [
   { path: '/', h1: /Nothing goes public until you approve/ },
@@ -29,7 +39,7 @@ for (const p of pages) {
     test('matches its screenshot', async ({ page }) => {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto(p.path);
-      await page.evaluate(() => document.fonts.ready);
+      await loadImages(page);
       await expect(page).toHaveScreenshot({ fullPage: true });
     });
   });
@@ -57,6 +67,20 @@ test('the running order ends on Published, Approved and Missed', async ({ page }
   const rundown = page.getByRole('figure', { name: /Sample running order/ });
   await expect(rundown.getByText('Missed · not sent')).toBeVisible();
   await expect(rundown.getByText('Published', { exact: true })).toBeVisible({ timeout: 5000 });
+});
+
+test('app screens load, in the variant for this device and scheme, with alt text', async ({ page, isMobile }) => {
+  await page.goto('/');
+  await loadImages(page);
+  const screens = page.locator('figure img[src^="/screens/"]');
+  await expect(screens).toHaveCount(5);
+  const scheme = await page.evaluate(() => (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  for (const img of await screens.all()) {
+    expect(await img.getAttribute('alt')).toMatch(/made-up/);
+    const { src, width } = await img.evaluate((i: HTMLImageElement) => ({ src: i.currentSrc, width: i.naturalWidth }));
+    expect(width, src).toBeGreaterThan(0);
+    expect(src).toContain(`-${isMobile ? 'phone' : 'desktop'}-${scheme}`);
+  }
 });
 
 test('byline links to the owner on LinkedIn', async ({ page }) => {

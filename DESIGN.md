@@ -166,7 +166,7 @@ components:
 
 The site is set like a broadcast rundown: every release has a slot, a time and a status, and nothing airs until it is cleared. Pages are built from rows, not cards: thin rules between items, a tabular timecode at the left, a status chip that always says its state in a word at the right. The app's slate is the studio ground, brand teal is the on-air tally, and amber and red are kept for what waits on a person and what was missed.
 
-Home persuades; Features and How it's built read. They share one system and differ only in volume: Home gives a signature step (Approve) a teal-ruled band and shows drawn product samples, while the Read pages are lists of rows with a sticky section index. Product screens are drawn in code with made-up channels and carry a "Sample" tag until real screens exist.
+Home persuades; Features and How it's built read. They share one system and differ only in volume: Home gives a signature step (Approve) a teal-ruled band and shows captured app screens, while the Read pages are lists of rows with a sticky section index. Product screens are captures of the app's local demo with made-up channels and carry a "Made-up data" tag.
 
 The world refuses the category's split hero with a screenshot in a browser frame, icon cards, gradients and glow. Light and dark follow the system setting; there is no toggle.
 
@@ -175,7 +175,7 @@ The world refuses the category's split hero with a screenshot in a browser frame
 - Tabular timecodes in Schibsted Grotesk Bold as the left column of every schedule.
 - Uppercase status chips with a 1px border in their own colour, always carrying a word.
 - One teal tally: the solid fill belongs to the primary action and the Published state.
-- Flat surfaces; the only shadow sits under drawn product samples.
+- Flat surfaces; the only shadow sits under app screens.
 
 ## Colors
 
@@ -183,17 +183,17 @@ A cool slate studio with one teal tally light and two warning lamps; every hue e
 
 ### Primary
 - **Tally Teal** (accent, #0f7d68 light / #1abb9c dark): the primary button, links inside running text, the Published chip fill, Approved and In use chip outlines, the tally dot in the rundown header, the accented words of the hero headline, focus rings and text selection. Hover deepens in light (#0b6655) and brightens in dark (#3fd0b4).
-- **On-Air Wash** (accent-soft, #e3f4f0 / #1a3a41): the ground of the live rundown row, the Approve step band (at 50%), calendar events and confirmation notes in samples.
+- **On-Air Wash** (accent-soft, #e3f4f0 / #1a3a41): the ground of the live rundown row, the Approve step band (at 50%), and the live rundown row.
 
 ### Tertiary
 - **Waiting Amber** (amber, #a14a08 / #f5b544, on amber-soft): Needs you only.
-- **Missed Red** (red, #bb2828 / #f98a8a, on red-soft): Missed, not sent, failed or disconnected; the Needs you badge in the sample menu.
+- **Missed Red** (red, #bb2828 / #f98a8a, on red-soft): Missed, not sent, failed or disconnected; the Missed chip beside the Approve step.
 - **Hand Blue** (blue, #0560b6 / #6cb4f0, on blue-soft): By hand items, steps the platforms give no way into. This differs from the app, where blue means approved; on the site, approved is teal.
 
 ### Neutral
 - **Studio Slate** (canvas, #f5f7fb / #0f1623): the page ground.
 - **Card White** (surface, #ffffff / #1a2332): frames, alternating full-width section bands, the waitlist panel.
-- **Recess** (sunken, #f5f6f9 / #141d2b): sample title bars and neutral field tags.
+- **Recess** (sunken, #f5f6f9 / #141d2b): screen title bars and neutral field tags.
 - **Rule** (line, #e2e5ea / #2b3545): every divider, frame border and section rule.
 - **Control Edge** (line-strong, #858e9c / #6c788b): the outline button, the step slot's top rule, diagram arrows.
 - **Ink** (ink, #1e2633 / #e6ebf2): headings, titles, timecodes.
@@ -202,7 +202,7 @@ A cool slate studio with one teal tally light and two warning lamps; every hue e
 - **Logo Disc** (disc, #ffffff / #e6ebf2): the circle behind the black logo figure, so it reads in dark.
 
 ### Named Rules
-**The Tally Rule.** Teal is the on-air light, not decoration: it marks the one action to take, a state that is cleared, or the item that is live. A solid teal fill appears only on the primary button and the Published chip (and the Approve button inside the drawn episode sample).
+**The Tally Rule.** Teal is the on-air light, not decoration: it marks the one action to take, a state that is cleared, or the item that is live. A solid teal fill appears only on the primary button and the Published chip (the app's own teal inside captured screens is the app's, not the site's).
 
 **The Lamp Rule.** Amber means a person is needed; red means it was missed or broke; blue means it stays by hand. None of them appears without that meaning and a word beside it.
 
@@ -219,26 +219,26 @@ A cool slate studio with one teal tally light and two warning lamps; every hue e
 - **Lede** (Inter 400, 1.125rem to 1.1875rem, 1.6, body colour): the paragraph under a display heading.
 - **Body** (Inter 400, 1rem, 1.6; 1.0625rem at 1.7 on How it's built, held to 64ch): running text, pretty wrap.
 - **Label** (Inter 700, 0.8125rem, +0.08em, uppercase): status chips and the rundown header line (+0.12em).
-- **Sample tag** (Inter 700, 0.75rem, +0.14em, uppercase, muted): the "Sample" mark on drawn screens and the rundown.
+- **Sample tag** (Inter 700, 0.75rem, +0.14em, uppercase, muted): the "Sample" mark on the rundown and "Made-up data" on app screens.
 
 **The Two Voices Rule.** Schibsted Grotesk speaks only in headings, the wordmark and timecodes; everything a visitor reads or clicks is Inter.
 
 ## Layout
 
-A centred container of 1328px with 20px gutters on phones and 40px from 640px. Sections run 80px top and bottom, 112px from 1024px, and alternate between the canvas and full-width surface bands bounded by 1px rules. The Home hero is a two-column grid (a column of at most 600px for the text, the rundown filling the rest) that stacks on phones with the rundown below. Steps are three columns from 1024px (a 9rem step slot, a 24rem text column, the sample); Approve breaks the pattern with its own two-column band. Read pages pair a 14rem sticky section index with the content. Breakpoints are Tailwind's defaults (640, 768, 1024px). Rows use 16px vertical and 20 to 24px horizontal padding.
+A centred container of 1328px with 20px gutters on phones and 40px from 640px. Sections run 80px top and bottom, 112px from 1024px, and alternate between the canvas and full-width surface bands bounded by 1px rules. The Home hero is a two-column grid (a column of at most 600px for the text, the rundown filling the rest) that stacks on phones with the rundown below. Steps are two columns from 1024px (a 9rem step slot, then the text at most 40rem wide over the app screen at most 1072px, so captures show close to 1:1); Approve keeps the same columns on its teal-ruled band. Needs you sets its heading beside its text and, below, the whole Overview window (menu included) across the container: the one screen that shows the app whole. Read pages pair a 14rem sticky section index with the content. Breakpoints are Tailwind's defaults (640, 768, 1024px). Rows use 16px vertical and 20 to 24px horizontal padding.
 
 ## Elevation & Depth
 
 Flat. Depth comes from tonal layering (canvas, surface, sunken) and 1px rules, never from shadow, with one exception.
 
 **Shadow Vocabulary**
-- **sample-lift** (`0 18px 40px -24px rgb(15 22 35 / 0.35)`): under drawn product samples only, so they read as screens placed on the page.
+- **sample-lift** (`0 18px 40px -24px rgb(15 22 35 / 0.35)`): under app screens only, so they read as screens placed on the page.
 
 **The No Glow Rule.** No gradients, glows or blurred backgrounds anywhere; the tally dot blinks, it does not glow.
 
 ## Shapes
 
-Small, even radii: 4px for chips, field tags and calendar events; 6px for buttons, nav links and small sample buttons; 8px for frames and the architecture diagram's nodes. Full circles only for the logo disc, the tally dot and the play button in the episode sample. Borders are 1px in line colour; emphasis uses 2px (the step slot's top rule in line-strong, the Approve band and the diagram's gate node in teal). A dashed border marks something absent or outside the app: the byline placeholder and the Calendar node.
+Small, even radii: 4px for chips, field tags and calendar events; 6px for buttons and nav links; 8px for frames and the architecture diagram's nodes. Full circles only for the logo disc, and the tally dot. Borders are 1px in line colour; emphasis uses 2px (the step slot's top rule in line-strong, the Approve band and the diagram's gate node in teal). A dashed border marks something absent or outside the app: the byline placeholder and the Calendar node.
 
 ## Components
 
@@ -260,8 +260,8 @@ The rundown slot carried through the steps: a 2px line-strong top rule (a 1px to
 ### Frame and row lists
 The default container: surface, 1px line border, 8px radius, clipped, rows divided by 1px rules. Features, By hand lists, the platform limits list and the chip legend all use it.
 
-### Drawn samples
-A frame with sample-lift, a sunken title bar (screen name in muted Inter Semibold 0.8125rem, Sample tag right) and a 0.875rem body. Contents use the site tokens; the Needs you sample alone mirrors the app's navy menu (#1a2332) in both modes. Each carries a screen-reader caption stating the data is made up.
+### App screens
+A frame with sample-lift and a sunken title bar (screen name in muted Inter Semibold 0.8125rem, truncated; "Made-up data" tag right) over a capture of the app: the whole Overview window, or one region cropped inside the app's own card border so the frame is the only border. Below 768px the page serves the app's own phone layout; above, the desktop capture; light or dark follows the visitor. Captures come from the app's local demo (made-up channels, offline) through scripts/capture-app-screens.mjs, and each alt text says the data is made up.
 
 ### Navigation
 A header row bounded below by a rule: the logo on a 40px disc with the wordmark in Schibsted 900 at 1.375rem, then Inter links in muted that turn ink and underline on hover; the current page is Semibold ink with `aria-current`. The footer repeats the wordmark, the byline and the as-of date, with links in muted.
@@ -272,7 +272,7 @@ A header row bounded below by a rule: the logo on a 40px disc with the wordmark 
 - **Do** set every schedule as rows with a tabular timecode at the left and a worded status chip at the right.
 - **Do** keep the solid teal fill (#0f7d68 / #1abb9c) for the primary button and the Published state.
 - **Do** give every chip a word; colour is a second signal, never the only one.
-- **Do** mark every drawn product screen with the "Sample" tag and made-up channels, and say so in its caption.
+- **Do** take every product screen from the app's demo with made-up channels, mark it "Made-up data", and say so in its alt text.
 - **Do** use Schibsted Grotesk only for headings, the wordmark and timecodes; Inter for everything else.
 - **Do** keep radii to 4px (chips), 6px (controls) and 8px (frames).
 - **Do** ship light and dark together from the system setting, and a static final state under reduced motion.

@@ -49,7 +49,10 @@ The tests cover page loads, internal links, the waitlist e-mail link, the runnin
 src/pages/        the three pages
 src/layouts/      shared head, header and footer
 src/components/   running order, step slots, icons
-src/components/samples/   app screens drawn in code (made-up data, marked "Sample")
+src/components/Screen.astro  an app screen: phone or desktop capture, light or dark
+src/data/screens.json     sizes of the captures (written by the capture script)
+public/screens/           the captures (WebP, 1x and 2x)
+scripts/capture-app-screens.mjs  takes them from the app's local demo
 src/data/         links, waitlist e-mail, byline, and the feature list
 src/styles/       design tokens (light and dark) and fonts
 tests/            Playwright tests and screenshot baselines
@@ -59,7 +62,7 @@ tests/            Playwright tests and screenshot baselines
 
 Every claim maps to a row in the app's feature list. `src/data/features.ts` is a hand copy of that list, and its date shows on the site. A feature that is only **Built** is never worded as proven, and it stays off the Home page.
 
-- The app screens are samples drawn in code, with made-up channels. They will be replaced by screenshots from the app's demo mode.
+- The app screens are real captures of the app running on this computer with made-up channels (its `demo/` kit: a local database, offline, nothing sent anywhere). Each is marked "Made-up data" and says so in its alt text. To retake them, start the demo in the app repo (`sh demo/run.sh`), then run `node scripts/capture-app-screens.mjs` here and `pnpm test:update`.
 - The site shows no testimonials, customer counts, prices or dates of future releases.
 
 More detail:

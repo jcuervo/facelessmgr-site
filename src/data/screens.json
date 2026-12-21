@@ -1,0 +1,52 @@
+{
+  "overview": {
+    "desktop": {
+      "width": 1360,
+      "height": 1160
+    },
+    "phone": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "episodes": {
+    "desktop": {
+      "width": 1070,
+      "height": 390
+    },
+    "phone": {
+      "width": 356,
+      "height": 760
+    }
+  },
+  "calendar": {
+    "desktop": {
+      "width": 1070,
+      "height": 388
+    },
+    "phone": {
+      "width": 356,
+      "height": 760
+    }
+  },
+  "episode": {
+    "desktop": {
+      "width": 1104,
+      "height": 303
+    },
+    "phone": {
+      "width": 390,
+      "height": 548
+    }
+  },
+  "schedule": {
+    "desktop": {
+      "width": 1070,
+      "height": 432
+    },
+    "phone": {
+      "width": 356,
+      "height": 700
+    }
+  }
+}
