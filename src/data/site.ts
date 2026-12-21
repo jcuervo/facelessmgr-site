@@ -18,5 +18,8 @@ export const waitlistHref =
 /** The date FEATURES.md was copied from; shown on the Features page and in the footer. */
 export const asOf = { iso: '2026-12-21', text: '21 December 2026' };
 
-/** Byline: name and link still to come from the owner. Until then a marked placeholder. */
-export const byline: { name: string | null; href: string | null } = { name: null, href: null };
+/** Byline: the owner's name and LinkedIn profile (owner, 2026-12-21). */
+export const byline: { name: string | null; href: string | null } = {
+  name: 'Richard Gonzales',
+  href: 'https://www.linkedin.com/in/chardgonzales/',
+};

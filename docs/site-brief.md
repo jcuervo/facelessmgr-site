@@ -62,4 +62,4 @@ _Confirmed by the owner, 2026-12-21. Product truth: `PRODUCT.md`. Claims: `docs/
 ## 7. Constraints and open decisions
 - Astro 6 + Tailwind v4, static; Tailwind Plus HTML components; WCAG 2.2 AA; Playwright tests.
 - Settled (owner, 2026-12-21): no "Not built" section; the by-hand wording, the channel description, the test count and the internals on How it's built are approved.
-- Open: the byline name and link; real screens (app demo mode).
+- Open: real screens (app demo mode). Byline settled: Richard Gonzales, LinkedIn (owner, 2026-12-21).

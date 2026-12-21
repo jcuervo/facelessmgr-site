@@ -46,4 +46,4 @@ Hold during and after upload; captions on YouTube; playlist; the hourly "went li
 - Hold, captions, the first comment and the Numbers pages are Built, not Seen.
 
 ## Open
-- Byline: the name as shown and its link.
+- ~~Byline~~ settled: Richard Gonzales, LinkedIn https://www.linkedin.com/in/chardgonzales/ (owner, 2026-12-21).

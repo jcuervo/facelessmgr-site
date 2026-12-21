@@ -49,7 +49,7 @@ The toolkit: mentioned as where episodes come from ("a push from the owner's own
 
 No promises about dates or prices.
 
-Undecided: the byline name and its link (LinkedIn or personal site). Until given, a clearly marked placeholder.
+Byline: Richard Gonzales, linking to https://www.linkedin.com/in/chardgonzales/ (owner, 2026-12-21).
 
 ## Brand Commitments
 

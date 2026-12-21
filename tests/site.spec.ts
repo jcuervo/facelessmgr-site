@@ -58,3 +58,13 @@ test('the running order ends on Published, Approved and Missed', async ({ page }
   await expect(rundown.getByText('Missed · not sent')).toBeVisible();
   await expect(rundown.getByText('Published', { exact: true })).toBeVisible({ timeout: 5000 });
 });
+
+test('byline links to the owner on LinkedIn', async ({ page }) => {
+  for (const path of ['/', '/how-its-built']) {
+    await page.goto(path);
+    const link = page.getByRole('contentinfo').getByRole('link', { name: 'Richard Gonzales' });
+    await expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/chardgonzales/');
+  }
+  await page.goto('/how-its-built');
+  await expect(page.getByRole('main').getByRole('link', { name: 'Richard Gonzales' }).first()).toBeVisible();
+});

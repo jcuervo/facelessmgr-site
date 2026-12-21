@@ -36,7 +36,7 @@
 - [x] Read app PRODUCT.md, DESIGN.md, README, logo/icon (read-only).
 - [x] impeccable `init`: PRODUCT.md written at the repo root.
 - [x] Content inventory: docs/content-inventory.md (can say / never say / sources).
-- [ ] Byline name and link (owner: decide later; placeholder until then).
+- [x] Byline: Richard Gonzales, LinkedIn https://www.linkedin.com/in/chardgonzales/ (owner, 2026-12-21).
 - [ ] Playwright spike: the e2e-plan skill's files aren't on this machine and it expects a ticket folder, so plan: write the Playwright test plan by hand in Milestone 4.
 
 ## Milestone 2 — Shape and copy (Sprint 2)
@@ -55,7 +55,7 @@
 - Waitlist mailto button; no client JS unless needed.
 - Set up Playwright: smoke, axe and visual tests.
 - Verify in browser; `critique`, `audit` (WCAG 2.2 AA), `polish`.
-- [x] Built 2026-12-21: Astro 6.4.8 (7.x needs Node ≥22.23; machine has 22.13.1) + Tailwind 4.3.5; Home, Features (46 rows, `src/data/features.ts`), How it's built; fonts self-hosted; new logo. Playwright: 48 checks (smoke, links, mailto, rundown, axe WCAG 2.2 AA, screenshots) in desktop/phone × light/dark, all pass. Impeccable finish review: **ship** after two fix rounds (scope: the fixes, not a second whole-site review). DESIGN.md written from the build. Open: byline name/link; real demo-mode screens; Linux screenshot baselines for CI (M5).
+- [x] Built 2026-12-21: Astro 6.4.8 (7.x needs Node ≥22.23; machine has 22.13.1) + Tailwind 4.3.5; Home, Features (46 rows, `src/data/features.ts`), How it's built; fonts self-hosted; new logo. Playwright: 48 checks (smoke, links, mailto, rundown, axe WCAG 2.2 AA, screenshots) in desktop/phone × light/dark, all pass. Impeccable finish review: **ship** after two fix rounds (scope: the fixes, not a second whole-site review). DESIGN.md written from the build. Open: real demo-mode screens; Linux screenshot baselines for CI (M5).
 
 ## Milestone 5 — Launch (Sprint 5, each step needs your OK)
 - [x] GitHub repo `jcuervo/facelessmgr-site` (public), `main` pushed 2026-12-21; BRIEF.md kept out of git.
