@@ -43,9 +43,9 @@ const nav = [
           <ul class="flex items-center gap-6 text-[0.9375rem] sm:gap-8 sm:text-base">
             {nav.map((n) => (
               <li><a href={n.href} aria-current={current === n.key ? 'page' : undefined}
-                class:list={['rounded-sm no-underline hover:text-ink hover:underline', current === n.key ? 'font-semibold text-ink' : 'text-muted']}>{n.label}</a></li>
+                class:list={['-my-2.5 inline-block rounded-sm py-2.5 no-underline hover:text-ink hover:underline', current === n.key ? 'font-semibold text-ink' : 'text-muted']}>{n.label}</a></li>
             ))}
-            <li><a href={links.signIn} class="rounded-sm text-muted no-underline hover:text-ink hover:underline">Sign in</a></li>
+            <li><a href={links.signIn} class="-my-2.5 inline-block rounded-sm py-2.5 text-muted no-underline hover:text-ink hover:underline">Sign in</a></li>
           </ul>
         </nav>
       </div>

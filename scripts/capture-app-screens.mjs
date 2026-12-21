@@ -1,6 +1,8 @@
-// Screens of the app for the site, taken from the app's local demo: made-up channels, run offline.
-//   1. In the app repo: sh demo/run.sh        (see its demo/README.md; serves http://localhost:3200)
-//   2. Here: node scripts/capture-app-screens.mjs [path to the app repo, default ~/Desktop/FacelessManager]
+// Screens of the app for the site, taken from the app's local demo: made-up channels, run offline, on a fixed week.
+// Two stages, one run each (the demo serves one at a time at http://localhost:3200; see its demo/README.md):
+//   in the app repo: sh demo/run.sh before    then here: node scripts/capture-app-screens.mjs
+//   in the app repo: sh demo/run.sh after     then here: node scripts/capture-app-screens.mjs
+// Optional argument: the app repo's path (default ~/Desktop/FacelessManager).
 // Writes public/screens/<name>-<desktop|phone>-<light|dark>[-1x].webp and src/data/screens.json (sizes in CSS px).
 import { chromium } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
@@ -16,27 +18,36 @@ mkdirSync(out, { recursive: true });
 mkdirSync(tmp, { recursive: true });
 
 const session = readFileSync(path.join(appRepo, 'demo/.session'), 'utf8').trim();
+// The moment the demo runs at; the browser's clock is set to it too, so relative times agree with the server.
+const now = readFileSync(path.join(appRepo, 'demo/.now'), 'utf8').trim();
+const stage = { '2026-12-21T10:00:00Z': 'before', '2026-12-23T15:05:00Z': 'after' }[now];
+if (!stage) throw new Error(`unknown demo moment ${now}: start the demo with demo/run.sh before|after`);
 // asset id → made-up thumbnail in the app's demo kit, so the episode page shows thumbnails without Google Drive
 const assets = new Map(execFileSync('psql', ['-h', 'localhost', '-d', 'faceless_manager_demo', '-Atc',
   "select a.id, e.video_id || '/' || regexp_replace(a.path, '^.*/', '') from assets a join episodes e on e.id = a.episode_id where a.mime like 'image/%'"],
   { encoding: 'utf8' }).trim().split('\n').map((l) => l.split('|')));
 
 const section = (heading) => (p) => p.locator('main section').filter({ has: p.getByRole('heading', { name: heading, level: 2 }) }).first();
-/** name: route, region ('window', a locator, or {from, to}), and the most CSS px of height to keep on a phone */
-const shots = {
+/** name: stage, route, region ('window', a locator, or {from, to}), and the most CSS px of height to keep on a phone */
+const lighthouse = '/channels/lantern-atlas/episodes/012-the-lighthouse-that-moved-inland';
+const episodeTop = (p) => ({ from: p.locator('main h1').first(), to: p.locator('section#long-youtube') });
+const all = {
   // The whole window, menu included: the one screen that shows the app as a whole.
-  overview: { route: '/', region: 'window', phoneMax: 900 },
-  episodes: { route: '/channels/lantern-atlas/episodes', region: section('In progress'), phoneMax: 760 },
-  calendar: { route: '/calendar?view=week', region: section(/20\d\d/), phoneMax: 760 },
-  episode: { route: '/channels/lantern-atlas/episodes/012-the-lighthouse-that-moved-inland', region: (p) => ({ from: p.locator('main h1').first(), to: p.locator('section#long-youtube') }) },
-  schedule: { route: '/channels/tidewater-stories/releases', region: section('Schedule'), phoneMax: 700 },
+  overview: { stage: 'before', route: '/', region: 'window', phoneMax: 900 },
+  episodes: { stage: 'before', route: '/channels/lantern-atlas/episodes', region: section('In progress'), phoneMax: 760 },
+  calendar: { stage: 'before', route: '/calendar?view=week', region: section(/20\d\d/), phoneMax: 740 },
+  episode: { stage: 'before', route: lighthouse, region: episodeTop },
+  published: { stage: 'after', route: lighthouse, region: episodeTop },
 };
+const shots = Object.fromEntries(Object.entries(all).filter(([, s]) => s.stage === stage));
 const devices = {
   desktop: { viewport: { width: 1360, height: 1000 } },
   phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
 };
 
-const sizes = {};
+const sizesFile = 'src/data/screens.json';
+const sizes = existsSync(sizesFile) ? JSON.parse(readFileSync(sizesFile, 'utf8')) : {};
+for (const name of Object.keys(sizes)) if (!(name in all)) delete sizes[name];
 const webp = (src, dest, width) => execFileSync('python3', ['-c',
   'import sys;from PIL import Image;i=Image.open(sys.argv[1]);w=int(sys.argv[3])\nif w and i.width>w: i=i.resize((w,round(i.height*w/i.width)),Image.LANCZOS)\ni.save(sys.argv[2],quality=86,method=6)',
   src, dest, String(width)]);
@@ -51,6 +62,17 @@ for (const [device, opts] of Object.entries(devices)) {
       const file = assets.get(id) && path.join(appRepo, 'demo/thumbs', assets.get(id));
       return file && existsSync(file) ? route.fulfill({ path: file, contentType: 'image/jpeg' }) : route.fulfill({ status: 404 });
     });
+    // Shift the page's clock to the demo's moment, as demo/clock.cjs does on the server; timers run as usual.
+    await ctx.addInitScript((iso) => {
+      const Real = Date, offset = Real.parse(iso) - Real.now();
+      class DemoDate extends Real {
+        constructor(...a) { if (a.length === 0) super(Real.now() + offset); else super(...a); }
+        static now() { return Real.now() + offset; }
+        static parse(s) { return Real.parse(s); }
+        static UTC(...a) { return Real.UTC(...a); }
+      }
+      globalThis.Date = DemoDate;
+    }, now);
     const page = await ctx.newPage();
     for (const [name, { route, region, phoneMax }] of Object.entries(shots)) {
       await page.goto(base + route, { waitUntil: 'networkidle' });
@@ -88,4 +110,5 @@ for (const [device, opts] of Object.entries(devices)) {
 }
 await browser.close();
 rmSync(tmp, { recursive: true, force: true });
-writeFileSync('src/data/screens.json', JSON.stringify(sizes, null, 2) + '\n');
+writeFileSync(sizesFile, JSON.stringify(sizes, null, 2) + '\n');
+console.log(`${stage} stage captured`);

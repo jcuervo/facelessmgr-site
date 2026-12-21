@@ -62,11 +62,45 @@ test('waitlist button opens a pre-filled e-mail', async ({ page }) => {
   expect(decodeURIComponent(href!.split('body=')[1])).toContain('Roughly how many videos a month:');
 });
 
-test('the running order ends on Published, Approved and Missed', async ({ page }) => {
+test('the running order ends on Published, Scheduled and Missed', async ({ page }) => {
   await page.goto('/');
   const rundown = page.getByRole('figure', { name: /Sample running order/ });
-  await expect(rundown.getByText('Missed · not sent')).toBeVisible();
+  await expect(rundown.getByText('Missed', { exact: true })).toBeVisible();
+  await expect(rundown.getByText('Scheduled', { exact: true }).first()).toBeVisible();
   await expect(rundown.getByText('Published', { exact: true })).toBeVisible({ timeout: 5000 });
+});
+
+// WCAG 1.4.10 Reflow: no sideways scrolling at any width, nor with a larger default text size (125%, 150%).
+test('no page scrolls sideways', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'widths are set here; one desktop run per scheme is enough');
+  const widths = [320, 390, 768, 1024, 1100, 1280, 1440];
+  for (const p of pages) {
+    for (const rootSize of ['100%', '125%', '150%']) {
+      for (const width of widths) {
+        if (rootSize !== '100%' && width < 1024) continue;
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(p.path);
+        await page.addStyleTag({ content: `html { font-size: ${rootSize} }` });
+        const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        expect(over, `${p.path} at ${width}px, root ${rootSize}`).toBeLessThanOrEqual(0);
+      }
+    }
+  }
+});
+
+// The running order's chips stay inside its frame at the widths where it sits beside the headline.
+test('running order chips are not clipped', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'desktop widths only');
+  for (const width of [1024, 1100, 1180, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const clipped = await page.evaluate(() => {
+      const frame = document.querySelector('.rundown')!.getBoundingClientRect();
+      return [...document.querySelectorAll('.rundown .status .chip:not(.from)')]
+        .filter((c) => { const r = c.getBoundingClientRect(); return r.right > frame.right + 0.5 || r.left < frame.left - 0.5; }).length;
+    });
+    expect(clipped, `at ${width}px`).toBe(0);
+  }
 });
 
 test('app screens load, in the variant for this device and scheme, with alt text', async ({ page, isMobile }) => {

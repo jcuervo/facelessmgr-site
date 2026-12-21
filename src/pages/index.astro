@@ -19,7 +19,7 @@ const byHand = [
   current="home">
 
   <!-- Hero: the rule, and the running order that proves it -->
-  <section class="mx-auto grid max-w-[1328px] items-start gap-12 px-5 pt-12 pb-20 sm:px-10 lg:grid-cols-[minmax(0,37.5rem)_1fr] lg:gap-14 lg:pt-16">
+  <section class="mx-auto grid max-w-[1328px] items-start gap-12 px-5 pt-12 pb-20 sm:px-10 lg:grid-cols-[minmax(0,37.5rem)_minmax(0,1fr)] lg:gap-14 lg:pt-16">
     <div>
       <h1 class="display text-[clamp(2.75rem,1.6rem+4.6vw,4.625rem)]">Nothing goes public until you <span class="text-accent">approve&nbsp;it.</span></h1>
       <p class="mt-7 text-[1.1875rem] leading-[1.6] text-body">Faceless Manager publishes finished episodes to YouTube and Facebook on their Google Calendar schedule, after you have seen and approved each one. A release you did not approve is reported as missed, never published anyway.</p>
@@ -39,7 +39,7 @@ const byHand = [
       <p class="prose-measure mt-5 text-[1.125rem] text-body">Four steps, always in this order. Nothing moves to the last one without you. Follow the 15:00 release from the running order above.</p>
 
       <ol class="mt-14 space-y-20 lg:space-y-24">
-        <li class="grid items-start gap-x-8 gap-y-4 lg:grid-cols-[9rem_1fr] lg:gap-12">
+        <li class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-4 lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-12">
           <StepSlot chips={[{ cls: 'chip-muted', text: 'Received' }]} />
           <div>
             <div class="max-w-[40rem]"><h3 class="h3">Push</h3>
@@ -48,17 +48,17 @@ const byHand = [
               alt="The app's episode list for a made-up channel. Each episode shows its YouTube and Facebook releases with their dates and states: Published, Failed, Missed and To approve." />
           </div>
         </li>
-        <li class="grid items-start gap-x-8 gap-y-4 lg:grid-cols-[9rem_1fr] lg:gap-12">
+        <li class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-4 lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-12">
           <StepSlot chips={[{ cls: 'chip-muted', text: 'On calendar' }]} />
           <div>
             <div class="max-w-[40rem]"><h3 class="h3">Schedule</h3>
               <p class="mt-3 text-body">Every release goes on the channel's Google Calendar. Move it there and Faceless Manager takes the new time; no later push overwrites it.</p></div>
             <Screen class="mt-8 max-w-[1072px]" name="calendar" title="Calendar · all channels"
-              alt="A week in the app's calendar across two made-up channels: each release at its time in its channel's time zone, marked with its channel and its state, Missed, Scheduled or To approve." />
+              alt="A week in the app's calendar across two made-up channels: each release at its time, marked with its channel and its state. The lighthouse release is at 15:00 on Wednesday 23 December, To approve; one Short on Monday is Missed." />
           </div>
         </li>
-        <li class="approve grid items-start gap-x-8 gap-y-6 border-y-2 border-accent bg-accent-soft/50 py-10 lg:grid-cols-[9rem_1fr] lg:gap-12 lg:py-14">
-          <StepSlot chips={[{ cls: 'chip-wait', text: 'Needs you' }, { cls: 'chip-ok', text: 'Approved' }]} />
+        <li class="approve -mx-5 grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-6 border-y-2 border-accent bg-accent-soft/50 px-5 py-10 sm:-mx-10 sm:px-10 lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-12 lg:py-14">
+          <StepSlot chips={[{ cls: 'chip-wait', text: 'To approve' }, { cls: 'chip-ok', text: 'Scheduled' }]} />
           <div>
             <div class="max-w-[40rem]"><h3 class="h3 text-[1.75rem]">Approve</h3>
               <p class="mt-3 text-body">Ahead of each release you get an e-mail and an item to approve. The episode page shows the title, description, thumbnails, times and the video itself before you decide.</p>
@@ -66,16 +66,16 @@ const byHand = [
               <p class="mt-6 text-ink"><span class="chip chip-miss mr-2 align-[0.1em]">Missed</span>Not approved by its time? It is reported to you and never uploaded.</p>
             </div>
             <Screen class="mt-8 max-w-[1072px]" name="episode" title="Episode · The Lighthouse That Moved Inland"
-              alt="An episode page in the app, from a made-up channel: the YouTube long-form release with its thumbnail, title and time, marked To approve, with Approve, Hold and Watch on Drive buttons." />
+              alt="An episode page in the app, from a made-up channel: the YouTube long-form release with its thumbnail, title and time, Wed 23 Dec, 15:00, marked To approve, with Approve, Hold and Watch on Drive buttons." />
           </div>
         </li>
-        <li class="grid items-start gap-x-8 gap-y-4 lg:grid-cols-[9rem_1fr] lg:gap-12">
+        <li class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-4 lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-12">
           <StepSlot chips={[{ cls: 'chip-on', text: 'Published' }]} />
           <div>
             <div class="max-w-[40rem]"><h3 class="h3">Publish</h3>
               <p class="mt-3 text-body">Approved releases are uploaded to YouTube and Facebook and scheduled for their time.</p></div>
-            <Screen class="mt-8 max-w-[1072px]" name="schedule" title="Releases · Tidewater Stories"
-              alt="The app's schedule for a made-up channel: two releases Scheduled for tomorrow on YouTube and Facebook, and one To approve whose time was changed in the calendar." />
+            <Screen class="mt-8 max-w-[1072px]" name="published" title="Episode · The Lighthouse That Moved Inland"
+              alt="The same episode page after its release time, from a made-up channel: the YouTube long-form release marked Published, Wed 23 Dec, 15:00, with buttons to see its numbers and open it on YouTube." />
           </div>
         </li>
       </ol>

@@ -62,7 +62,7 @@ tests/            Playwright tests and screenshot baselines
 
 Every claim maps to a row in the app's feature list. `src/data/features.ts` is a hand copy of that list, and its date shows on the site. A feature that is only **Built** is never worded as proven, and it stays off the Home page.
 
-- The app screens are real captures of the app running on this computer with made-up channels (its `demo/` kit: a local database, offline, nothing sent anywhere). Each is marked "Made-up data" and says so in its alt text. To retake them, start the demo in the app repo (`sh demo/run.sh`), then run `node scripts/capture-app-screens.mjs` here and `pnpm test:update`.
+- The app screens are real captures of the app running on this computer with made-up channels (its `demo/` kit: a local database, offline, nothing sent anywhere). Each is marked "Made-up data" and says so in its alt text. The demo runs on a fixed week, so the screens tell one story: the lighthouse release at 15:00 on Wednesday 23 December, which the hero's running order also shows. To retake them, in the app repo run `sh demo/run.sh before`, then here `node scripts/capture-app-screens.mjs`; then `sh demo/run.sh after` there and the capture again here (it takes each stage's screens); then `pnpm test:update`.
 - The site shows no testimonials, customer counts, prices or dates of future releases.
 
 More detail:

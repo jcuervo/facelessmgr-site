@@ -182,12 +182,12 @@ The world refuses the category's split hero with a screenshot in a browser frame
 A cool slate studio with one teal tally light and two warning lamps; every hue except teal means a state.
 
 ### Primary
-- **Tally Teal** (accent, #0f7d68 light / #1abb9c dark): the primary button, links inside running text, the Published chip fill, Approved and In use chip outlines, the tally dot in the rundown header, the accented words of the hero headline, focus rings and text selection. Hover deepens in light (#0b6655) and brightens in dark (#3fd0b4).
+- **Tally Teal** (accent, #0f7d68 light / #1abb9c dark): the primary button, links inside running text, the Published chip fill, Scheduled and In use chip outlines, the tally dot in the rundown header, the accented words of the hero headline, focus rings and text selection. Hover deepens in light (#0b6655) and brightens in dark (#3fd0b4).
 - **On-Air Wash** (accent-soft, #e3f4f0 / #1a3a41): the ground of the live rundown row, the Approve step band (at 50%), and the live rundown row.
 
 ### Tertiary
-- **Waiting Amber** (amber, #a14a08 / #f5b544, on amber-soft): Needs you only.
-- **Missed Red** (red, #bb2828 / #f98a8a, on red-soft): Missed, not sent, failed or disconnected; the Missed chip beside the Approve step.
+- **Waiting Amber** (amber, #a14a08 / #f5b544, on amber-soft): To approve only.
+- **Missed Red** (red, #bb2828 / #f98a8a, on red-soft): Missed, failed or disconnected; the Missed chip beside the Approve step.
 - **Hand Blue** (blue, #0560b6 / #6cb4f0, on blue-soft): By hand items, steps the platforms give no way into. This differs from the app, where blue means approved; on the site, approved is teal.
 
 ### Neutral
@@ -225,7 +225,7 @@ A cool slate studio with one teal tally light and two warning lamps; every hue e
 
 ## Layout
 
-A centred container of 1328px with 20px gutters on phones and 40px from 640px. Sections run 80px top and bottom, 112px from 1024px, and alternate between the canvas and full-width surface bands bounded by 1px rules. The Home hero is a two-column grid (a column of at most 600px for the text, the rundown filling the rest) that stacks on phones with the rundown below. Steps are two columns from 1024px (a 9rem step slot, then the text at most 40rem wide over the app screen at most 1072px, so captures show close to 1:1); Approve keeps the same columns on its teal-ruled band. Needs you sets its heading beside its text and, below, the whole Overview window (menu included) across the container: the one screen that shows the app whole. Read pages pair a 14rem sticky section index with the content. Breakpoints are Tailwind's defaults (640, 768, 1024px). Rows use 16px vertical and 20 to 24px horizontal padding.
+A centred container of 1328px with 20px gutters on phones and 40px from 640px. Sections run 80px top and bottom, 112px from 1024px, and alternate between the canvas and full-width surface bands bounded by 1px rules. The Home hero is a two-column grid from 1024px (a column of at most 600px for the text, the rundown filling the rest) that stacks below with the rundown under the text. Steps are two columns from 1024px (a 9rem step slot, then the text at most 40rem wide over the app screen at most 1072px, so captures show close to 1:1); Approve keeps the same columns on its teal-ruled band. Needs you sets its heading beside its text and, below, the whole Overview window (menu included) across the container: the one screen that shows the app whole. Read pages pair a 14rem sticky section index with the content. Breakpoints are Tailwind's defaults (640, 768, 1024px). Rows use 16px vertical and 20 to 24px horizontal padding. Every grid track that holds content has a `minmax(0, …)` floor, so nowrap content (chips, truncated titles) never sets a page's width; tests check that no page scrolls sideways at 320–1440px or at 125% and 150% text size. The Approve band bleeds into the page gutter with matching padding. Nav links carry a 44px tap area through vertical padding and an equal negative margin.
 
 ## Elevation & Depth
 
@@ -249,10 +249,10 @@ Plain and tall, Inter Semibold 1.0625rem, 52px minimum height, 24px side padding
 - **Focus:** a 3px teal outline offset 3px (global). Transitions run 0.2s on the expo-out curve.
 
 ### Status chips
-The signature of the world. Inline-flex, Inter Bold 0.8125rem uppercase at +0.08em, 6.4px by 10.4px padding, 4px radius, a 1px border in currentColor, never wrapping. Variants: Published (solid teal, on-accent text), Approved / In use / Scheduled (teal outline), Needs you (amber on amber-soft), Missed / Connection (red on red-soft), By hand (blue on blue-soft), Received / On calendar / Built (muted outline).
+The signature of the world. Inline-flex, Inter Bold 0.8125rem uppercase at +0.08em, 6.4px by 10.4px padding, 4px radius, a 1px border in currentColor, never wrapping. Words for a release's state are the app's own: To approve, Scheduled, Published, Missed. Variants: Published (solid teal, on-accent text), Scheduled / In use (teal outline), To approve (amber on amber-soft), Missed / Connection (red on red-soft), By hand (blue on blue-soft), Received / On calendar / Built (muted outline).
 
 ### Running order (signature)
-A frame with a header line (tally dot, "Running order · day" label, Sample tag) over an ordered list of rows: timecode column (4.25rem, 5.5rem from 640px), title over muted "Channel · Platform", status chip right-aligned. The live row sits on the on-air wash. On load it plays once: Needs you becomes Approved, then the top row turns Published and its wash fades in, while Missed stays; the tally dot blinks four times. Under reduced motion the final state shows at once. Phones show three of the five rows.
+A frame with a header line (tally dot, "Running order · day" label, Sample tag) over an ordered list of rows: timecode column (4.25rem, 5.5rem when the rundown is 30rem wide or more), title over muted "Channel · Platform", status chip right-aligned at that width and under the title below it. The rows lay out by the rundown's own width (container query), not the window's. It shows the app demo's day, Wednesday 23 December, just after 15:00, so it matches the screens further down. The live 15:00 row sits on the on-air wash. On load it plays once: the 18:00 row goes To approve to Scheduled, then the 15:00 row turns Published and its wash fades in, while the 09:00 Missed row stays; the tally dot blinks four times. Under reduced motion the final state shows at once. Phones show three of the five rows (Missed, the live row, and the one that changes).
 
 ### Step slot
 The rundown slot carried through the steps: a 2px line-strong top rule (a 1px top and bottom rule on phones), the 15:00 timecode, and the chips the release passes through, joined by the muted SVG arrow (turned downward on desktop, where the chips stack). The visual slot is hidden from assistive tech and replaced by one spoken sentence ("The 15:00 release: needs you, then approved.").

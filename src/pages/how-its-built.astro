@@ -28,7 +28,7 @@ const sections = [
       <p class="mt-4 text-[0.9375rem] text-muted">By {byline.name && byline.href ? <a href={byline.href} class="text-ink underline">{byline.name}</a> : <span class="rounded-sm border border-dashed border-line-strong px-1.5 text-ink">[name to come]</span>}</p>
     </header>
 
-    <div class="mt-16 grid gap-12 lg:grid-cols-[14rem_1fr] lg:gap-16">
+    <div class="mt-16 grid gap-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
       <nav aria-label="On this page" class="hidden lg:sticky lg:top-8 lg:block lg:self-start">
         <ul class="flex flex-col gap-0.5">
           {sections.map(([id, t]) => <li><a href={`#${id}`} class="block rounded-md px-2.5 py-1.5 text-[0.9375rem] text-muted no-underline hover:bg-surface hover:text-ink">{t}</a></li>)}
@@ -44,7 +44,7 @@ const sections = [
         <section aria-labelledby="shape" class="scroll-mt-8">
           <h2 id="shape" class="h3 text-[1.75rem]">The shape of it</h2>
           <p class="mt-4">Episodes come from my own toolkit, which pushes the files to Drive and the release details to the app. The app never takes uploads in the browser.</p>
-          <figure class="mt-8 -mr-0 lg:-mr-40">
+          <figure class="mt-8 lg:-mr-[min(10rem,calc((100vw-min(100vw,1328px))/2+16px))]">
             <ol class="grid gap-3 text-[0.9375rem] leading-snug md:grid-cols-[1fr_auto_1fr_auto_1.6fr_auto_1fr] md:items-stretch" aria-label="How an episode travels">
               <li class="frame p-4"><p class="font-semibold text-ink">Production toolkit</p><p class="mt-1 text-muted">Pushes files and release details</p></li>
               <li aria-hidden="true" class="grid place-items-center text-line-strong"><Icon name="arrow" class="size-5 max-md:rotate-90" /></li>

@@ -1,0 +1,84 @@
+# Design review: critique and audit, 21 December 2026
+
+Impeccable critique (design review plus detector and browser evidence, run separately) and technical audit of the
+built site: Home, Features, How it's built. Read-only runs; the findings were checked in a browser before they were
+listed here. Reports were not saved to Impeccable's storage.
+
+- Critique: **19/28** (68%, Acceptable; heuristics 7, 9 and 10 not applicable to a static Persuade/Read site).
+- Audit: **15/20** (Good). Accessibility 3, Performance 4, Theming 3, Responsive 2, Implementation integrity 3.
+- Not covered: Safari (no WebKit in Playwright on this machine).
+
+Decisions (owner, 21 Dec): fix the P1s and the layout bugs first; use the app's words for release states; make the
+demo data fit the "follow the 15:00 release" story rather than dropping it.
+
+Status: **Done**, **Partly done**, **In progress** (the current pass), **Pending** (not started), **Won't do** (with the reason).
+IDs: F = design review, A = audit (only where the design review had no matching finding).
+
+## Findings
+
+| ID | P | Where | What | Fix | Status |
+|---|---|---|---|---|---|
+| F1 | P1 | Home, Approve step (`index.astro` step `li`s, `Screen.astro` title bar) | Page scrolls sideways on phones (72px at 390, 142px at 320): fails WCAG 1.4.10 Reflow. The step grids have no shrinkable column, so the screen's one-line title sets the width | `grid-cols-[minmax(0,1fr)]` on each step; reflow test | Done |
+| A2 | P1 | Home hero rundown, 1024–1180px (`index.astro` hero grid, `Rundown.astro` rows) | Title column shrinks to 0–30px, titles run under the chips, "Missed" chip clipped, tally dot squashed | Rundown rows sized by its own width (container query); two-column hero from xl; `shrink-0` on the dot | Done |
+| F3 | P1 | Home, "How a release goes out" | "Follow the 15:00 release" is contradicted by the screens (different dates, states and channel) | Demo on a fixed week; the lighthouse 15:00 release in every screen; hero rows mirror the demo's day | Done |
+| F4 | P2 | Hero rundown header | "Thu 18 Dec" is a Friday | Date follows F3 (Wed 23 Dec) | Done |
+| F5 | P2 | Rundown chips, step slots vs the app screens | Two vocabularies: Needs you / Approved / Published vs To approve / Scheduled / Published | Use the app's words; keep the site's colours | Done |
+| F2 | P2 | How it's built, architecture diagram (`lg:-mr-40`) | Overflows by 120px at 1024; the last node is cut off | Bound the overhang to the free gutter | Done |
+| A5 | P2 | Home, Approve band | No side padding: text sits flush on the tinted band (phones and desktop) | Inline padding with a matching negative margin | Done |
+| A4 | P2 | Rundown, Features legend, diagram | Break at a 125–150% default text size | `minmax(0,…)` tracks, container query; reflow test at 125% | Done |
+| F27 | P3 | Header nav links | Tap areas about 19–24px tall (pass WCAG 2.5.8 by spacing, under 44px) | Vertical padding with negative margin | Done |
+| F6 | P2 | App screens | Internal IDs show: `long-youtube`, `reel-1`, "(code 6000)" | Hide in capture, or human labels in the demo | Pending |
+| F9 | P2 | Home "Join the waitlist" buttons | Look like sign-up but open the mail app, without saying so | "Join the waitlist by e-mail" and/or the mail icon | Pending |
+| F10 | P2 | Home hero actions | No plain address to copy if mailto does nothing | "or write to contact@facelessmgr.com" under the buttons | Pending |
+| F11 | P2 | How it's built, end | No next step for either audience | Closing line: write in, LinkedIn, waitlist link | Pending |
+| F13 | P2 | Features and How it's built section indexes | No sign of the current section; no way back on phones | Small script to set `aria-current`; "Sections" link on phones | Pending |
+| F14 | P2 | Features, In use rows | Legend promises a first-seen date; some rows have none | Add dates from FEATURES.md, or soften the legend | Pending |
+| F16 | P2 | Features legend on phones | Fixed 7.5rem column squeezes the Built definition to 5 lines | One column on phones | Pending |
+| F18 | P2 | Home closing waitlist panel | The quietest block at the peak-end moment | A final rundown row "Your channel · NEEDS YOU" with the action, or button under the text | Pending |
+| F20 | P2 | Home phone first viewport | 7-line lede pushes the proof below the fold | Smaller, shorter lede on phones | Pending |
+| F26 | P2 | How it's built diagram | The approval gate, the thesis, is only a bold bullet | Draw the gate as its own node with the Approved / Missed fork | Pending |
+| F7 | P3 | Episode screen | "Approve all 3…" label truncated | Capture wider or shorter label | Pending |
+| F8 | P3 | Phone calendar capture | Cropped through a row | Crop at a row or day boundary | Pending |
+| F12 | P3 | How it's built end byline | Repeats the footer byline | Remove or replace with F11 | Pending |
+| F15 | P3 | Features rows | Ragged date column | Date on the chip's line | Pending |
+| F16b | P3 | Features index on phones | Nine wrapping pills before content | `<details>` "Jump to section", or none on phones | Pending |
+| F17 | P3 | Home waitlist panel | `rounded-xl` (12px) is outside the 4/6/8px radii | `rounded-lg` | Pending |
+| F19 | P3 | Hero status line | "…yet. · Have an account? Sign in" reads oddly | "…not open to other users yet. Already using it? Sign in." | Pending |
+| F21 | P3 | Rundown animation | The two chip words overlap mid-crossfade | Sequence the fade | Pending |
+| F22 | P3 | Rundown animation | The 18:00 row flips state, not the 15:00 one the page follows | Animate the 15:00 row through its states | Partly done: the 15:00 row now goes Scheduled → Published and 18:00 To approve → Scheduled, matching the steps; one row still carries each change |
+| F23 | P3 | Diagram, Calendar node | No connector to the app | Dashed connector on md+ | Pending |
+| F24 | P3 | Diagram on phones | Calendar reads as a step after publishing | Order it before the app on phones | Pending |
+| F25 | P3 | Diagram caption vs arrows | Caption says the toolkit sends details to the app; no arrow | Add the path or reword | Pending |
+| F28 | P3 | Home "Where it publishes" field tags | Look clickable; style not in DESIGN.md | Plain muted text or a row list | Pending |
+| A7 | P3 | DESIGN.md vs code | 0.9375rem and 0.875rem type steps and the 12px radius are undocumented (29 detector advisories) | Record them in DESIGN.md (see F17) | Pending |
+| A8 | P3 | `Screen.astro` shadow | Literal colour; vanishes in dark | `--c-shadow` token, stronger in dark | Pending |
+| A9 | P3 | Rundown caption | Describes five rows; phones show three | Count-neutral caption or visually-hidden rows | Done |
+
+## Checked and not issues
+
+- "Overused font: Inter" on every page: Inter is the pinned brand font.
+- "Cramped padding" on the row frames, chip "black border", Tailwind's default `.shadow` colour, `border-t-2` on a
+  rounded element: false positives (verified in the browser).
+- Contrast passes in light and dark, including on the tinted bands; the one 4.45:1 case is the outgoing chip during
+  the hero animation, hidden from screen readers.
+- Focus, tab order, landmarks, headings and alt text are sound; no layout shift; phones download about 300 KB of
+  screens over a full scroll, and only their own variant.
+
+## What worked well (keep)
+
+- The running order as evidence, not decoration: a word on every chip, a Missed row that stays missed.
+- Real screens handled honestly: "Made-up data" tag and alt text; phones get the app's phone layout.
+- The claims discipline made visible: In use with dates vs Built, "Stays by hand", nothing promised.
+
+## What was done (21 December 2026)
+
+- **Layout (F1, A2, F2, A4, A5, F27):** every grid track that held content got a `minmax(0, …)` floor; the running
+  order lays out by its own width (container query at 30rem) instead of the window's; the How it's built diagram
+  overhangs only into free space; the Approve band has side padding with a matching negative margin; nav links have a
+  44px tap area. New tests: no sideways scrolling on any page at 320–1440px and at 125% and 150% text size, and no
+  running-order chip outside its frame at 1024–1280px.
+- **Story (F3, F4, F5, A9):** the app's demo runs on a fixed week (Monday 21 and Wednesday 23 December 2026, both
+  channels in London) in two stages, before approval and after the release went public. Every screen on Home shows
+  the lighthouse release at 15:00 on Wednesday 23 December; the Publish step shows the same episode page Published.
+  The hero running order is that Wednesday, in the app's words (To approve, Scheduled, Published, Missed), and its
+  caption no longer counts rows.
