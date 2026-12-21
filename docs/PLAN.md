@@ -1,0 +1,64 @@
+# Plan: facelessmgr.com showcase site — skills, milestones, sprints
+
+## Skills in the inventory that fit this work
+- **impeccable** (main design skill): `init` (site PRODUCT.md), `shape` (plan UX before code), new-work in *Persuade* mode for Home and *Read* mode for "How it's built", then `critique`, `audit` (a11y/perf/responsive), `clarify` (copy), `typeset`, `layout`, `adapt`, `polish`, `document` (DESIGN.md). Subagents: finish-reviewer, motion-reviewer, documenter, asset-producer.
+- **claude-in-chrome / run**: look at rendered pages, light and dark, phone sizes.
+- **firecrawl** or **deep-research**: optional look at comparable product/portfolio sites for reference.
+- **code-review / security-review**: before deploy (light, since v1 stores no data).
+- **e2e-plan / test-plan + Playwright**: see the Playwright section below.
+- **Artifacts (claude-artifacts)**: share wireframes or comps for your review before building.
+- Not useful here: faceless-* (video pipeline), rn-*, rails-audit, ticket-* kit (Jira-shaped; optional).
+
+## Decided (owner, 2026-12-21)
+- Stack: Astro 6 + Tailwind v4, static output on Cloudflare. App tokens from DESIGN.md go in Tailwind `@theme`, with the app's breakpoints. Use Tailwind Plus HTML components (Elements for menus and dialogs); avoid React islands such as Catalyst. Check the latest Astro version on npm at setup.
+- Look: moderate. Same brand as the app (teal, type, logo) with larger type, more space, well-framed screenshots and a little purposeful motion.
+- Waitlist: mailto to contact@facelessmgr.com for v1. No storage, so no site privacy note yet; a form + Worker + D1 can come later.
+- Demo: screenshots and the recorded walkthrough only; no live demo login.
+- Owner's name: "Built by <name>" byline in the footer and on How it's built, linking out. Still needed: the name as shown and the link (LinkedIn or personal site).
+- Repo: `facelessmgr-site`, public, under the owner's GitHub (so Actions is free).
+- Pages (owner, 2026-12-21): three. **Home** (Seen features only: hero, how it works in 4 steps, Needs you, what it publishes, what stays by hand, waitlist). **Features** (FEATURES.md as a page, each feature tagged "In use" with its date or "Built", plus "Not built"). **How it's built** (portfolio).
+- Claims: the app's FEATURES.md is the source of truth (Seen vs Built); mapping in docs/content-inventory.md.
+
+## Playwright integration (to explore)
+- Fit: e2e-plan already writes Playwright plans, but it expects a ticket folder and tasks.md (ticket-init kit). Spike in Sprint 1: use it as is, or write the plan by hand from its structure.
+- Scope for a static site: page loads, nav and footer links (sign in, privacy, byline), the waitlist mailto, light/dark via `colorScheme`, phone and desktop viewports.
+- Accessibility: `@axe-core/playwright` scan per page, matching the WCAG 2.2 AA rule.
+- Visual: screenshot comparisons per page × theme × viewport, to catch design drift.
+- Runs against the local Astro/HTML preview; later against Cloudflare Pages preview URLs.
+- CI: GitHub Actions on push/PR, gating deploy (needs the repo, so Milestone 5).
+- test-plan skill: optional stakeholder-readable report with screenshots.
+- Purpose: mainly to show testing practice to the portfolio audience; can be named in "How it's built" with a passing-tests badge.
+- Cost note: Playwright is free. GitHub Actions is free on a public repo; a private repo uses the Free plan allowance (long listed as 2,000 min/month; check the billing page, it may now be a ~$12 dollar pool). Estimate is 2–4 min a run, about 300 min/month at 100 pushes. Keep the spending limit at $0 so runs stop rather than bill.
+- To keep it cheap: Chromium only, cache browsers, run only on PRs and pushes to main; local runs cost nothing.
+- Also adds Node dev dependencies even if the site is plain HTML.
+
+## Milestone 1 — Foundations (Sprint 1)
+- [x] Read app PRODUCT.md, DESIGN.md, README, logo/icon (read-only).
+- [x] impeccable `init`: PRODUCT.md written at the repo root.
+- [x] Content inventory: docs/content-inventory.md (can say / never say / sources).
+- [ ] Byline name and link (owner: decide later; placeholder until then).
+- [ ] Playwright spike: the e2e-plan skill's files aren't on this machine and it expects a ticket folder, so plan: write the Playwright test plan by hand in Milestone 4.
+
+## Milestone 2 — Shape and copy (Sprint 2)
+- [x] impeccable `shape`: docs/site-brief.md, confirmed by the owner.
+- [x] Copy draft v1: docs/copy-draft.md, approved (no "Not built" section).
+- [x] Low-fi wireframes: private canvas "facelessmgr.com wireframes" (Home, Features, How it's built). Approved by the owner, 2026-12-21; to be adjusted in the browser during Milestone 4.
+- [x] Screenshot placeholders: six screens listed in site-brief.md §5, drawn as labelled grey boxes.
+
+## Milestone 3 — Visual direction (Sprint 3)
+- Brand tokens from app DESIGN.md (teal #0f7d68 / #1abb9c, type).
+- One or two comps; you pick one. Light + dark.
+
+## Milestone 4 — Build v1 (Sprint 4)
+- Scaffold Astro + Tailwind v4 locally (`astro add tailwind`); Home, Features, How it's built, footer links.
+- Waitlist mailto button; no client JS unless needed.
+- Set up Playwright: smoke, axe and visual tests.
+- Verify in browser; `critique`, `audit` (WCAG 2.2 AA), `polish`.
+
+## Milestone 5 — Launch (Sprint 5, each step needs your OK)
+- Create GitHub repo; connect Cloudflare Pages; Playwright in GitHub Actions before deploy.
+- DNS: apex to site, www → apex, remove any apex→app redirect; leave `app` CNAME grey and MX/SPF/DKIM/DMARC untouched; verify after.
+- Check e-mail still routes; link privacy page for Google verification.
+
+## Milestone 6 — Later
+- Real screenshots from app demo mode; recorded walkthrough; `document` DESIGN.md.

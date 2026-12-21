@@ -1,0 +1,32 @@
+# Local hand-off note between sessions (names real channels and infrastructure)
+BRIEF.md
+
+# Dependencies and builds
+node_modules/
+dist/
+.astro/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Playwright
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+
+# Impeccable (local-only settings; shared config is committed)
+.impeccable/config.local.json
+
+# Cloudflare / Wrangler local state
+.wrangler/
+.dev.vars
+
+# OS and editors
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
