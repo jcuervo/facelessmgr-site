@@ -1,5 +1,7 @@
 # Local hand-off note between sessions (names real channels and infrastructure)
 BRIEF.md
+# Session log for picking up after /clear
+resume.md
 
 # Dependencies and builds
 node_modules/
