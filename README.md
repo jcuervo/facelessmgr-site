@@ -1,0 +1,72 @@
+# facelessmgr.com
+
+The showcase site for **Faceless Manager**, an app that publishes finished episodes to YouTube and Facebook on their Google Calendar schedule, after a person has seen and approved each one. A release nobody approved is reported as missed, never published anyway.
+
+The app itself lives at [app.facelessmgr.com](https://app.facelessmgr.com) and is not part of this repo.
+
+## Pages
+
+| Page | Path | For |
+|---|---|---|
+| Home | `/` | People who run faceless YouTube and Facebook channels: what it does, and a waitlist by e-mail |
+| Features | `/features` | Every feature, marked **In use** (seen on a live channel, with the date) or **Built** (tested against simulated platform answers) |
+| How it's built | `/how-its-built` | How the app is put together and why, in the builder's own words |
+
+## Stack
+
+- [Astro](https://astro.build) 6, static output
+- [Tailwind CSS](https://tailwindcss.com) 4
+- Inter and Schibsted Grotesk, self-hosted in `public/fonts`
+- [Playwright](https://playwright.dev) with axe for tests
+- Hosted on Cloudflare (set-up in progress)
+
+There is no client JavaScript. The one animation, the sample running order on Home, is CSS only and stays still when the visitor asks for reduced motion.
+
+## Run it
+
+Needs Node 22.12 or later and pnpm.
+
+```sh
+pnpm install
+pnpm dev        # http://localhost:4321
+pnpm build      # static site in dist/
+pnpm preview    # serve dist/
+```
+
+## Test
+
+```sh
+pnpm exec playwright install chromium   # once
+pnpm test                               # build, serve and test
+pnpm test:update                        # refresh screenshot baselines
+```
+
+The tests cover page loads, internal links, the waitlist e-mail link, the running order's final state, WCAG 2.2 AA (axe) and full-page screenshots. Each runs on desktop and phone, in light and dark. The screenshot baselines are taken on macOS. Use `--update-snapshots=all` when a change is too small for the tolerance to catch.
+
+## Where things are
+
+```
+src/pages/        the three pages
+src/layouts/      shared head, header and footer
+src/components/   running order, step slots, icons
+src/components/samples/   app screens drawn in code (made-up data, marked "Sample")
+src/data/         links, waitlist e-mail, byline, and the feature list
+src/styles/       design tokens (light and dark) and fonts
+tests/            Playwright tests and screenshot baselines
+```
+
+## What the site may say
+
+Every claim maps to a row in the app's feature list. `src/data/features.ts` is a hand copy of that list, and its date shows on the site. A feature that is only **Built** is never worded as proven, and it stays off the Home page.
+
+- The app screens are samples drawn in code, with made-up channels. They will be replaced by screenshots from the app's demo mode.
+- The site shows no testimonials, customer counts, prices or dates of future releases.
+
+More detail:
+- `PRODUCT.md`: audiences, purpose, rules and brand.
+- `DESIGN.md`: the visual system.
+- `docs/`: the plan, site brief, copy draft and content inventory.
+
+## Contact
+
+[contact@facelessmgr.com](mailto:contact@facelessmgr.com)
