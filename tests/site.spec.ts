@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
+import { waitlistOpen } from '../src/data/site';
 
 /** Lazy images load before a full-page screenshot, and fonts are ready. */
 async function loadImages(page: Page) {
@@ -55,7 +56,16 @@ test('internal links resolve', async ({ page, request }) => {
   for (const h of seen) expect((await request.get(h)).status(), h).toBe(200);
 });
 
+test('no page mentions the waitlist while it is off', async ({ page }) => {
+  test.skip(waitlistOpen, 'the waitlist is open');
+  for (const p of pages) {
+    await page.goto(p.path);
+    expect(await page.content(), p.path).not.toMatch(/waitlist/i);
+  }
+});
+
 test('waitlist button opens a pre-filled e-mail', async ({ page }) => {
+  test.skip(!waitlistOpen, 'the waitlist is off (src/data/site.ts)');
   await page.goto('/');
   const href = await page.getByRole('link', { name: 'Join the waitlist' }).first().getAttribute('href');
   expect(href).toMatch(/^mailto:contact@facelessmgr\.com\?subject=Faceless%20Manager%20waitlist&body=/);
@@ -117,12 +127,11 @@ test('app screens load, in the variant for this device and scheme, with alt text
   }
 });
 
-test('byline links to the owner on LinkedIn', async ({ page }) => {
-  for (const path of ['/', '/how-its-built']) {
-    await page.goto(path);
+test('byline is in the footer only, linked to LinkedIn', async ({ page }) => {
+  for (const p of pages) {
+    await page.goto(p.path);
     const link = page.getByRole('contentinfo').getByRole('link', { name: 'Richard Gonzales' });
     await expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/chardgonzales/');
+    await expect(page.getByRole('main').getByText('Richard Gonzales')).toHaveCount(0);
   }
-  await page.goto('/how-its-built');
-  await expect(page.getByRole('main').getByRole('link', { name: 'Richard Gonzales' }).first()).toBeVisible();
 });

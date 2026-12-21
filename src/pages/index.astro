@@ -4,7 +4,7 @@ import Rundown from '../components/Rundown.astro';
 import Screen from '../components/Screen.astro';
 import Icon from '../components/Icon.astro';
 import StepSlot from '../components/StepSlot.astro';
-import { links, waitlistHref } from '../data/site';
+import { links, waitlistHref, waitlistOpen } from '../data/site';
 
 const byHand = [
   { what: 'Pinning a comment', where: 'YouTube and Facebook' },
@@ -24,10 +24,10 @@ const byHand = [
       <h1 class="display text-[clamp(2.75rem,1.6rem+4.6vw,4.625rem)]">Nothing goes public until you <span class="text-accent">approve&nbsp;it.</span></h1>
       <p class="mt-7 text-[1.1875rem] leading-[1.6] text-body">Faceless Manager publishes finished episodes to YouTube and Facebook on their Google Calendar schedule, after you have seen and approved each one. A release you did not approve is reported as missed, never published anyway.</p>
       <div class="mt-9 flex flex-wrap gap-3.5">
-        <a class="btn btn-primary" href={waitlistHref}>Join the waitlist</a>
-        <a class="btn btn-secondary" href="/features">See every feature</a>
+        {waitlistOpen && <a class="btn btn-primary" href={waitlistHref}>Join the waitlist</a>}
+        <a class:list={['btn', waitlistOpen ? 'btn-secondary' : 'btn-primary']} href="/features">See every feature</a>
       </div>
-      <p class="mt-6 text-[0.9375rem] text-muted">In use on its owner's own channels since December 2026. Not open to other users yet. · Have an account? <a href={links.signIn} class="text-ink underline">Sign in</a></p>
+      <p class="mt-6 text-[0.9375rem] text-muted">In use on its owner's own channels since December 2026, and not open to other users yet. Already using it? <a href={links.signIn} class="text-ink underline">Sign in</a>.</p>
     </div>
     <Rundown />
   </section>
@@ -139,8 +139,8 @@ const byHand = [
     </ul>
   </section>
 
-  <!-- Waitlist: the close -->
-  <section aria-labelledby="waitlist" class="mx-auto max-w-[1328px] px-5 sm:px-10">
+  <!-- Waitlist: the close, shown only while the waitlist is open (src/data/site.ts) -->
+  {waitlistOpen && <section aria-labelledby="waitlist" class="mx-auto max-w-[1328px] px-5 sm:px-10">
     <div class="grid gap-8 rounded-xl bg-surface px-6 py-12 text-ink ring-1 ring-line sm:px-12 lg:grid-cols-[1fr_auto] lg:items-end lg:py-16">
       <div class="max-w-[40rem]">
         <h2 id="waitlist" class="font-display text-[clamp(2rem,1.4rem+2.4vw,3.25rem)] leading-[1.02] font-black tracking-[-0.02em] text-ink">Want it for your channels?</h2>
@@ -151,7 +151,7 @@ const byHand = [
         <p class="text-[0.9375rem] text-muted">or write to <a class="text-ink underline" href={`mailto:${links.email}`}>{links.email}</a></p>
       </div>
     </div>
-  </section>
+  </section>}
 </Base>
 
 <style>

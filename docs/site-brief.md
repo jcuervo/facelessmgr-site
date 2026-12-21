@@ -1,5 +1,7 @@
 # Site brief (impeccable `shape`, Milestone 2)
 
+_Update, 22 Dec 2026 (owner): the waitlist is off for now (`waitlistOpen` in `src/data/site.ts`) and the byline is in the footer only. Where the text below differs, this line wins._
+
 _Confirmed by the owner, 2026-12-21. Product truth: `PRODUCT.md`. Claims: `docs/content-inventory.md` (source: the app's FEATURES.md). Copy: `docs/copy-draft.md`. The visual world is chosen in Milestone 3; this brief fixes structure, sequence and words only._
 
 ## 1. Job and audience
