@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { byline } from '../data/site';
 
 const limits = [
   { text: 'YouTube can refuse a custom thumbnail (a channel not yet verified). The app turns that into an item to do by hand.', state: 'In use' },
@@ -25,7 +24,6 @@ const sections = [
     <header class="max-w-[44rem]">
       <h1 class="display text-[clamp(2.5rem,1.6rem+3.6vw,4rem)]">How it's built</h1>
       <p class="mt-6 text-[1.125rem] text-body">Why approval is the product, how the pieces fit, and what I learned working inside YouTube's and Meta's limits.</p>
-      <p class="mt-4 text-[0.9375rem] text-muted">By {byline.name && byline.href ? <a href={byline.href} class="text-ink underline">{byline.name}</a> : <span class="rounded-sm border border-dashed border-line-strong px-1.5 text-ink">[name to come]</span>}</p>
     </header>
 
     <div class="mt-16 grid gap-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
@@ -92,7 +90,7 @@ const sections = [
         <section aria-labelledby="tests" class="scroll-mt-8">
           <h2 id="tests" class="h3 text-[1.75rem]">Tests, and this site</h2>
           <p class="mt-4">The app has 849 automated tests as of 21 December 2026. This site is a separate Astro and Tailwind build on Cloudflare, checked with Playwright for links, accessibility and both colour modes.</p>
-          <p class="mt-8 border-t border-line pt-6 text-muted">Built by {byline.name && byline.href ? <a href={byline.href} class="text-ink underline">{byline.name}</a> : <span class="rounded-sm border border-dashed border-line-strong px-1.5 text-ink">[name to come]</span>}.</p>
+          <p class="mt-8 border-t border-line pt-6"><a href="/features" class="font-semibold text-accent underline">See every feature</a>, and which ones are in use today.</p>
         </section>
       </div>
     </div>

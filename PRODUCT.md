@@ -14,12 +14,12 @@ Astro 6 + Tailwind v4, static output, hosted on Cloudflare (Pages or Workers sta
 
 This site is the showcase for **Faceless Manager**, served on facelessmgr.com. The app itself is at app.facelessmgr.com and is not part of this repo. Two audiences, served by one site, product story first:
 
-- **Possible customers:** people who run faceless YouTube and Facebook channels. They want to know what the app does and whether it would fit their own publishing. The job is to see it clearly and, if interested, say so by e-mail (the waitlist).
+- **Possible customers:** people who run faceless YouTube and Facebook channels. They want to know what the app does and whether it would fit their own publishing. The job is to see it clearly. The e-mail waitlist is off since 2026-12-22 (owner).
 - **Portfolio audience:** clients and LinkedIn contacts judging the owner as a builder. They want to see what the app does, how it is built and the judgment behind it. They are served by a "How it's built" page.
 
 ## Product Purpose
 
-Show Faceless Manager as a product and measure interest in a later version open to other users. The site shows and explains; it does not sell sign-ups yet. Success: a visitor understands the approve-then-publish flow in a minute, and interested people e-mail to join the waitlist.
+Show Faceless Manager as a product; measuring interest in a later version open to other users is paused while the waitlist is off. The site shows and explains; it does not sell sign-ups yet. Success: a visitor understands the approve-then-publish flow in a minute.
 
 What the app does: it publishes finished episodes to YouTube and Facebook on their Google Calendar schedule, after a person approves them, so scheduled publishing needs little handwork without anything going public unseen.
 
@@ -32,7 +32,7 @@ Nothing goes public without a person's approval. An unapproved release is report
 Visitors arrive from LinkedIn, direct links and search, on desktop and phone. The links the site needs:
 - Sign in: https://app.facelessmgr.com/login
 - Privacy: https://app.facelessmgr.com/privacy (the app's policy). The site collects nothing in v1, so it has no policy of its own yet.
-- Contact and waitlist: contact@facelessmgr.com (mailto, v1).
+- Contact: contact@facelessmgr.com (footer). The mailto waitlist is built but off since 2026-12-22 (owner); switch: `waitlistOpen` in `src/data/site.ts`.
 
 Google will later want a home page on this domain that links to the privacy policy before the app leaves testing mode; this site is that page.
 
@@ -56,7 +56,7 @@ Byline: Richard Gonzales, linking to https://www.linkedin.com/in/chardgonzales/ 
 - Name: Faceless Manager. Logo for this site: `~/Desktop/faceless_manager_logo_1024.png` (owner, 2026-12-21; black faceless figure in a suit on a transparent ground, so on dark it needs a light disc). The app's own `app/logo.png` and `app/icon.png` are the earlier versions.
 - Uses the app's brand: teal accent `#0f7d68` light / `#1abb9c` dark, Inter, colours from the app's DESIGN.md. The site may be moderately more expressive than the deliberately plain app (owner, 2026-12-21); the app itself stays plain.
 - Copy is plain and specific, like the app's: it says what happens.
-- A "Built by <owner>" byline in the footer and on How it's built, linking out (owner, 2026-12-21).
+- A "Built by <owner>" byline in the footer only, linking out (owner, 2026-12-22).
 
 ## Evidence on Hand
 

@@ -8,8 +8,8 @@ The app itself lives at [app.facelessmgr.com](https://app.facelessmgr.com) and i
 
 | Page | Path | For |
 |---|---|---|
-| Home | `/` | People who run faceless YouTube and Facebook channels: what it does, and a waitlist by e-mail |
-| Features | `/features` | Every feature, marked **In use** (seen on a live channel, with the date) or **Built** (tested against simulated platform answers) |
+| Home | `/` | People who run faceless YouTube and Facebook channels: what it does (the e-mail waitlist is off for now) |
+| Features | `/features` | Every feature, marked **In use** (used for real on a live channel, with the date where recorded) or **Built** (tested against simulated platform answers) |
 | How it's built | `/how-its-built` | How the app is put together and why, in the builder's own words |
 
 ## Stack
@@ -41,7 +41,7 @@ pnpm test                               # build, serve and test
 pnpm test:update                        # refresh screenshot baselines
 ```
 
-The tests cover page loads, internal links, the waitlist e-mail link, the running order's final state, WCAG 2.2 AA (axe) and full-page screenshots. Each runs on desktop and phone, in light and dark. The screenshot baselines are taken on macOS. Use `--update-snapshots=all` when a change is too small for the tolerance to catch.
+The tests cover page loads, internal links, the waitlist switch, the running order's final state, WCAG 2.2 AA (axe) and full-page screenshots. Each runs on desktop and phone, in light and dark. The screenshot baselines are taken on macOS. Use `--update-snapshots=all` when a change is too small for the tolerance to catch.
 
 ## Where things are
 
@@ -53,7 +53,7 @@ src/components/Screen.astro  an app screen: phone or desktop capture, light or d
 src/data/screens.json     sizes of the captures (written by the capture script)
 public/screens/           the captures (WebP, 1x and 2x)
 scripts/capture-app-screens.mjs  takes them from the app's local demo
-src/data/         links, waitlist e-mail, byline, and the feature list
+src/data/         links, waitlist switch (`waitlistOpen`) and e-mail, byline, and the feature list
 src/styles/       design tokens (light and dark) and fonts
 tests/            Playwright tests and screenshot baselines
 ```

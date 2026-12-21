@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { sections, byHand } from '../data/features';
-import { asOf, waitlistHref } from '../data/site';
+import { asOf, waitlistHref, waitlistOpen } from '../data/site';
 const total = sections.reduce((n, s) => n + s.rows.length, 0);
 ---
 <Base title="Features · Faceless Manager"
-  description="Everything Faceless Manager does today, each feature marked In use (seen on a live channel, with the date) or Built (tested against simulated platform answers)."
+  description="Everything Faceless Manager does today, each feature marked In use (used for real on a live channel) or Built (tested against simulated platform answers)."
   current="features">
   <div class="mx-auto max-w-[1328px] px-5 pt-12 sm:px-10 lg:pt-16">
     <header class="grid gap-10 lg:grid-cols-[minmax(0,40rem)_1fr] lg:items-end">
@@ -16,7 +16,7 @@ const total = sections.reduce((n, s) => n + s.rows.length, 0);
       <dl class="frame divide-y divide-line">
         <div class="grid grid-cols-[7.5rem_minmax(0,1fr)] items-start gap-4 px-5 py-4">
           <dt><span class="chip chip-ok">In use</span></dt>
-          <dd class="text-body">Used for real on a live channel, with the date it was first seen.</dd>
+          <dd class="text-body">Used for real on a live channel, with the date it was first seen where one was recorded.</dd>
         </div>
         <div class="grid grid-cols-[7.5rem_minmax(0,1fr)] items-start gap-4 px-5 py-4">
           <dt><span class="chip chip-muted">Built</span></dt>
@@ -67,7 +67,7 @@ const total = sections.reduce((n, s) => n + s.rows.length, 0);
           </ul>
         </section>
 
-        <p class="text-body">Want it for your channels? <a href={waitlistHref} class="font-semibold text-accent underline">Join the waitlist</a> by e-mail.</p>
+        {waitlistOpen && <p class="text-body">Want it for your channels? <a href={waitlistHref} class="font-semibold text-accent underline">Join the waitlist</a> by e-mail.</p>}
       </div>
     </div>
   </div>

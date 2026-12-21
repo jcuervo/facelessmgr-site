@@ -11,7 +11,7 @@ listed here. Reports were not saved to Impeccable's storage.
 Decisions (owner, 21 Dec): fix the P1s and the layout bugs first; use the app's words for release states; make the
 demo data fit the "follow the 15:00 release" story rather than dropping it.
 
-Status: **Done**, **Partly done**, **In progress** (the current pass), **Pending** (not started), **Won't do** (with the reason).
+Status: **Done**, **Partly done**, **In progress** (the current pass), **Pending** (not started), **Deferred** (waits on a feature that is off), **Won't do** (with the reason).
 IDs: F = design review, A = audit (only where the design review had no matching finding).
 
 ## Findings
@@ -28,22 +28,22 @@ IDs: F = design review, A = audit (only where the design review had no matching 
 | A4 | P2 | Rundown, Features legend, diagram | Break at a 125–150% default text size | `minmax(0,…)` tracks, container query; reflow test at 125% | Done |
 | F27 | P3 | Header nav links | Tap areas about 19–24px tall (pass WCAG 2.5.8 by spacing, under 44px) | Vertical padding with negative margin | Done |
 | F6 | P2 | App screens | Internal IDs show: `long-youtube`, `reel-1`, "(code 6000)" | Hide in capture, or human labels in the demo | Pending |
-| F9 | P2 | Home "Join the waitlist" buttons | Look like sign-up but open the mail app, without saying so | "Join the waitlist by e-mail" and/or the mail icon | Pending |
-| F10 | P2 | Home hero actions | No plain address to copy if mailto does nothing | "or write to contact@facelessmgr.com" under the buttons | Pending |
-| F11 | P2 | How it's built, end | No next step for either audience | Closing line: write in, LinkedIn, waitlist link | Pending |
+| F9 | P2 | Home "Join the waitlist" buttons | Look like sign-up but open the mail app, without saying so | "Join the waitlist by e-mail" and/or the mail icon | Deferred: waitlist off (owner, 22 Dec); apply before turning it back on |
+| F10 | P2 | Home hero actions | No plain address to copy if mailto does nothing | "or write to contact@facelessmgr.com" under the buttons | Deferred: waitlist off (owner, 22 Dec); the address stays in the footer |
+| F11 | P2 | How it's built, end | No next step for either audience | Closing line: write in, LinkedIn, waitlist link | Done: ends with a link to Features; no byline or waitlist (owner, 22 Dec) |
 | F13 | P2 | Features and How it's built section indexes | No sign of the current section; no way back on phones | Small script to set `aria-current`; "Sections" link on phones | Pending |
-| F14 | P2 | Features, In use rows | Legend promises a first-seen date; some rows have none | Add dates from FEATURES.md, or soften the legend | Pending |
+| F14 | P2 | Features, In use rows | Legend promises a first-seen date; some rows have none | Add dates from FEATURES.md, or soften the legend | Done: legend softened; FEATURES.md has no date for those rows |
 | F16 | P2 | Features legend on phones | Fixed 7.5rem column squeezes the Built definition to 5 lines | One column on phones | Pending |
-| F18 | P2 | Home closing waitlist panel | The quietest block at the peak-end moment | A final rundown row "Your channel · NEEDS YOU" with the action, or button under the text | Pending |
+| F18 | P2 | Home closing waitlist panel | The quietest block at the peak-end moment | A final rundown row "Your channel · NEEDS YOU" with the action, or button under the text | Deferred: waitlist off; the panel is hidden |
 | F20 | P2 | Home phone first viewport | 7-line lede pushes the proof below the fold | Smaller, shorter lede on phones | Pending |
 | F26 | P2 | How it's built diagram | The approval gate, the thesis, is only a bold bullet | Draw the gate as its own node with the Approved / Missed fork | Pending |
 | F7 | P3 | Episode screen | "Approve all 3…" label truncated | Capture wider or shorter label | Pending |
 | F8 | P3 | Phone calendar capture | Cropped through a row | Crop at a row or day boundary | Pending |
-| F12 | P3 | How it's built end byline | Repeats the footer byline | Remove or replace with F11 | Pending |
+| F12 | P3 | How it's built end byline | Repeats the footer byline | Remove or replace with F11 | Done: byline is in the footer only (owner, 22 Dec) |
 | F15 | P3 | Features rows | Ragged date column | Date on the chip's line | Pending |
 | F16b | P3 | Features index on phones | Nine wrapping pills before content | `<details>` "Jump to section", or none on phones | Pending |
-| F17 | P3 | Home waitlist panel | `rounded-xl` (12px) is outside the 4/6/8px radii | `rounded-lg` | Pending |
-| F19 | P3 | Hero status line | "…yet. · Have an account? Sign in" reads oddly | "…not open to other users yet. Already using it? Sign in." | Pending |
+| F17 | P3 | Home waitlist panel | `rounded-xl` (12px) is outside the 4/6/8px radii | `rounded-lg` | Deferred: waitlist off; the panel is hidden |
+| F19 | P3 | Hero status line | "…yet. · Have an account? Sign in" reads oddly | "…not open to other users yet. Already using it? Sign in." | Done |
 | F21 | P3 | Rundown animation | The two chip words overlap mid-crossfade | Sequence the fade | Pending |
 | F22 | P3 | Rundown animation | The 18:00 row flips state, not the 15:00 one the page follows | Animate the 15:00 row through its states | Partly done: the 15:00 row now goes Scheduled → Published and 18:00 To approve → Scheduled, matching the steps; one row still carries each change |
 | F23 | P3 | Diagram, Calendar node | No connector to the app | Dashed connector on md+ | Pending |

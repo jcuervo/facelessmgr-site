@@ -244,7 +244,7 @@ Small, even radii: 4px for chips, field tags and calendar events; 6px for button
 
 ### Buttons
 Plain and tall, Inter Semibold 1.0625rem, 52px minimum height, 24px side padding, 6px radius, 8px gap to an optional trailing arrow icon.
-- **Primary:** tally teal fill, on-accent text; hover deepens. Used for Join the waitlist.
+- **Primary:** tally teal fill, on-accent text; hover deepens. Used for the hero's one main action: See every feature while the waitlist is off, Join the waitlist when it is on.
 - **Secondary:** transparent with a 1px line-strong border and ink text; hover turns the border ink and fills with surface.
 - **Focus:** a 3px teal outline offset 3px (global). Transitions run 0.2s on the expo-out curve.
 

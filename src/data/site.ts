@@ -4,6 +4,9 @@ export const links = {
   email: 'contact@facelessmgr.com',
 };
 
+/** Waitlist switch: off for now (owner, 2026-12-22). true brings back every waitlist button and the closing panel on Home. */
+export const waitlistOpen: boolean = false;
+
 const waitlistBody = [
   'Your channel(s):',
   'Platforms (YouTube, Facebook):',
@@ -18,7 +21,7 @@ export const waitlistHref =
 /** The date FEATURES.md was copied from; shown on the Features page and in the footer. */
 export const asOf = { iso: '2026-12-21', text: '21 December 2026' };
 
-/** Byline: the owner's name and LinkedIn profile (owner, 2026-12-21). */
+/** Byline: the owner's name and LinkedIn profile; footer only (owner, 2026-12-22). */
 export const byline: { name: string | null; href: string | null } = {
   name: 'Richard Gonzales',
   href: 'https://www.linkedin.com/in/chardgonzales/',
