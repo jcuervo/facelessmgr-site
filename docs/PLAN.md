@@ -56,7 +56,8 @@
 - Verify in browser; `critique`, `audit` (WCAG 2.2 AA), `polish`.
 
 ## Milestone 5 — Launch (Sprint 5, each step needs your OK)
-- Create GitHub repo; connect Cloudflare Pages; Playwright in GitHub Actions before deploy.
+- [x] GitHub repo `jcuervo/facelessmgr-site` (public), `main` pushed 2026-12-21; BRIEF.md kept out of git.
+- Connect Cloudflare Pages; Playwright in GitHub Actions before deploy; branch protection once CI runs.
 - DNS: apex to site, www → apex, remove any apex→app redirect; leave `app` CNAME grey and MX/SPF/DKIM/DMARC untouched; verify after.
 - Check e-mail still routes; link privacy page for Google verification.
 
