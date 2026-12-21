@@ -53,7 +53,7 @@ Undecided: the byline name and its link (LinkedIn or personal site). Until given
 
 ## Brand Commitments
 
-- Name: Faceless Manager. Logo and icon: `~/Desktop/FacelessManager/app/logo.png`, `app/icon.png` (a faceless figure in a suit).
+- Name: Faceless Manager. Logo for this site: `~/Desktop/faceless_manager_logo_1024.png` (owner, 2026-12-21; black faceless figure in a suit on a transparent ground, so on dark it needs a light disc). The app's own `app/logo.png` and `app/icon.png` are the earlier versions.
 - Uses the app's brand: teal accent `#0f7d68` light / `#1abb9c` dark, Inter, colours from the app's DESIGN.md. The site may be moderately more expressive than the deliberately plain app (owner, 2026-12-21); the app itself stays plain.
 - Copy is plain and specific, like the app's: it says what happens.
 - A "Built by <owner>" byline in the footer and on How it's built, linking out (owner, 2026-12-21).

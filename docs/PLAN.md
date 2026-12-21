@@ -48,6 +48,7 @@
 ## Milestone 3 — Visual direction (Sprint 3)
 - Brand tokens from app DESIGN.md (teal #0f7d68 / #1abb9c, type).
 - One or two comps; you pick one. Light + dark.
+- [x] Done 2026-12-21: owner chose **Running order** (a broadcast rundown: each release a timed row with a worded status; nothing airs until cleared) over Registered post, Darkroom and the usual split hero. Schibsted Grotesk for large headings, Inter for the rest; product screens as code-drawn samples marked "Sample". Sketches checked in dark and light: `.impeccable/mocks/decision/model-pick.html`, `model-pick-light.html`. Direction contract: `.impeccable/surfaces/src-pages-index-astro.md`.
 
 ## Milestone 4 — Build v1 (Sprint 4)
 - Scaffold Astro + Tailwind v4 locally (`astro add tailwind`); Home, Features, How it's built, footer links.
