@@ -36,22 +36,22 @@ IDs: F = design review, A = audit (only where the design review had no matching 
 | F16 | P2 | Features legend on phones | Fixed 7.5rem column squeezes the Built definition to 5 lines | One column on phones | Done |
 | F18 | P2 | Home closing waitlist panel | The quietest block at the peak-end moment | A final rundown row "Your channel · NEEDS YOU" with the action, or button under the text | Deferred: waitlist off; the panel is hidden |
 | F20 | P2 | Home phone first viewport | 7-line lede pushes the proof below the fold | Smaller, shorter lede on phones | Done: shorter lede at every width, smaller with tighter spacing on phones; the first running order row shows at 390 x 844 |
-| F26 | P2 | How it's built diagram | The approval gate, the thesis, is only a bold bullet | Draw the gate as its own node with the Approved / Missed fork | Pending |
+| F26 | P2 | How it's built diagram | The approval gate, the thesis, is only a bold bullet | Draw the gate as its own node with the Approved / Missed fork | Done: the gate is its own step, forking to Approved and Missed |
 | F7 | P3 | Episode screen | "Approve all 3…" label truncated | Capture wider or shorter label | Pending |
 | F8 | P3 | Phone calendar capture | Cropped through a row | Crop at a row or day boundary | Pending |
 | F12 | P3 | How it's built end byline | Repeats the footer byline | Remove or replace with F11 | Done: byline is in the footer only (owner, 22 Dec) |
-| F15 | P3 | Features rows | Ragged date column | Date on the chip's line | Pending |
+| F15 | P3 | Features rows | Ragged date column | Date on the chip's line | Done: chip and date on one line, in a left-aligned column |
 | F16b | P3 | Features index on phones | Nine wrapping pills before content | `<details>` "Jump to section", or none on phones | Done: the pills are now the "Jump to section" bar |
-| F17 | P3 | Home waitlist panel | `rounded-xl` (12px) is outside the 4/6/8px radii | `rounded-lg` | Deferred: waitlist off; the panel is hidden |
+| F17 | P3 | Home waitlist panel | `rounded-xl` (12px) is outside the 4/6/8px radii | `rounded-lg` | Done (the panel itself is hidden while the waitlist is off) |
 | F19 | P3 | Hero status line | "…yet. · Have an account? Sign in" reads oddly | "…not open to other users yet. Already using it? Sign in." | Done |
-| F21 | P3 | Rundown animation | The two chip words overlap mid-crossfade | Sequence the fade | Pending |
-| F22 | P3 | Rundown animation | The 18:00 row flips state, not the 15:00 one the page follows | Animate the 15:00 row through its states | Partly done: the 15:00 row now goes Scheduled → Published and 18:00 To approve → Scheduled, matching the steps; one row still carries each change |
-| F23 | P3 | Diagram, Calendar node | No connector to the app | Dashed connector on md+ | Pending |
-| F24 | P3 | Diagram on phones | Calendar reads as a step after publishing | Order it before the app on phones | Pending |
-| F25 | P3 | Diagram caption vs arrows | Caption says the toolkit sends details to the app; no arrow | Add the path or reword | Pending |
-| F28 | P3 | Home "Where it publishes" field tags | Look clickable; style not in DESIGN.md | Plain muted text or a row list | Pending |
-| A7 | P3 | DESIGN.md vs code | 0.9375rem and 0.875rem type steps and the 12px radius are undocumented (29 detector advisories) | Record them in DESIGN.md (see F17) | Pending |
-| A8 | P3 | `Screen.astro` shadow | Literal colour; vanishes in dark | `--c-shadow` token, stronger in dark | Pending |
+| F21 | P3 | Rundown animation | The two chip words overlap mid-crossfade | Sequence the fade | Done: one chip leaves before the next arrives |
+| F22 | P3 | Rundown animation | The 18:00 row flips state, not the 15:00 one the page follows | Animate the 15:00 row through its states | Done: the 15:00 row alone goes To approve → Scheduled → Published |
+| F23 | P3 | Diagram, Calendar node | No connector to the app | Dashed connector on md+ | Done |
+| F24 | P3 | Diagram on phones | Calendar reads as a step after publishing | Order it before the app on phones | Done: on phones Calendar sits beside Drive, both leading into the app |
+| F25 | P3 | Diagram caption vs arrows | Caption says the toolkit sends details to the app; no arrow | Add the path or reword | Done: toolkit node and caption reworded |
+| F28 | P3 | Home "Where it publishes" field tags | Look clickable; style not in DESIGN.md | Plain muted text or a row list | Done: plain sentences |
+| A7 | P3 | DESIGN.md vs code | 0.9375rem and 0.875rem type steps and the 12px radius are undocumented (29 detector advisories) | Record them in DESIGN.md (see F17) | Done: type steps recorded; no 12px radius left |
+| A8 | P3 | `Screen.astro` shadow | Literal colour; vanishes in dark | `--c-shadow` token, stronger in dark | Done: `--c-shadow` |
 | A9 | P3 | Rundown caption | Describes five rows; phones show three | Count-neutral caption or visually-hidden rows | Done |
 
 ## Checked and not issues

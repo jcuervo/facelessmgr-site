@@ -23,7 +23,7 @@
   --c-amber: #a14a08; --c-amber-soft: #fdf3e1;
   --c-red: #bb2828; --c-red-soft: #fcecec;
   --c-blue: #0560b6; --c-blue-soft: #e8f1fb;
-  --c-disc: #ffffff;
+  --c-disc: #ffffff; --c-shadow: rgb(15 22 35 / 0.35);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -34,7 +34,7 @@
     --c-amber: #f5b544; --c-amber-soft: #3a3223;
     --c-red: #f98a8a; --c-red-soft: #3d2833;
     --c-blue: #6cb4f0; --c-blue-soft: #1b3350;
-    --c-disc: #e6ebf2;
+    --c-disc: #e6ebf2; --c-shadow: rgb(0 0 0 / 0.8);
   }
 }
 

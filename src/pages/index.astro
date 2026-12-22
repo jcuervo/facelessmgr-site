@@ -104,18 +104,13 @@ const byHand = [
         <div class="bg-surface p-6 sm:p-8">
           <h3 class="h3">YouTube</h3>
           <p class="mt-3 text-body">Long-form videos and Shorts, uploaded from Drive and scheduled for their release time.</p>
-          <ul class="mt-5 flex flex-wrap gap-2" aria-label="Set from the release">
-            {['Title', 'Description', 'Tags', 'Category', 'Language', 'Made for kids', 'AI disclosure'].map((t) => <li class="rounded-[4px] bg-sunken px-2 py-1 text-[0.8125rem] font-medium text-muted ring-1 ring-line">{t}</li>)}
-          </ul>
-          <p class="mt-5 text-body">A Short's description gets the real link to its long-form video.</p>
+          <p class="mt-4 text-body">Title, description, tags, category, language, made-for-kids and AI disclosure are set from the release.</p>
+          <p class="mt-4 text-body">A Short's description gets the real link to its long-form video.</p>
         </div>
         <div class="bg-surface p-6 sm:p-8">
           <h3 class="h3">Facebook Page</h3>
           <p class="mt-3 text-body">Reels up to 90 seconds with a cover, and longer videos, uploaded and scheduled.</p>
-          <ul class="mt-5 flex flex-wrap gap-2" aria-label="Set for you">
-            {['Captions', 'AI label', 'Reel cover'].map((t) => <li class="rounded-[4px] bg-sunken px-2 py-1 text-[0.8125rem] font-medium text-muted ring-1 ring-line">{t}</li>)}
-          </ul>
-          <p class="mt-5 text-body">Captions and the AI label are set for you.</p>
+          <p class="mt-4 text-body">Captions and the AI label are set for you.</p>
         </div>
       </div>
       <p class="mt-8 text-[1.0625rem] text-body">Several channels in one account, each with its own Calendar, Drive, YouTube and Facebook connections.</p>
@@ -141,7 +136,7 @@ const byHand = [
 
   <!-- Waitlist: the close, shown only while the waitlist is open (src/data/site.ts) -->
   {waitlistOpen && <section aria-labelledby="waitlist" class="mx-auto max-w-[1328px] px-5 sm:px-10">
-    <div class="grid gap-8 rounded-xl bg-surface px-6 py-12 text-ink ring-1 ring-line sm:px-12 lg:grid-cols-[1fr_auto] lg:items-end lg:py-16">
+    <div class="grid gap-8 rounded-lg bg-surface px-6 py-12 text-ink ring-1 ring-line sm:px-12 lg:grid-cols-[1fr_auto] lg:items-end lg:py-16">
       <div class="max-w-[40rem]">
         <h2 id="waitlist" class="font-display text-[clamp(2rem,1.4rem+2.4vw,3.25rem)] leading-[1.02] font-black tracking-[-0.02em] text-ink">Want it for your channels?</h2>
         <p class="mt-5 text-[1.0625rem] text-body">Faceless Manager runs its owner's channels today and is not open to other users yet. If you would use it, send a short note about your channels. It helps decide what comes next. No dates or prices are promised.</p>
@@ -154,5 +149,3 @@ const byHand = [
   </section>}
 </Base>
 
-<style>
-</style>

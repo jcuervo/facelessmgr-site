@@ -1,18 +1,19 @@
 ---
 /**
  * The sample running order: the app's demo day, Wednesday 23 December, just after 15:00, in the app's own words for
- * a release's state. Its markup holds the final state; the CSS plays the change once on load (To approve →
- * Scheduled, Scheduled → Published) and shows the final state at once under reduced motion. Data is made up, and
+ * a release's state. Its markup holds the final state; on load the CSS plays the 15:00 row once through its states
+ * (To approve → Scheduled → Published), one chip leaving before the next arrives. Under reduced motion the final
+ * state shows at once. Data is made up, and
  * matches the app's demo (the screens further down the page).
  * Rows lay out by the running order's own width (container query), not the window's.
  */
 type Status = 'published' | 'scheduled' | 'wait' | 'missed';
-interface Row { time: string; title: string; where: string; status: Status; from?: Status; delay?: number; live?: boolean }
+interface Row { time: string; title: string; where: string; status: Status; from?: [Status, Status]; live?: boolean }
 const rows: Row[] = [
   { time: '09:00', title: 'Why the bridge sang', where: 'Lantern Atlas · YouTube Short', status: 'missed' },
-  { time: '15:00', title: 'The lighthouse that moved inland', where: 'Lantern Atlas · YouTube', status: 'published', from: 'scheduled', delay: 2.4, live: true },
+  { time: '15:00', title: 'The lighthouse that moved inland', where: 'Lantern Atlas · YouTube', status: 'published', from: ['wait', 'scheduled'], live: true },
   { time: '16:30', title: 'The lighthouse that moved inland', where: 'Lantern Atlas · Facebook Reel', status: 'scheduled' },
-  { time: '18:00', title: 'Salt roads of the north', where: 'Tidewater Stories · YouTube', status: 'scheduled', from: 'wait', delay: 1.2 },
+  { time: '18:00', title: 'Salt roads of the north', where: 'Tidewater Stories · YouTube', status: 'scheduled' },
   { time: '21:00', title: 'Salt roads of the north', where: 'Tidewater Stories · Facebook Reel', status: 'scheduled' },
 ];
 const label: Record<Status, string> = { published: 'Published', scheduled: 'Scheduled', wait: 'To approve', missed: 'Missed' };
@@ -28,15 +29,14 @@ const chip: Record<Status, string> = { published: 'chip chip-on', scheduled: 'ch
   </div>
   <ol class="divide-y divide-line">
     {rows.map((r, i) => (
-      <li class:list={['row grid grid-cols-[4.25rem_minmax(0,1fr)] items-center gap-x-4 gap-y-2 px-4 py-4 @[30rem]:grid-cols-[5.5rem_minmax(0,1fr)_auto] @[30rem]:px-6', r.live && 'is-live', (i === 2 || i === 4) && 'max-sm:hidden']}
-          style={r.delay ? `--d:${r.delay}s` : undefined}>
+      <li class:list={['row grid grid-cols-[4.25rem_minmax(0,1fr)] items-center gap-x-4 gap-y-2 px-4 py-4 @[30rem]:grid-cols-[5.5rem_minmax(0,1fr)_auto] @[30rem]:px-6', r.live && 'is-live', (i === 2 || i === 4) && 'max-sm:hidden']}>
         <span class="tnum font-display text-[1.375rem] font-bold text-ink @[30rem]:text-2xl">{r.time}</span>
         <span class="min-w-0">
           <span class="block font-semibold leading-snug text-ink">{r.title}</span>
           <span class="block text-sm text-muted">{r.where}</span>
         </span>
         <span class="status relative col-start-2 justify-self-start @[30rem]:col-start-3 @[30rem]:justify-self-end">
-          {r.from && <span class:list={[chip[r.from], 'from absolute right-0 top-0']} aria-hidden="true">{label[r.from]}</span>}
+          {r.from?.map((f, n) => <span class:list={[chip[f], `from from-${n + 1} absolute right-0 top-0`]} aria-hidden="true">{label[f]}</span>)}
           <span class:list={[chip[r.status], r.from && 'to']}>{label[r.status]}</span>
         </span>
       </li>
@@ -50,12 +50,14 @@ const chip: Record<Status, string> = { published: 'chip chip-on', scheduled: 'ch
   .rundown .is-live { background: var(--c-accent-soft); }
   @container (width < 30rem) { .rundown .from { left: 0; right: auto; } }
   @media (prefers-reduced-motion: no-preference) {
-    .rundown .from { animation: out .45s var(--ease-out-expo) var(--d, 0s) backwards; }
-    .rundown .to { animation: in .45s var(--ease-out-expo) var(--d, 0s) backwards; }
-    .rundown .is-live { animation: live .6s var(--ease-out-expo) var(--d, 0s) backwards; }
+    .rundown .from-1 { animation: out .2s ease-in 1.2s backwards; }
+    .rundown .from-2 { animation: pass 1.6s linear 1.4s; }
+    .rundown .to { animation: in .35s var(--ease-out-expo) 3s backwards; }
+    .rundown .is-live { animation: live .6s var(--ease-out-expo) 3s backwards; }
     .rundown .tally { animation: tally 1.2s ease-in-out 4 alternate; }
   }
   @keyframes out { from { opacity: 1; } to { opacity: 0; transform: translateY(-4px); } }
+  @keyframes pass { from { opacity: 0; transform: translateY(4px); } 15%, 87% { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-4px); } }
   @keyframes in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; } }
   @keyframes live { from { background: transparent; } }
   @keyframes tally { to { opacity: .25; } }

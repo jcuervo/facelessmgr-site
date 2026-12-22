@@ -35,14 +35,14 @@ const total = sections.reduce((n, s) => n + s.rows.length, 0);
             <h2 id={s.id} class="h3 text-[1.625rem]">{s.title}</h2>
             <ul class="frame mt-5 divide-y divide-line">
               {s.rows.map((r) => (
-                <li class="grid gap-x-6 gap-y-2 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_11rem] sm:px-6">
+                <li class="grid gap-x-6 gap-y-2 px-5 py-4 sm:px-6 md:grid-cols-[minmax(0,1fr)_13.5rem]">
                   <div>
                     <p class="text-ink">{r.text}</p>
                     {r.note && <p class="mt-1 text-[0.9375rem] text-muted">{r.note}</p>}
                   </div>
-                  <div class="sm:text-right">
+                  <div>
                     {r.state.kind === 'in-use'
-                      ? <span class="inline-flex flex-wrap items-center gap-2 sm:justify-end"><span class="chip chip-ok">In use</span>{r.state.since && <span class="tnum text-[0.875rem] text-muted">since {r.state.since}</span>}</span>
+                      ? <span class="inline-flex flex-wrap items-center gap-2"><span class="chip chip-ok">In use</span>{r.state.since && <span class="tnum text-[0.875rem] text-muted">since {r.state.since}</span>}</span>
                       : <span class="chip chip-muted">Built</span>}
                   </div>
                 </li>
