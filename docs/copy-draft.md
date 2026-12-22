@@ -120,4 +120,4 @@ Built by [name — placeholder].
 ---
 
 ## Footer
-Features · How it's built · Sign in · Privacy · contact@facelessmgr.com · Built by [name]
+Features · How it's built · Sign in · Privacy · This site on GitHub · contact@facelessmgr.com · Built by [name]

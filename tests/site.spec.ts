@@ -29,6 +29,7 @@ for (const p of pages) {
       const footer = page.getByRole('contentinfo');
       await expect(footer.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
       await expect(footer.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', 'https://app.facelessmgr.com/login');
+      await expect(footer.getByRole('link', { name: 'This site on GitHub' })).toHaveAttribute('href', 'https://github.com/jcuervo/facelessmgr-site');
     });
 
     test('has no WCAG 2.2 AA violations', async ({ page }) => {

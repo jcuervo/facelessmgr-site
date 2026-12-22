@@ -2,6 +2,8 @@ export const links = {
   signIn: 'https://app.facelessmgr.com/login',
   privacy: '/privacy',
   email: 'contact@facelessmgr.com',
+  /** This site's code. The app's own repo is private: never link to it. */
+  source: 'https://github.com/jcuervo/facelessmgr-site',
 };
 
 /** Waitlist switch: off for now (owner, 2026-12-22). true brings back every waitlist button and the closing panel on Home. */
