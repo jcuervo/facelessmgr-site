@@ -27,31 +27,31 @@ IDs: F = design review, A = audit (only where the design review had no matching 
 | A5 | P2 | Home, Approve band | No side padding: text sits flush on the tinted band (phones and desktop) | Inline padding with a matching negative margin | Done |
 | A4 | P2 | Rundown, Features legend, diagram | Break at a 125–150% default text size | `minmax(0,…)` tracks, container query; reflow test at 125% | Done |
 | F27 | P3 | Header nav links | Tap areas about 19–24px tall (pass WCAG 2.5.8 by spacing, under 44px) | Vertical padding with negative margin | Done |
-| F6 | P2 | App screens | Internal IDs show: `long-youtube`, `reel-1`, "(code 6000)" | Hide in capture, or human labels in the demo | Pending |
+| F6 | P2 | App screens | Internal IDs show: `long-youtube`, `reel-1`, "(code 6000)" | Hide in capture, or human labels in the demo | Done: the capture script leaves the app's release keys and error code out of the screens; nothing else is changed |
 | F9 | P2 | Home "Join the waitlist" buttons | Look like sign-up but open the mail app, without saying so | "Join the waitlist by e-mail" and/or the mail icon | Deferred: waitlist off (owner, 22 Dec); apply before turning it back on |
 | F10 | P2 | Home hero actions | No plain address to copy if mailto does nothing | "or write to contact@facelessmgr.com" under the buttons | Deferred: waitlist off (owner, 22 Dec); the address stays in the footer |
 | F11 | P2 | How it's built, end | No next step for either audience | Closing line: write in, LinkedIn, waitlist link | Done: ends with a link to Features; no byline or waitlist (owner, 22 Dec) |
-| F13 | P2 | Features and How it's built section indexes | No sign of the current section; no way back on phones | Small script to set `aria-current`; "Sections" link on phones | Pending |
+| F13 | P2 | Features and How it's built section indexes | No sign of the current section; no way back on phones | Small script to set `aria-current`; "Sections" link on phones | Done: the index marks the section being read; on phones a "Jump to section" bar stays at the top |
 | F14 | P2 | Features, In use rows | Legend promises a first-seen date; some rows have none | Add dates from FEATURES.md, or soften the legend | Done: legend softened; FEATURES.md has no date for those rows |
-| F16 | P2 | Features legend on phones | Fixed 7.5rem column squeezes the Built definition to 5 lines | One column on phones | Pending |
+| F16 | P2 | Features legend on phones | Fixed 7.5rem column squeezes the Built definition to 5 lines | One column on phones | Done |
 | F18 | P2 | Home closing waitlist panel | The quietest block at the peak-end moment | A final rundown row "Your channel · NEEDS YOU" with the action, or button under the text | Deferred: waitlist off; the panel is hidden |
-| F20 | P2 | Home phone first viewport | 7-line lede pushes the proof below the fold | Smaller, shorter lede on phones | Pending |
-| F26 | P2 | How it's built diagram | The approval gate, the thesis, is only a bold bullet | Draw the gate as its own node with the Approved / Missed fork | Pending |
-| F7 | P3 | Episode screen | "Approve all 3…" label truncated | Capture wider or shorter label | Pending |
-| F8 | P3 | Phone calendar capture | Cropped through a row | Crop at a row or day boundary | Pending |
+| F20 | P2 | Home phone first viewport | 7-line lede pushes the proof below the fold | Smaller, shorter lede on phones | Done: shorter lede at every width, smaller with tighter spacing on phones; the first running order row shows at 390 x 844 |
+| F26 | P2 | How it's built diagram | The approval gate, the thesis, is only a bold bullet | Draw the gate as its own node with the Approved / Missed fork | Done: the gate is its own step, forking to Approved and Missed |
+| F7 | P3 | Episode screen | "Approve all 3…" label truncated | Capture wider or shorter label | Won't do: not truncated; it is the app's full label, and the "…" means it opens a dialog |
+| F8 | P3 | Phone calendar capture | Cropped through a row | Crop at a row or day boundary | Done: phone captures of a list end on a row edge |
 | F12 | P3 | How it's built end byline | Repeats the footer byline | Remove or replace with F11 | Done: byline is in the footer only (owner, 22 Dec) |
-| F15 | P3 | Features rows | Ragged date column | Date on the chip's line | Pending |
-| F16b | P3 | Features index on phones | Nine wrapping pills before content | `<details>` "Jump to section", or none on phones | Pending |
-| F17 | P3 | Home waitlist panel | `rounded-xl` (12px) is outside the 4/6/8px radii | `rounded-lg` | Deferred: waitlist off; the panel is hidden |
+| F15 | P3 | Features rows | Ragged date column | Date on the chip's line | Done: chip and date on one line, in a left-aligned column |
+| F16b | P3 | Features index on phones | Nine wrapping pills before content | `<details>` "Jump to section", or none on phones | Done: the pills are now the "Jump to section" bar |
+| F17 | P3 | Home waitlist panel | `rounded-xl` (12px) is outside the 4/6/8px radii | `rounded-lg` | Done (the panel itself is hidden while the waitlist is off) |
 | F19 | P3 | Hero status line | "…yet. · Have an account? Sign in" reads oddly | "…not open to other users yet. Already using it? Sign in." | Done |
-| F21 | P3 | Rundown animation | The two chip words overlap mid-crossfade | Sequence the fade | Pending |
-| F22 | P3 | Rundown animation | The 18:00 row flips state, not the 15:00 one the page follows | Animate the 15:00 row through its states | Partly done: the 15:00 row now goes Scheduled → Published and 18:00 To approve → Scheduled, matching the steps; one row still carries each change |
-| F23 | P3 | Diagram, Calendar node | No connector to the app | Dashed connector on md+ | Pending |
-| F24 | P3 | Diagram on phones | Calendar reads as a step after publishing | Order it before the app on phones | Pending |
-| F25 | P3 | Diagram caption vs arrows | Caption says the toolkit sends details to the app; no arrow | Add the path or reword | Pending |
-| F28 | P3 | Home "Where it publishes" field tags | Look clickable; style not in DESIGN.md | Plain muted text or a row list | Pending |
-| A7 | P3 | DESIGN.md vs code | 0.9375rem and 0.875rem type steps and the 12px radius are undocumented (29 detector advisories) | Record them in DESIGN.md (see F17) | Pending |
-| A8 | P3 | `Screen.astro` shadow | Literal colour; vanishes in dark | `--c-shadow` token, stronger in dark | Pending |
+| F21 | P3 | Rundown animation | The two chip words overlap mid-crossfade | Sequence the fade | Done: one chip leaves before the next arrives |
+| F22 | P3 | Rundown animation | The 18:00 row flips state, not the 15:00 one the page follows | Animate the 15:00 row through its states | Done: the 15:00 row alone goes To approve → Scheduled → Published |
+| F23 | P3 | Diagram, Calendar node | No connector to the app | Dashed connector on md+ | Done |
+| F24 | P3 | Diagram on phones | Calendar reads as a step after publishing | Order it before the app on phones | Done: on phones Calendar sits beside Drive, both leading into the app |
+| F25 | P3 | Diagram caption vs arrows | Caption says the toolkit sends details to the app; no arrow | Add the path or reword | Done: toolkit node and caption reworded |
+| F28 | P3 | Home "Where it publishes" field tags | Look clickable; style not in DESIGN.md | Plain muted text or a row list | Done: plain sentences |
+| A7 | P3 | DESIGN.md vs code | 0.9375rem and 0.875rem type steps and the 12px radius are undocumented (29 detector advisories) | Record them in DESIGN.md (see F17) | Done: type steps recorded; no 12px radius left |
+| A8 | P3 | `Screen.astro` shadow | Literal colour; vanishes in dark | `--c-shadow` token, stronger in dark | Done: `--c-shadow` |
 | A9 | P3 | Rundown caption | Describes five rows; phones show three | Count-neutral caption or visually-hidden rows | Done |
 
 ## Checked and not issues
@@ -82,3 +82,39 @@ IDs: F = design review, A = audit (only where the design review had no matching 
   the lighthouse release at 15:00 on Wednesday 23 December; the Publish step shows the same episode page Published.
   The hero running order is that Wednesday, in the app's words (To approve, Scheduled, Published, Missed), and its
   caption no longer counts rows.
+
+# Second review, 22 December 2026
+
+Critique (design review and detector run separately) and technical audit of Home, Features, How it's built and Privacy,
+after the first round's fixes. Not saved to Impeccable's storage. IDs: G, so they don't clash with the first round's F and A.
+
+- Critique: **25/36** (69%, Acceptable; Good starts at 70%). First round 19/28 (68%): a different set of heuristics was scored, so compare
+  the percentages with care. Scores: status 3, real-world match 3, control 3, consistency 3, error prevention n/a,
+  recognition 3, flexibility 3, minimalist 3, error recovery 1 (no 404 page), help 3.
+- Audit: **17/20** (Good; was 15/20). Accessibility 3, Performance 4, Theming 4, Responsive 3, Implementation integrity 3.
+- Not covered: Safari, Firefox, screen readers, real phones, and what Cloudflare serves.
+
+| ID | P | Where | What | Fix | Status |
+|---|---|---|---|---|---|
+| G1 | P1 | /features header, `features.astro` | From 1024 to about 1180px the legend squeezes to a sliver (86px of text at 1024) and pushes the heading to y=512 | Keep the header stacked until xl; align to the top | Done: stacked until 1280px |
+| G2 | P2 | Home, end of page | With the waitlist off the page stops on the by-hand list: no closing line, no next step | A short close from approved copy, linking to Features and How it's built | Done: a closing band with the rule and both links, while the waitlist is off |
+| G3 | P2 | Home hero | Nothing in the page's body leads to How it's built, the page meant for the portfolio audience | Secondary hero button "How it's built" | Done |
+| G4 | P2 | Whole site | No 404 page of our own | `404.astro` with links to Home and Features | Done: `404.astro`; check that Cloudflare serves it (M5) |
+| G5 | P2 | Home screens, 768 to about 1100px | Desktop captures shrink to 50-64% at 768, too small to read | Phone or tighter captures up to about 1024 | Done: phone captures beside the text below 1024px; full-width captures from 1024 to 1280px |
+| G6 | P2 | Home hero on phones | The 15:00 row changes state around the fold and finishes in about 3 seconds, so most phone visitors miss it | Start it when the row comes into view; final state as the fallback | Done |
+| G7 | P2 | Home step 1; Features | "The production toolkit" is not explained | "the owner's own production toolkit" (PRODUCT.md's phrase) | Done: "its owner's own production toolkit" |
+| G8 | P2 | How it's built on phones, platform limits | In use / Built chips stretch across the row (308px) and look like empty fields | `justify-self-start` | Done |
+| G9 | P2 | All pages on phones, text size 200% | Home scrolls sideways by 109px, the others by 28px; some Features rows and diagram boxes clip text. At 150% only one diagram box is affected (21px) | Let the header and rows wrap; `overflow-wrap`; diagram in one column at large text | Done: test at a 200% default text size on every page |
+| G10 | P2 | Dependencies | Astro 6.4.8 and its image library have published advisories (1 critical, 3 high). The affected parts (image optimizer, server rendering) are not used by this static site, but the fixes are only in Astro 7 | Upgrade to Astro 7 with M5; needs Node 22.23 or later | Deferred to M5 (owner, 22 Dec) |
+| G11 | P3 | /features intro | Does not say how many are In use (26) and Built (20) | Print the counts in the legend | Done |
+| G12 | P3 | Hero vs screens; Home vs Features | Titles in two letter cases; the by-hand list worded two ways | Match the app's title case; share one list | Done |
+| G13 | P3 (P2 at launch) | Shared head | No share image, so a LinkedIn link has no picture of ours | One 1200x630 image; already in PLAN.md M5 | Deferred to M5 (owner, 22 Dec) |
+| G14 | P3 | Home Overview screen on phones | Cut mid-row | End on a row edge, as the other lists do | Done |
+| G15 | P3 | How it's built diagram | Text says release details go straight to the app; the only arrow goes to Drive | Label the arrow "files", or draw the second path | Done: the Drive arrows say "files" |
+| G16 | P3 | Footer links on phones | 19px tall (pass WCAG 2.5.8 by spacing) | Same padding as the header links | Done |
+| G17 | P3 | Lists and definitions | Single-word last lines: `text-wrap: pretty` covers only `p` | Add `li, dd` | Done |
+
+Checked and fine: no layout shift; largest text painted within about 0.15 s locally; a phone downloads about 155-170 KB on the inner
+pages and 360 KB on Home over a full scroll (uncompressed); lowest text contrast 4.71:1 light, 5.2:1 dark; no axe violations; focus never hidden by the
+phone bar; WCAG text spacing causes no loss except shortened screen titles. Detector: Inter "overused" is a false
+positive (brand font); its type-size advisories read only DESIGN.md's front matter, and the text documents the sizes.

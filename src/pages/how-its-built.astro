@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import SectionIndex from '../components/SectionIndex.astro';
 import Icon from '../components/Icon.astro';
 
 const limits = [
@@ -26,68 +27,71 @@ const sections = [
       <p class="mt-6 text-[1.125rem] text-body">Why approval is the product, how the pieces fit, and what I learned working inside YouTube's and Meta's limits.</p>
     </header>
 
-    <div class="mt-16 grid gap-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
-      <nav aria-label="On this page" class="hidden lg:sticky lg:top-8 lg:block lg:self-start">
-        <ul class="flex flex-col gap-0.5">
-          {sections.map(([id, t]) => <li><a href={`#${id}`} class="block rounded-md px-2.5 py-1.5 text-[0.9375rem] text-muted no-underline hover:bg-surface hover:text-ink">{t}</a></li>)}
-        </ul>
-      </nav>
+    <div class="mt-12 lg:mt-16 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
+      <SectionIndex label="On this page" items={sections.map(([id, title]) => ({ id, title }))} />
 
       <div class="prose-measure space-y-16 text-[1.0625rem] leading-[1.7] text-body">
-        <section aria-labelledby="why" class="scroll-mt-8">
+        <section aria-labelledby="why">
           <h2 id="why" class="h3 text-[1.75rem]">Why the gate is the product</h2>
           <p class="mt-4">I make faceless video episodes, and I wanted their publishing to run on a schedule without anything going public that I had not seen. So approval is not a setting you can turn off. If I have not approved a release by its time, nothing is uploaded: Faceless Manager tells me it was missed and leaves it.</p>
         </section>
 
-        <section aria-labelledby="shape" class="scroll-mt-8">
+        <section aria-labelledby="shape">
           <h2 id="shape" class="h3 text-[1.75rem]">The shape of it</h2>
           <p class="mt-4">Episodes come from my own toolkit, which pushes the files to Drive and the release details to the app. The app never takes uploads in the browser.</p>
           <figure class="mt-8 lg:-mr-[min(10rem,calc((100vw-min(100vw,1328px))/2+16px))]">
-            <ol class="grid gap-3 text-[0.9375rem] leading-snug md:grid-cols-[1fr_auto_1fr_auto_1.6fr_auto_1fr] md:items-stretch" aria-label="How an episode travels">
-              <li class="frame p-4"><p class="font-semibold text-ink">Production toolkit</p><p class="mt-1 text-muted">Pushes files and release details</p></li>
-              <li aria-hidden="true" class="grid place-items-center text-line-strong"><Icon name="arrow" class="size-5 max-md:rotate-90" /></li>
-              <li class="frame p-4"><p class="font-semibold text-ink">Google Drive</p><p class="mt-1 text-muted">One folder per channel</p></li>
-              <li aria-hidden="true" class="grid place-items-center text-line-strong"><Icon name="arrow" class="size-5 max-md:rotate-90" /></li>
-              <li class="rounded-lg border-2 border-accent bg-accent-soft p-4">
+            <ol class="diagram text-[0.9375rem] leading-snug" aria-label="How an episode travels">
+              <li class="n-toolkit frame p-4"><p class="font-semibold text-ink">Production toolkit</p><p class="mt-1 text-muted">Sends the files to Drive and the release details to the app</p></li>
+              <li class="a-toolkit arrow" aria-hidden="true"><span class="text-[0.875rem] text-muted">files</span><Icon name="arrow" class="size-5 max-md:rotate-90" /></li>
+              <li class="n-drive frame p-4"><p class="font-semibold text-ink">Google Drive</p><p class="mt-1 text-muted">One folder per channel</p></li>
+              <li class="a-drive arrow" aria-hidden="true"><span class="text-[0.875rem] text-muted">files</span><Icon name="arrow" class="size-5 max-md:rotate-90" /></li>
+              <li class="n-calendar frame border-dashed border-line-strong p-4"><p class="font-semibold text-ink">Google Calendar</p><p class="mt-1 text-muted">Holds the schedule</p></li>
+              <li class="a-calendar arrow" aria-hidden="true"><Icon name="arrow" class="size-5 rotate-90 md:rotate-180" /></li>
+              <li class="n-app frame p-4">
                 <p class="font-semibold text-ink">Faceless Manager</p>
-                <p class="mt-1 text-body">Next.js on Google Cloud Run, Neon Postgres</p>
-                <ul class="mt-3 space-y-1 text-[0.875rem] text-body">
-                  <li>Cloud Scheduler: the hourly check</li>
-                  <li>Cloud Tasks: each upload</li>
-                  <li class="font-semibold text-ink">The approval gate</li>
-                </ul>
+                <p class="mt-1 text-muted">Next.js on Google Cloud Run, Neon Postgres. Cloud Scheduler runs the hourly check; Cloud Tasks runs each upload.</p>
               </li>
-              <li aria-hidden="true" class="grid place-items-center text-line-strong"><Icon name="arrow" class="size-5 max-md:rotate-90" /></li>
-              <li class="frame p-4"><p class="font-semibold text-ink">YouTube and Facebook</p><p class="mt-1 text-muted">Uploaded and scheduled once approved</p></li>
-              <li class="frame border-dashed p-4 md:col-start-5"><p class="font-semibold text-ink">Google Calendar</p><p class="mt-1 text-muted">Holds the schedule, beside the app</p></li>
+              <li class="a-app arrow" aria-hidden="true"><Icon name="arrow" class="size-5 rotate-90" /></li>
+              <li class="n-gate rounded-lg border-2 border-accent bg-accent-soft p-4 text-center">
+                <p class="font-display text-[1.375rem] font-extrabold text-ink">The approval gate</p>
+                <p class="mt-1 text-body">Has a person approved this release by its time?</p>
+              </li>
+              <li class="n-yes">
+                <span class="arrow" aria-hidden="true"><Icon name="arrow" class="size-5 rotate-90" /></span>
+                <div class="frame p-4"><span class="chip chip-ok">Approved</span><p class="mt-3 font-semibold text-ink">YouTube and Facebook</p><p class="mt-1 text-muted">Uploaded, and scheduled for its time</p></div>
+              </li>
+              <li class="n-no">
+                <span class="arrow" aria-hidden="true"><Icon name="arrow" class="size-5 rotate-90" /></span>
+                <div class="frame p-4"><span class="chip chip-miss">Missed</span><p class="mt-3 font-semibold text-ink">Nothing is uploaded</p><p class="mt-1 text-muted">Reported to me, and left there</p></div>
+              </li>
             </ol>
-            <figcaption class="mt-4 text-[0.9375rem] text-muted">The toolkit pushes to Drive and the app; Google Calendar holds the schedule; nothing reaches YouTube or Facebook until it is approved.</figcaption>
+            <figcaption class="mt-4 text-[0.9375rem] text-muted">The files travel through Drive; the release details go straight to the app. Google Calendar sets each release's time. Nothing reaches YouTube or Facebook except through the gate.</figcaption>
           </figure>
         </section>
 
-        <section aria-labelledby="free" class="scroll-mt-8">
+        <section aria-labelledby="free">
           <h2 id="free" class="h3 text-[1.75rem]">On free tiers</h2>
           <p class="mt-4">It runs inside free tiers: Cloud Run scales to zero, Neon's free Postgres, Cloud Scheduler and Cloud Tasks. Live at app.facelessmgr.com since 14 December 2026.</p>
         </section>
 
-        <section aria-labelledby="limits" class="scroll-mt-8">
+        <section aria-labelledby="limits">
           <h2 id="limits" class="h3 text-[1.75rem]">Working with the platforms' limits</h2>
           <ul class="frame mt-6 divide-y divide-line text-[1rem]">
             {limits.map((l) => (
               <li class="grid gap-3 px-5 py-4 sm:grid-cols-[1fr_auto] sm:gap-6">
                 <p class="text-ink">{l.text}</p>
-                <span class:list={['chip self-start', l.state === 'In use' ? 'chip-ok' : 'chip-muted']}>{l.state}</span>
+                <span class:list={['chip self-start justify-self-start sm:justify-self-end', l.state === 'In use' ? 'chip-ok' : 'chip-muted']}>{l.state}</span>
               </li>
             ))}
           </ul>
         </section>
 
-        <section aria-labelledby="true" class="scroll-mt-8">
+        <section aria-labelledby="true">
           <h2 id="true" class="h3 text-[1.75rem]">Saying only what is true</h2>
           <p class="mt-4">Every feature is tracked as In use or Built, and the <a href="/features" class="text-accent underline">Features page</a> shows which. Figures come from YouTube's and Facebook's own numbers; anything the app works out itself is marked "calculated by Faceless Manager". The app works by keyboard, in light and dark, and never tells a state by colour alone.</p>
         </section>
 
-        <section aria-labelledby="tests" class="scroll-mt-8">
+        <section aria-labelledby="tests">
           <h2 id="tests" class="h3 text-[1.75rem]">Tests, and this site</h2>
           <p class="mt-4">The app has 849 automated tests as of 21 December 2026. This site is a separate Astro and Tailwind build on Cloudflare, checked with Playwright for links, accessibility and both colour modes.</p>
           <p class="mt-8 border-t border-line pt-6"><a href="/features" class="font-semibold text-accent underline">See every feature</a>, and which ones are in use today.</p>
@@ -96,3 +100,26 @@ const sections = [
     </div>
   </article>
 </Base>
+
+<style>
+  /* Phones: Drive and Calendar side by side, both leading into the app. From 768px: one row into the gate. */
+  .diagram { display: grid; gap: .625rem; grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: "toolkit toolkit" "at ." "drive calendar" "ad ac" "app app" "ap ap" "gate gate" "yes no"; }
+  .arrow { display: grid; place-items: center; align-content: center; color: var(--c-line-strong); }
+  .n-toolkit { grid-area: toolkit; } .n-drive { grid-area: drive; } .n-calendar { grid-area: calendar; }
+  .n-app { grid-area: app; } .n-gate { grid-area: gate; }
+  .n-yes { grid-area: yes; } .n-no { grid-area: no; }
+  .a-toolkit { grid-area: at; } .a-drive { grid-area: ad; } .a-calendar { grid-area: ac; } .a-app { grid-area: ap; }
+  .n-yes, .n-no { display: grid; grid-template-rows: auto 1fr; gap: .625rem; }
+  /* Very narrow for its text size (large text on a phone): one column. */
+  @media (width < 20rem) {
+    .diagram { grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "toolkit" "at" "drive" "ad" "calendar" "ac" "app" "ap" "gate" "yes" "no"; }
+  }
+  @media (width >= 48rem) {
+    .diagram { grid-template-columns: minmax(0, 1fr) auto minmax(0, .8fr) auto minmax(0, 1.5fr) auto minmax(0, .8fr);
+      grid-template-areas: "toolkit at drive ad app ac calendar" ". . . . ap . ." "gate gate gate gate gate gate gate" "outs outs outs outs outs outs outs"; }
+    .n-yes, .n-no { grid-area: outs; width: calc(50% - .3125rem); }
+    .n-no { justify-self: end; }
+  }
+</style>

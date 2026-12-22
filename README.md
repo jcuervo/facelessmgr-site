@@ -11,6 +11,7 @@ The app itself lives at [app.facelessmgr.com](https://app.facelessmgr.com) and i
 | Home | `/` | People who run faceless YouTube and Facebook channels: what it does (the e-mail waitlist is off for now) |
 | Features | `/features` | Every feature, marked **In use** (used for real on a live channel, with the date where recorded) or **Built** (tested against simulated platform answers) |
 | How it's built | `/how-its-built` | How the app is put together and why, in the builder's own words |
+| Privacy | `/privacy` | The app's privacy policy, same text as the app's own page; `#delete` is the data deletion section |
 
 ## Stack
 
@@ -46,7 +47,7 @@ The tests cover page loads, internal links, the waitlist switch, the running ord
 ## Where things are
 
 ```
-src/pages/        the three pages
+src/pages/        the four pages and the not-found page
 src/layouts/      shared head, header and footer
 src/components/   running order, step slots, icons
 src/components/Screen.astro  an app screen: phone or desktop capture, light or dark

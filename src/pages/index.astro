@@ -4,30 +4,24 @@ import Rundown from '../components/Rundown.astro';
 import Screen from '../components/Screen.astro';
 import Icon from '../components/Icon.astro';
 import StepSlot from '../components/StepSlot.astro';
+import { byHand } from '../data/features';
 import { links, waitlistHref, waitlistOpen } from '../data/site';
-
-const byHand = [
-  { what: 'Pinning a comment', where: 'YouTube and Facebook' },
-  { what: 'End screens', where: 'YouTube' },
-  { what: 'Test & Compare for thumbnails', where: 'YouTube' },
-  { what: "A Short's related video", where: 'YouTube' },
-  { what: 'Posts', where: 'YouTube' },
-];
 ---
 <Base title="Faceless Manager: nothing goes public until you approve it"
   description="Faceless Manager publishes finished episodes to YouTube and Facebook on their Google Calendar schedule, after you have seen and approved each one."
   current="home">
 
   <!-- Hero: the rule, and the running order that proves it -->
-  <section class="mx-auto grid max-w-[1328px] items-start gap-12 px-5 pt-12 pb-20 sm:px-10 lg:grid-cols-[minmax(0,37.5rem)_minmax(0,1fr)] lg:gap-14 lg:pt-16">
+  <section class="mx-auto grid max-w-[1328px] grid-cols-[minmax(0,1fr)] items-start gap-9 px-5 pt-9 pb-20 sm:gap-12 sm:px-10 sm:pt-12 lg:grid-cols-[minmax(0,37.5rem)_minmax(0,1fr)] lg:gap-14 lg:pt-16">
     <div>
       <h1 class="display text-[clamp(2.75rem,1.6rem+4.6vw,4.625rem)]">Nothing goes public until you <span class="text-accent">approve&nbsp;it.</span></h1>
-      <p class="mt-7 text-[1.1875rem] leading-[1.6] text-body">Faceless Manager publishes finished episodes to YouTube and Facebook on their Google Calendar schedule, after you have seen and approved each one. A release you did not approve is reported as missed, never published anyway.</p>
-      <div class="mt-9 flex flex-wrap gap-3.5">
+      <p class="mt-5 text-[1.0625rem] leading-[1.6] text-body sm:mt-7 sm:text-[1.1875rem]">Faceless Manager publishes finished episodes to YouTube and Facebook on their Google Calendar schedule. A release you did not approve is reported as missed, never published anyway.</p>
+      <div class="mt-7 flex flex-wrap gap-3 sm:mt-9 sm:gap-3.5">
         {waitlistOpen && <a class="btn btn-primary" href={waitlistHref}>Join the waitlist</a>}
         <a class:list={['btn', waitlistOpen ? 'btn-secondary' : 'btn-primary']} href="/features">See every feature</a>
+        {!waitlistOpen && <a class="btn btn-secondary" href="/how-its-built">How it's built</a>}
       </div>
-      <p class="mt-6 text-[0.9375rem] text-muted">In use on its owner's own channels since December 2026, and not open to other users yet. Already using it? <a href={links.signIn} class="text-ink underline">Sign in</a>.</p>
+      <p class="mt-5 text-[0.9375rem] text-muted sm:mt-6">In use on its owner's own channels since December 2026, and not open to other users yet. Already using it? <a href={links.signIn} class="text-ink underline">Sign in</a>.</p>
     </div>
     <Rundown />
   </section>
@@ -39,42 +33,42 @@ const byHand = [
       <p class="prose-measure mt-5 text-[1.125rem] text-body">Four steps, always in this order. Nothing moves to the last one without you. Follow the 15:00 release from the running order above.</p>
 
       <ol class="mt-14 space-y-20 lg:space-y-24">
-        <li class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-4 lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-12">
+        <li class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-4 xl:grid-cols-[9rem_minmax(0,1fr)] xl:gap-12">
           <StepSlot chips={[{ cls: 'chip-muted', text: 'Received' }]} />
-          <div>
+          <div class="screen-beside">
             <div class="max-w-[40rem]"><h3 class="h3">Push</h3>
-              <p class="mt-3 text-body">Episodes arrive in one push from the production toolkit. Videos, thumbnails, covers and captions go to the channel's Google Drive, with each release's title and description.</p></div>
-            <Screen class="mt-8 max-w-[1072px]" name="episodes" title="Episodes · Lantern Atlas"
+              <p class="mt-3 text-body">Episodes arrive in one push from its owner's own production toolkit. Videos, thumbnails, covers and captions go to the channel's Google Drive, with each release's title and description.</p></div>
+            <Screen class="mt-8 max-w-[1072px] md:max-lg:mt-0" name="episodes" title="Episodes · Lantern Atlas"
               alt="The app's episode list for a made-up channel. Each episode shows its YouTube and Facebook releases with their dates and states: Published, Failed, Missed and To approve." />
           </div>
         </li>
-        <li class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-4 lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-12">
+        <li class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-4 xl:grid-cols-[9rem_minmax(0,1fr)] xl:gap-12">
           <StepSlot chips={[{ cls: 'chip-muted', text: 'On calendar' }]} />
-          <div>
+          <div class="screen-beside">
             <div class="max-w-[40rem]"><h3 class="h3">Schedule</h3>
               <p class="mt-3 text-body">Every release goes on the channel's Google Calendar. Move it there and Faceless Manager takes the new time; no later push overwrites it.</p></div>
-            <Screen class="mt-8 max-w-[1072px]" name="calendar" title="Calendar · all channels"
+            <Screen class="mt-8 max-w-[1072px] md:max-lg:mt-0" name="calendar" title="Calendar · all channels"
               alt="A week in the app's calendar across two made-up channels: each release at its time, marked with its channel and its state. The lighthouse release is at 15:00 on Wednesday 23 December, To approve; one Short on Monday is Missed." />
           </div>
         </li>
-        <li class="approve -mx-5 grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-6 border-y-2 border-accent bg-accent-soft/50 px-5 py-10 sm:-mx-10 sm:px-10 lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-12 lg:py-14">
+        <li class="approve -mx-5 grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-6 border-y-2 border-accent bg-accent-soft/50 px-5 py-10 sm:-mx-10 sm:px-10 lg:py-14 xl:grid-cols-[9rem_minmax(0,1fr)] xl:gap-12">
           <StepSlot chips={[{ cls: 'chip-wait', text: 'To approve' }, { cls: 'chip-ok', text: 'Scheduled' }]} />
-          <div>
+          <div class="screen-beside">
             <div class="max-w-[40rem]"><h3 class="h3 text-[1.75rem]">Approve</h3>
               <p class="mt-3 text-body">Ahead of each release you get an e-mail and an item to approve. The episode page shows the title, description, thumbnails, times and the video itself before you decide.</p>
               <p class="mt-3 text-body">Change something with a new push, and it asks you again: only the version you approved is published.</p>
               <p class="mt-6 text-ink"><span class="chip chip-miss mr-2 align-[0.1em]">Missed</span>Not approved by its time? It is reported to you and never uploaded.</p>
             </div>
-            <Screen class="mt-8 max-w-[1072px]" name="episode" title="Episode · The Lighthouse That Moved Inland"
+            <Screen class="mt-8 max-w-[1072px] md:max-lg:mt-0" name="episode" title="Episode · The Lighthouse That Moved Inland"
               alt="An episode page in the app, from a made-up channel: the YouTube long-form release with its thumbnail, title and time, Wed 23 Dec, 15:00, marked To approve, with Approve, Hold and Watch on Drive buttons." />
           </div>
         </li>
-        <li class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-4 lg:grid-cols-[9rem_minmax(0,1fr)] lg:gap-12">
+        <li class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-4 xl:grid-cols-[9rem_minmax(0,1fr)] xl:gap-12">
           <StepSlot chips={[{ cls: 'chip-on', text: 'Published' }]} />
-          <div>
+          <div class="screen-beside">
             <div class="max-w-[40rem]"><h3 class="h3">Publish</h3>
               <p class="mt-3 text-body">Approved releases are uploaded to YouTube and Facebook and scheduled for their time.</p></div>
-            <Screen class="mt-8 max-w-[1072px]" name="published" title="Episode · The Lighthouse That Moved Inland"
+            <Screen class="mt-8 max-w-[1072px] md:max-lg:mt-0" name="published" title="Episode · The Lighthouse That Moved Inland"
               alt="The same episode page after its release time, from a made-up channel: the YouTube long-form release marked Published, Wed 23 Dec, 15:00, with buttons to see its numbers and open it on YouTube." />
           </div>
         </li>
@@ -83,7 +77,7 @@ const byHand = [
   </section>
 
   <!-- Needs you -->
-  <section aria-labelledby="needs" class="mx-auto max-w-[1328px] px-5 py-20 sm:px-10 lg:py-28">
+  <section aria-labelledby="needs" class="screen-beside mx-auto max-w-[1328px] px-5 py-20 sm:px-10 lg:py-28">
     <div class="grid items-start gap-x-16 gap-y-5 lg:grid-cols-[minmax(0,26rem)_minmax(0,40rem)]">
       <h2 id="needs" class="h2">What needs you comes first</h2>
       <div>
@@ -92,7 +86,7 @@ const byHand = [
       <p class="mt-4 flex items-start gap-2.5 text-body"><Icon name="mail" class="mt-1 size-5 shrink-0 text-accent" /><span>Approvals, misses and failures also come by e-mail, with a weekly e-mail on top.</span></p>
       </div>
     </div>
-    <Screen class="mt-12" name="overview" title="Faceless Manager · Overview"
+    <Screen class="mt-12 md:max-lg:mt-0" name="overview" title="Faceless Manager · Overview"
       alt="The app's Overview for an account with two made-up channels. The menu lists Overview, Calendar, the two channels with their counts, Operations and Settings. Needs you comes first: a failed upload, a missed release, two approvals and two steps to do by hand, each with Review, Done or Dismiss. Below, a card per channel shows what is to approve, to post by hand, missed or failed, its next release and its connections." />
   </section>
 
@@ -104,18 +98,13 @@ const byHand = [
         <div class="bg-surface p-6 sm:p-8">
           <h3 class="h3">YouTube</h3>
           <p class="mt-3 text-body">Long-form videos and Shorts, uploaded from Drive and scheduled for their release time.</p>
-          <ul class="mt-5 flex flex-wrap gap-2" aria-label="Set from the release">
-            {['Title', 'Description', 'Tags', 'Category', 'Language', 'Made for kids', 'AI disclosure'].map((t) => <li class="rounded-[4px] bg-sunken px-2 py-1 text-[0.8125rem] font-medium text-muted ring-1 ring-line">{t}</li>)}
-          </ul>
-          <p class="mt-5 text-body">A Short's description gets the real link to its long-form video.</p>
+          <p class="mt-4 text-body">Title, description, tags, category, language, made-for-kids and AI disclosure are set from the release.</p>
+          <p class="mt-4 text-body">A Short's description gets the real link to its long-form video.</p>
         </div>
         <div class="bg-surface p-6 sm:p-8">
           <h3 class="h3">Facebook Page</h3>
           <p class="mt-3 text-body">Reels up to 90 seconds with a cover, and longer videos, uploaded and scheduled.</p>
-          <ul class="mt-5 flex flex-wrap gap-2" aria-label="Set for you">
-            {['Captions', 'AI label', 'Reel cover'].map((t) => <li class="rounded-[4px] bg-sunken px-2 py-1 text-[0.8125rem] font-medium text-muted ring-1 ring-line">{t}</li>)}
-          </ul>
-          <p class="mt-5 text-body">Captions and the AI label are set for you.</p>
+          <p class="mt-4 text-body">Captions and the AI label are set for you.</p>
         </div>
       </div>
       <p class="mt-8 text-[1.0625rem] text-body">Several channels in one account, each with its own Calendar, Drive, YouTube and Facebook connections.</p>
@@ -123,7 +112,7 @@ const byHand = [
   </section>
 
   <!-- What stays by hand -->
-  <section aria-labelledby="hand" class="mx-auto grid max-w-[1328px] items-start gap-12 px-5 py-20 sm:px-10 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-16 lg:py-28">
+  <section aria-labelledby="hand" class="mx-auto grid max-w-[1328px] grid-cols-[minmax(0,1fr)] items-start gap-12 px-5 py-20 sm:px-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-16 lg:py-28">
     <div>
       <h2 id="hand" class="h2">What stays by hand</h2>
       <p class="mt-5 text-body">Some steps have no way in through the platforms. Faceless Manager raises each one as an item with a link, so it is not forgotten. When YouTube refuses a custom thumbnail, that becomes an item too.</p>
@@ -132,16 +121,28 @@ const byHand = [
       {byHand.map((h) => (
         <li class="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-5 py-4 sm:px-6">
           <span class="chip chip-hand">By hand</span>
-          <span class="flex-1 font-semibold text-ink">{h.what}</span>
+          <span class="min-w-0 flex-1 font-semibold text-ink">{h.what}</span>
           <span class="text-[0.9375rem] text-muted">{h.where}</span>
         </li>
       ))}
     </ul>
   </section>
 
+  <!-- The close while the waitlist is off: the rule once more, and where to go next -->
+  {!waitlistOpen && <section aria-labelledby="close" class="mx-auto max-w-[1328px] px-5 sm:px-10">
+    <div class="rounded-lg border-2 border-accent bg-accent-soft px-6 py-12 sm:px-12 lg:py-16">
+      <h2 id="close" class="h2 max-w-[20ch]">Nothing goes public without a person's approval</h2>
+      <p class="mt-5 max-w-[40rem] text-[1.0625rem] text-body">An unapproved release is reported as missed at its time. It is never published anyway.</p>
+      <div class="mt-8 flex flex-wrap gap-3.5">
+        <a class="btn btn-primary" href="/how-its-built">Read how it's built</a>
+        <a class="btn btn-secondary" href="/features">See every feature</a>
+      </div>
+    </div>
+  </section>}
+
   <!-- Waitlist: the close, shown only while the waitlist is open (src/data/site.ts) -->
   {waitlistOpen && <section aria-labelledby="waitlist" class="mx-auto max-w-[1328px] px-5 sm:px-10">
-    <div class="grid gap-8 rounded-xl bg-surface px-6 py-12 text-ink ring-1 ring-line sm:px-12 lg:grid-cols-[1fr_auto] lg:items-end lg:py-16">
+    <div class="grid gap-8 rounded-lg bg-surface px-6 py-12 text-ink ring-1 ring-line sm:px-12 lg:grid-cols-[1fr_auto] lg:items-end lg:py-16">
       <div class="max-w-[40rem]">
         <h2 id="waitlist" class="font-display text-[clamp(2rem,1.4rem+2.4vw,3.25rem)] leading-[1.02] font-black tracking-[-0.02em] text-ink">Want it for your channels?</h2>
         <p class="mt-5 text-[1.0625rem] text-body">Faceless Manager runs its owner's channels today and is not open to other users yet. If you would use it, send a short note about your channels. It helps decide what comes next. No dates or prices are promised.</p>
@@ -154,5 +155,3 @@ const byHand = [
   </section>}
 </Base>
 
-<style>
-</style>

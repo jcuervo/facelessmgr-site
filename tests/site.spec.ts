@@ -16,6 +16,7 @@ const pages = [
   { path: '/', h1: /Nothing goes public until you approve/ },
   { path: '/features', h1: /What Faceless Manager does today/ },
   { path: '/how-its-built', h1: /How it's built/ },
+  { path: '/privacy', h1: /Privacy/ },
 ];
 
 for (const p of pages) {
@@ -26,7 +27,7 @@ for (const p of pages) {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(p.h1);
       await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
       const footer = page.getByRole('contentinfo');
-      await expect(footer.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', 'https://app.facelessmgr.com/privacy');
+      await expect(footer.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
       await expect(footer.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', 'https://app.facelessmgr.com/login');
     });
 
@@ -134,4 +135,106 @@ test('byline is in the footer only, linked to LinkedIn', async ({ page }) => {
     await expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/chardgonzales/');
     await expect(page.getByRole('main').getByText('Richard Gonzales')).toHaveCount(0);
   }
+});
+
+// The section indexes: a list beside the text on desktop, a "Jump to section" bar on phones.
+for (const p of [
+  { path: '/features', label: 'Sections', to: 'Numbers' },
+  { path: '/how-its-built', label: 'On this page', to: 'On free tiers' },
+  { path: '/privacy', label: 'On this page', to: 'Deleting your data' },
+]) {
+  test(`${p.path} index goes to a section and marks it`, async ({ page, isMobile }) => {
+    await page.goto(p.path);
+    const nav = page.getByRole('navigation', { name: p.label });
+    const jump = nav.getByText('Jump to section');
+    if (isMobile) await jump.click();
+    else await expect(jump).toBeHidden();
+    await nav.getByRole('link', { name: p.to }).click();
+
+    const heading = page.getByRole('heading', { level: 2, name: p.to });
+    await expect(heading).toBeInViewport();
+    await expect(nav.locator(`a[aria-current]:has-text("${p.to}")`)).toHaveCount(2);
+    if (isMobile) {
+      await expect(nav.getByRole('link', { name: p.to })).toBeHidden();
+      await expect(nav.locator('[data-current]')).toHaveText(p.to);
+      const [bar, head] = [await nav.boundingBox(), await heading.boundingBox()];
+      expect(bar!.y).toBeCloseTo(0, 0);
+      expect(head!.y).toBeGreaterThanOrEqual(bar!.y + bar!.height);
+      // Opening it from the keyboard must not move the page.
+      const before = await page.evaluate(() => scrollY);
+      await nav.locator('summary').focus();
+      await page.keyboard.press('Enter');
+      await expect(nav.getByRole('link', { name: p.to })).toBeVisible();
+      expect(await page.evaluate(() => scrollY)).toBe(before);
+      await page.keyboard.press('Escape');
+      await expect(nav.getByRole('link', { name: p.to })).toBeHidden();
+    }
+  });
+}
+
+// Meta's data deletion URL points at this heading: the id must stay.
+test('privacy page keeps its #delete section', async ({ page }) => {
+  await page.goto('/privacy#delete');
+  await expect(page.locator('h2#delete')).toHaveText('Deleting your data');
+  await expect(page.locator('h2#delete')).toBeInViewport();
+});
+
+test('every page names its own address as canonical', async ({ page }) => {
+  for (const p of pages) {
+    await page.goto(p.path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://facelessmgr.com${p.path}`);
+  }
+});
+
+test('an unknown address gets our own not-found page', async ({ page }) => {
+  const res = await page.goto('/no-such-page');
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.getByRole('main').getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/');
+});
+
+test('Home leads to How it\'s built from its hero and its end', async ({ page }) => {
+  test.skip(waitlistOpen, 'the waitlist close takes its place');
+  await page.goto('/');
+  await expect(page.getByRole('main').getByRole('link', { name: /how it's built/i })).toHaveCount(2);
+});
+
+test('the 15:00 row waits to be seen before it changes', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'on desktop the row is in view from the start');
+  await page.goto('/');
+  const rundown = page.locator('.rundown');
+  await expect(rundown).toHaveAttribute('data-play', 'wait');
+  await expect(rundown.locator('.from-1')).toHaveCSS('opacity', '1');
+  await page.locator('.is-live').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await expect(rundown).toHaveAttribute('data-play', 'run');
+  await expect(rundown.locator('.to')).toHaveCSS('opacity', '1');
+  await expect(rundown.locator('.from-1')).toHaveCSS('opacity', '0');
+});
+
+test('the Features legend keeps a readable width', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'widths are set here');
+  await page.goto('/features');
+  for (const width of [1024, 1100, 1180, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const text = await page.locator('dl dd').first().evaluate((e) => e.clientWidth);
+    expect(text, `at ${width}px`).toBeGreaterThan(300);
+  }
+});
+
+// WCAG 1.4.4: the browser's own default text size doubled (what a visitor sets), on a phone-sized window.
+test('nothing overflows or clips at 200% default text size', async ({ playwright, baseURL }, info) => {
+  test.skip(info.project.name !== 'desktop-light', 'one run is enough');
+  const browser = await playwright.chromium.launch({ args: ['--blink-settings=defaultFontSize=32'] });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  for (const p of pages) {
+    await page.goto(baseURL + p.path);
+    const r = await page.evaluate(() => ({
+      over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      clipped: [...document.querySelectorAll('main *')].filter((e) => getComputedStyle(e).overflowX !== 'visible'
+        && e.scrollWidth > e.clientWidth + 1 && !e.closest('.sr-only') && !e.classList.contains('truncate')).map((e) => e.className),
+    }));
+    expect(r, p.path).toEqual({ over: 0, clipped: [] });
+  }
+  await browser.close();
 });

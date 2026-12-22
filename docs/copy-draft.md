@@ -1,6 +1,6 @@
 # Copy draft v1
 
-_Update, 22 Dec 2026 (owner): the waitlist is off for now (`waitlistOpen` in `src/data/site.ts`) and the byline is in the footer only. Where the text below differs, this line wins._
+_Update, 22 Dec 2026 (owner): the waitlist is off for now (`waitlistOpen` in `src/data/site.ts`) and the byline is in the footer only. Home closes with PRODUCT.md's rule ("Nothing goes public without a person's approval") and links to How it's built and Features; the toolkit is "its owner's own production toolkit". Where the text below differs, this line wins._
 
 _2026-12-21. For the owner's review. Every claim maps to the app's FEATURES.md (state in brackets, to be removed on the site). Structure: `docs/site-brief.md`._
 
@@ -11,7 +11,7 @@ _2026-12-21. For the owner's review. Every claim maps to the app's FEATURES.md (
 ### Hero
 **Nothing goes public until you approve it.**
 
-Faceless Manager publishes finished episodes to YouTube and Facebook on their Google Calendar schedule, after you have seen and approved each one. A release you did not approve is reported as missed, never published anyway. [Seen, 11 Dec on]
+Faceless Manager publishes finished episodes to YouTube and Facebook on their Google Calendar schedule. A release you did not approve is reported as missed, never published anyway. [Seen, 11 Dec on]
 
 [Join the waitlist] [See every feature]
 

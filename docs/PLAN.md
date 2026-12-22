@@ -59,12 +59,20 @@
 - [x] Real app screens 2026-12-21: five screens (episodes, the all-channels calendar week, episode, schedule, and the whole Overview window with its menu) captured from the app's local demo kit (`FacelessManager` branch `feat/demo-data`, `demo/`: made-up Lantern Atlas and Tidewater Stories, local `faceless_manager_demo` database, offline, fresh secrets) by `scripts/capture-app-screens.mjs`, desktop and phone × light and dark. Home's steps now stack text over a full-width screen. Drawn samples removed.
 - [x] Critique and audit 2026-12-21 (critique 19/28, audit 15/20): all findings and their status in `docs/design-review.md`. Done: the layout bugs (sideways scrolling on phones and at 1024px, the hero running order at 1024–1180px, larger text sizes), and one true 15:00 story across the hero and the screens (demo on a fixed week, two stages; the app's state words). 60 checks pass. Pending: the rest of the list.
 - [x] Copy pass 2026-12-22: waitlist off (`waitlistOpen` in `src/data/site.ts`), byline in the footer only, hero status line, In use legend, an ending for How it's built. Before turning the waitlist back on: F9, F10, F17, F18 in `docs/design-review.md`.
+- [x] Layout pass 2026-12-22: section index marks the current section and is a sticky "Jump to section" bar on phones (`SectionIndex.astro`), Features legend in one column on phones, shorter Home lede, less empty space above Home's footer.
+- [x] Diagram and polish 2026-12-22: the approval gate drawn as its own step with the Approved / Missed fork, Calendar connected; the hero's 15:00 row plays all three states; tidier Features dates; type steps and shadow token recorded. Screens retaken without the app's internal keys, phone lists ending on a row edge (F6, F8). Only the waitlist items (F9, F10, F18) are left in `docs/design-review.md`. Critique and audit run again: 25/36 and 17/20, findings G1-G17 fixed the same day, except G10 and G13 below.
 
 ## Milestone 5 — Launch (Sprint 5, each step needs your OK)
 - [x] GitHub repo `jcuervo/facelessmgr-site` (public), `main` pushed 2026-12-21; BRIEF.md kept out of git.
 - Connect Cloudflare Pages; Playwright in GitHub Actions before deploy; branch protection once CI runs.
 - DNS: apex to site, www → apex, remove any apex→app redirect; leave `app` CNAME grey and MX/SPF/DKIM/DMARC untouched; verify after.
-- Check e-mail still routes; link privacy page for Google verification.
+- Check e-mail still routes.
+- Privacy page (`/privacy`, built 2026-12-22 from the app's text). In this order, after the site answers at facelessmgr.com and any apex → app redirect is gone (else a loop):
+  1. App repo: permanent redirect from `/privacy` to `https://facelessmgr.com/privacy`, so search engines see one copy; README, FEATURES.md and the audit notes updated.
+  2. Owner: change the privacy URL in Google's consent screen, and the privacy and data deletion (`#delete`) URLs in Meta's app settings and any pending YouTube audit form.
+- Upgrade to Astro 7 (G10: published advisories in Astro 6; needs Node 22.23 or later).
+- Check that an unknown address gets our `404.html` with status 404 (Cloudflare Workers static assets need `not_found_handling: "404-page"`).
+- SEO at launch: sitemap.xml and robots.txt, a share image (G13), Search Console.
 
 ## Milestone 6 — Later
 - Recorded walkthrough (the app's demo kit can drive it); `document` DESIGN.md.
