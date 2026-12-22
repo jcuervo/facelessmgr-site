@@ -19,7 +19,7 @@ The app itself lives at [app.facelessmgr.com](https://app.facelessmgr.com) and i
 - [Tailwind CSS](https://tailwindcss.com) 4
 - Inter and Schibsted Grotesk, self-hosted in `public/fonts`
 - [Playwright](https://playwright.dev) with axe for tests
-- Cloudflare Workers static files, set in `wrangler.jsonc` (set-up in progress)
+- Live at [facelessmgr.com](https://facelessmgr.com): Cloudflare Workers static files, set in `wrangler.jsonc`; a merge to `main` deploys
 
 Two small scripts, no framework: one marks the section being read, the other starts Home's running order when it comes into view. The pages work without them, and the running order stays still when the visitor asks for reduced motion.
 
