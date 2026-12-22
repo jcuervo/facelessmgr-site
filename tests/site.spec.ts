@@ -173,6 +173,14 @@ for (const p of [
 }
 
 // Meta's data deletion URL points at this heading: the id must stay.
+test('the site sets no cookies and loads nothing from elsewhere, as the privacy page says', async ({ page, context, baseURL }) => {
+  const elsewhere: string[] = [];
+  page.on('request', (r) => { if (/^http/.test(r.url()) && new URL(r.url()).origin !== new URL(baseURL!).origin) elsewhere.push(r.url()); });
+  for (const p of pages) { await page.goto(p.path); await loadImages(page); }
+  expect(elsewhere).toEqual([]);
+  expect(await context.cookies()).toEqual([]);
+});
+
 test('privacy page keeps its #delete section', async ({ page }) => {
   await page.goto('/privacy#delete');
   await expect(page.locator('h2#delete')).toHaveText('Deleting your data');
