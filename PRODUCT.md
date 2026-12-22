@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Astro 6 + Tailwind v4, static output, hosted on Cloudflare (Pages or Workers static assets), deployed from the public GitHub repo `facelessmgr-site` on push. Tailwind Plus HTML components may be used (Tailwind Plus Elements for menus and dialogs); no React islands. No client JavaScript unless something needs it. Tests: Playwright (smoke, axe accessibility, screenshot comparisons). Owner, 2026-12-21.
+Astro 7 + Tailwind v4, static output, hosted on Cloudflare Workers static files, deployed from the public GitHub repo `facelessmgr-site` on push. Tailwind Plus HTML components may be used (Tailwind Plus Elements for menus and dialogs); no React islands. No client JavaScript unless something needs it. Tests: Playwright (smoke, axe accessibility, screenshot comparisons). Owner, 2026-12-21.
 
 ## Users
 

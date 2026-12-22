@@ -238,3 +238,20 @@ test('nothing overflows or clips at 200% default text size', async ({ playwright
   }
   await browser.close();
 });
+
+test('sitemap lists every page, and robots.txt names it', async ({ request }) => {
+  const xml = await (await request.get('/sitemap.xml')).text();
+  const listed = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]).sort();
+  expect(listed).toEqual(pages.map((p) => `https://facelessmgr.com${p.path}`).sort());
+  expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://facelessmgr.com/sitemap.xml');
+});
+
+test('every page has a share image that exists', async ({ page, request }) => {
+  for (const p of pages) {
+    await page.goto(p.path);
+    const url = await page.locator('meta[property="og:image"]').getAttribute('content');
+    expect(url).toBe('https://facelessmgr.com/share.png');
+  }
+  const png = await (await request.get('/share.png')).body();
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+});

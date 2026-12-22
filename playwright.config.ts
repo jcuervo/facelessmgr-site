@@ -9,7 +9,8 @@ export default defineConfig({
   use: { baseURL: 'http://localhost:4322' },
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.001 } },
   webServer: {
-    command: 'pnpm build && pnpm preview --port 4322',
+    // --ignore-lock also keeps the server in the foreground: Astro 7 sends it to the background for AI agents.
+    command: 'pnpm build && pnpm preview --port 4322 --ignore-lock',
     url: 'http://localhost:4322',
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,

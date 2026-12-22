@@ -15,17 +15,17 @@ The app itself lives at [app.facelessmgr.com](https://app.facelessmgr.com) and i
 
 ## Stack
 
-- [Astro](https://astro.build) 6, static output
+- [Astro](https://astro.build) 7, static output
 - [Tailwind CSS](https://tailwindcss.com) 4
 - Inter and Schibsted Grotesk, self-hosted in `public/fonts`
 - [Playwright](https://playwright.dev) with axe for tests
-- Hosted on Cloudflare (set-up in progress)
+- Cloudflare Workers static files, set in `wrangler.jsonc` (set-up in progress)
 
-There is no client JavaScript. The one animation, the sample running order on Home, is CSS only and stays still when the visitor asks for reduced motion.
+Two small scripts, no framework: one marks the section being read, the other starts Home's running order when it comes into view. The pages work without them, and the running order stays still when the visitor asks for reduced motion.
 
 ## Run it
 
-Needs Node 22.12 or later and pnpm.
+Needs Node 22.23.4 or later (`nvm use` picks the version in `.nvmrc`) and pnpm.
 
 ```sh
 pnpm install
@@ -42,7 +42,7 @@ pnpm test                               # build, serve and test
 pnpm test:update                        # refresh screenshot baselines
 ```
 
-The tests cover page loads, internal links, the waitlist switch, the running order's final state, WCAG 2.2 AA (axe) and full-page screenshots. Each runs on desktop and phone, in light and dark. The screenshot baselines are taken on macOS. Use `--update-snapshots=all` when a change is too small for the tolerance to catch.
+The tests cover page loads, internal links, the waitlist switch, the running order's final state, WCAG 2.2 AA (axe) and full-page screenshots. Each runs on desktop and phone, in light and dark. GitHub Actions runs them on every pull request and on `main`. Screenshot baselines are per system: macOS for local runs, Linux for CI. Use `--update-snapshots=all` when a change is too small for the tolerance to catch.
 
 ## Where things are
 
@@ -54,6 +54,7 @@ src/components/Screen.astro  an app screen: phone or desktop capture, light or d
 src/data/screens.json     sizes of the captures (written by the capture script)
 public/screens/           the captures (WebP, 1x and 2x)
 scripts/capture-app-screens.mjs  takes them from the app's local demo
+scripts/make-share-image.mjs     draws public/share.png, the picture for shared links
 src/data/         links, waitlist switch (`waitlistOpen`) and e-mail, byline, and the feature list
 src/styles/       design tokens (light and dark) and fonts
 tests/            Playwright tests and screenshot baselines

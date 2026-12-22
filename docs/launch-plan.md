@@ -7,6 +7,7 @@ _Written 22 December 2026. Started the same day; decisions at the end._
 **Owner** marks a step only the owner can do. Ask the owner before every push, PR and Cloudflare or DNS change.
 
 ## 1. Get the code ready (one PR)
+_Built and tested on branch `launch`, 22 December._
 - Install Node 24 LTS with nvm beside the other versions, and pin it for this repo only. Astro 7 needs 22.23.4 or later; the owner's machine has 22.13.1.
 - Upgrade to Astro 7, which clears the Astro 6 security advisories. Compare all pages with today's screenshots, watching for lost spaces between words, since Astro 7 changes how HTML is compressed.
 - Add the share image, `sitemap.xml` and `robots.txt`, with tests.
