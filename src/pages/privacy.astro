@@ -3,7 +3,8 @@
  * The privacy policy for Faceless Manager: the same text as the app's own page (app/privacy/page.tsx in the app repo).
  * Google's consent screen and Meta's app settings need it, and Meta's data deletion URL is this page's #delete: keep
  * that id. When the app's text changes (a scope, a stored field, an outside service), change this one with it.
- * The one addition is the paragraph about this website; change it if the site gets cookies, analytics or a form.
+ * The one addition is the paragraph about this website; change it if
+ * Cloudflare's Web Analytics or Bot Fight Mode is switched off, or the site gets a form or another outside service.
  */
 import Base from '../layouts/Base.astro';
 import SectionIndex from '../components/SectionIndex.astro';
@@ -31,8 +32,10 @@ const sections = [
         tracking or analytics scripts.
       </p>
       <p class="mt-4 text-body">
-        This website (facelessmgr.com) sets no cookies and uses no analytics. It is hosted by Cloudflare, which processes
-        technical data such as your IP address to deliver and protect it.
+        This website (facelessmgr.com) is separate from the app. It is hosted by Cloudflare, which processes technical
+        data such as your IP address to deliver and protect it. Cloudflare Web Analytics counts visits: the page opened,
+        where the visit came from, the type of browser and how fast the page loaded. It uses no cookies. Cloudflare's
+        check for bots sets one cookie, cf_clearance, which lasts up to a year. The rest of this page is about the app.
       </p>
     </header>
 
