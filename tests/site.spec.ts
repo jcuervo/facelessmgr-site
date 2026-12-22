@@ -238,3 +238,45 @@ test('nothing overflows or clips at 200% default text size', async ({ playwright
   }
   await browser.close();
 });
+
+test('sitemap lists every page, and robots.txt names it', async ({ request }) => {
+  const xml = await (await request.get('/sitemap.xml')).text();
+  const listed = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]).sort();
+  expect(listed).toEqual(pages.map((p) => `https://facelessmgr.com${p.path}`).sort());
+  expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap: https://facelessmgr.com/sitemap.xml');
+});
+
+test('every page has a share image that exists', async ({ page, request }) => {
+  for (const p of pages) {
+    await page.goto(p.path);
+    const url = await page.locator('meta[property="og:image"]').getAttribute('content');
+    expect(url).toBe('https://facelessmgr.com/share.png');
+  }
+  const png = await (await request.get('/share.png')).body();
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+});
+
+test('no word is broken across lines', async ({ page }) => {
+  for (const width of [page.viewportSize()!.width, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const p of pages) {
+      await page.goto(p.path);
+      const broken = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const out: string[] = [];
+        const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+          if (!n.parentElement?.checkVisibility()) continue;
+          // Letters only: addresses may break, and a hyphen or slash is a fair place to.
+          for (const m of n.textContent!.matchAll(/(?<![^\s"(])\p{L}{2,}(?![^\s.,;:"')])/gu)) {
+            const r = document.createRange();
+            r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+            if (new Set([...r.getClientRects()].map((b) => Math.round(b.top))).size > 1) out.push(m[0]);
+          }
+        }
+        return out;
+      });
+      expect(broken, `${p.path} at ${width}px`).toEqual([]);
+    }
+  }
+});

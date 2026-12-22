@@ -63,6 +63,7 @@
 - [x] Diagram and polish 2026-12-22: the approval gate drawn as its own step with the Approved / Missed fork, Calendar connected; the hero's 15:00 row plays all three states; tidier Features dates; type steps and shadow token recorded. Screens retaken without the app's internal keys, phone lists ending on a row edge (F6, F8). Only the waitlist items (F9, F10, F18) are left in `docs/design-review.md`. Critique and audit run again: 25/36 and 17/20, findings G1-G17 fixed the same day, except G10 and G13 below.
 
 ## Milestone 5 — Launch (Sprint 5, each step needs your OK)
+Step-by-step plan and open decisions: `docs/launch-plan.md`. Where the two differ, that file wins.
 - [x] GitHub repo `jcuervo/facelessmgr-site` (public), `main` pushed 2026-12-21; BRIEF.md kept out of git.
 - Connect Cloudflare Pages; Playwright in GitHub Actions before deploy; branch protection once CI runs.
 - DNS: apex to site, www → apex, remove any apex→app redirect; leave `app` CNAME grey and MX/SPF/DKIM/DMARC untouched; verify after.

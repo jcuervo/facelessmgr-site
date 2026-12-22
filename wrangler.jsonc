@@ -1,0 +1,13 @@
+{
+  // Static files only: no Worker script. The name must match the Worker's name in the Cloudflare dashboard.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "facelessmgr-site",
+  "compatibility_date": "2026-12-22",
+  "assets": {
+    "directory": "./dist/",
+    // features.html answers at /features; /features/ and /features.html redirect there.
+    "html_handling": "auto-trailing-slash",
+    // An unknown address gets 404.html, with status 404.
+    "not_found_handling": "404-page"
+  }
+}
