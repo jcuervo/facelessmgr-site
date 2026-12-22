@@ -12,6 +12,7 @@ The app itself lives at [app.facelessmgr.com](https://app.facelessmgr.com) and i
 | Features | `/features` | Every feature, marked **In use** (used for real on a live channel, with the date where recorded) or **Built** (tested against simulated platform answers) |
 | How it's built | `/how-its-built` | How the app is put together and why, in the builder's own words |
 | Privacy | `/privacy` | The privacy policy of the app and this website; the app's own `/privacy` redirects here; `#delete` is the data deletion section |
+| Terms | `/terms` | The terms for the app and this website, with the sentence on YouTube's terms that YouTube requires |
 
 ## Stack
 

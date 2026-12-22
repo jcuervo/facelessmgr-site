@@ -36,9 +36,9 @@ _Done 22 December: https://facelessmgr.com passed every check, `www` and `http:/
 - **To undo:** detach the domain from the Worker. The app and e-mail don't depend on it.
 
 ## 5. After the site answers
-- App repo, its own PR: redirect the app's `/privacy` to the site's. Never before step 4, or the policy link breaks. _PR #55 in the app repo, 22 December; needs a deploy of the app._
-- **Owner:** update the home page and privacy addresses in Google's consent screen, and the privacy and data deletion addresses in Meta's settings.
-- **Owner:** add the site to Search Console and submit the sitemap.
+- App repo, its own PR: redirect the app's `/privacy` to the site's. Never before step 4, or the policy link breaks. _Done 22 December (PR #55 in the app repo), checked live._
+- **Owner:** update the home page and privacy addresses in Google's consent screen, and the privacy and data deletion addresses in Meta's settings. The terms address, `/terms`, goes in both.
+- **Owner:** add the site to Search Console and submit the sitemap. _Done 22 December._
 - Test in Safari and on a real phone, check the LinkedIn preview, then rescore the design.
 
 ## Decisions (owner, 22 December 2026)
