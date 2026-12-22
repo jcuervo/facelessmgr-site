@@ -14,6 +14,7 @@ _Built and tested on branch `launch`, 22 December._
 - Add the Cloudflare settings file: static files only, clean addresses, our own 404 page.
 
 ## 2. Automatic checks on GitHub (same PR)
+_In PR #3 with step 1. Linux screenshots added after a look at each page. Still to do: protect `main`._
 - GitHub Actions runs the build and all Playwright tests on each PR and on `main`. Free, as the repo is public.
 - Create Linux screenshot baselines in CI; today's are macOS only. Look at them before they are committed.
 - After the first green run, protect `main`: changes only by PR, with tests passing.
