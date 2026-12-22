@@ -16,7 +16,7 @@
     },
     "phone": {
       "width": 356,
-      "height": 760
+      "height": 582
     }
   },
   "calendar": {
@@ -26,7 +26,7 @@
     },
     "phone": {
       "width": 356,
-      "height": 740
+      "height": 635
     }
   },
   "episode": {
@@ -36,7 +36,7 @@
     },
     "phone": {
       "width": 390,
-      "height": 548
+      "height": 524
     }
   },
   "published": {
@@ -46,7 +46,7 @@
     },
     "phone": {
       "width": 390,
-      "height": 460
+      "height": 436
     }
   }
 }
