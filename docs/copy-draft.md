@@ -11,7 +11,7 @@ _2026-12-21. For the owner's review. Every claim maps to the app's FEATURES.md (
 ### Hero
 **Nothing goes public until you approve it.**
 
-Faceless Manager publishes finished episodes to YouTube and Facebook on their Google Calendar schedule, after you have seen and approved each one. A release you did not approve is reported as missed, never published anyway. [Seen, 11 Dec on]
+Faceless Manager publishes finished episodes to YouTube and Facebook on their Google Calendar schedule. A release you did not approve is reported as missed, never published anyway. [Seen, 11 Dec on]
 
 [Join the waitlist] [See every feature]
 

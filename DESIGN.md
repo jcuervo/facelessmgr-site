@@ -266,6 +266,9 @@ A frame with sample-lift and a sunken title bar (screen name in muted Inter Semi
 ### Navigation
 A header row bounded below by a rule: the logo on a 40px disc with the wordmark in Schibsted 900 at 1.375rem, then Inter links in muted that turn ink and underline on hover; the current page is Semibold ink with `aria-current`. The footer repeats the wordmark, the byline and the as-of date, with links in muted.
 
+### Section index
+On the Read pages (`SectionIndex.astro`). From 1024px, a sticky list beside the text; below, a 48px canvas bar with 1px rules that sticks to the top, reads "Jump to section" with the current section in muted at the right, and opens a surface panel over the page. The section being read is Semibold ink with `aria-current`, on surface in the desktop list.
+
 ## Do's and Don'ts
 
 ### Do:

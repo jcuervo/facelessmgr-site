@@ -65,7 +65,9 @@
 
 @layer base {
   html { background: var(--c-canvas); color: var(--c-ink); font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-padding-top: 1rem; }
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; scroll-padding-top: 2rem; }
+  /* clear the sticky "Jump to section" bar */
+  @media (width < 64rem) { html { scroll-padding-top: 4.5rem; } }
   body { font-size: 1rem; line-height: 1.6; }
   ::selection { background: var(--c-accent); color: var(--c-on-accent); }
   :focus-visible { outline: 3px solid var(--c-accent); outline-offset: 3px; border-radius: 4px; }

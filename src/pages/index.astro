@@ -19,15 +19,15 @@ const byHand = [
   current="home">
 
   <!-- Hero: the rule, and the running order that proves it -->
-  <section class="mx-auto grid max-w-[1328px] items-start gap-12 px-5 pt-12 pb-20 sm:px-10 lg:grid-cols-[minmax(0,37.5rem)_minmax(0,1fr)] lg:gap-14 lg:pt-16">
+  <section class="mx-auto grid max-w-[1328px] items-start gap-9 px-5 pt-9 pb-20 sm:gap-12 sm:px-10 sm:pt-12 lg:grid-cols-[minmax(0,37.5rem)_minmax(0,1fr)] lg:gap-14 lg:pt-16">
     <div>
       <h1 class="display text-[clamp(2.75rem,1.6rem+4.6vw,4.625rem)]">Nothing goes public until you <span class="text-accent">approve&nbsp;it.</span></h1>
-      <p class="mt-7 text-[1.1875rem] leading-[1.6] text-body">Faceless Manager publishes finished episodes to YouTube and Facebook on their Google Calendar schedule, after you have seen and approved each one. A release you did not approve is reported as missed, never published anyway.</p>
-      <div class="mt-9 flex flex-wrap gap-3.5">
+      <p class="mt-5 text-[1.0625rem] leading-[1.6] text-body sm:mt-7 sm:text-[1.1875rem]">Faceless Manager publishes finished episodes to YouTube and Facebook on their Google Calendar schedule. A release you did not approve is reported as missed, never published anyway.</p>
+      <div class="mt-7 flex sm:mt-9 flex-wrap gap-3.5">
         {waitlistOpen && <a class="btn btn-primary" href={waitlistHref}>Join the waitlist</a>}
         <a class:list={['btn', waitlistOpen ? 'btn-secondary' : 'btn-primary']} href="/features">See every feature</a>
       </div>
-      <p class="mt-6 text-[0.9375rem] text-muted">In use on its owner's own channels since December 2026, and not open to other users yet. Already using it? <a href={links.signIn} class="text-ink underline">Sign in</a>.</p>
+      <p class="mt-5 text-[0.9375rem] text-muted sm:mt-6">In use on its owner's own channels since December 2026, and not open to other users yet. Already using it? <a href={links.signIn} class="text-ink underline">Sign in</a>.</p>
     </div>
     <Rundown />
   </section>
@@ -123,7 +123,7 @@ const byHand = [
   </section>
 
   <!-- What stays by hand -->
-  <section aria-labelledby="hand" class="mx-auto grid max-w-[1328px] items-start gap-12 px-5 py-20 sm:px-10 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-16 lg:py-28">
+  <section aria-labelledby="hand" class:list={['mx-auto grid max-w-[1328px] items-start gap-12 px-5 pt-20 sm:px-10 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-16 lg:pt-28', waitlistOpen && 'pb-20 lg:pb-28']}>
     <div>
       <h2 id="hand" class="h2">What stays by hand</h2>
       <p class="mt-5 text-body">Some steps have no way in through the platforms. Faceless Manager raises each one as an item with a link, so it is not forgotten. When YouTube refuses a custom thumbnail, that becomes an item too.</p>

@@ -1,0 +1,76 @@
+---
+import Icon from './Icon.astro';
+/**
+ * The section index of a Read page. From lg: a sticky list beside the text. Below: a sticky "Jump to section" bar
+ * that opens over the page. The script marks the section being read; without it the links still work.
+ * The parent must be a block below lg, so the bar can stick for the page's whole length.
+ */
+interface Props { label: string; items: { id: string; title: string }[] }
+const { label, items } = Astro.props;
+const link = 'block rounded-md px-2.5 text-[0.9375rem] text-muted no-underline hover:text-ink aria-[current]:font-semibold aria-[current]:text-ink';
+---
+<nav aria-label={label} data-section-index class="sticky top-0 z-10 -mx-5 mb-10 border-y border-line bg-canvas sm:-mx-10 lg:top-8 lg:mx-0 lg:mb-0 lg:self-start lg:border-0">
+  <details class="group relative lg:hidden">
+    <summary class="flex min-h-12 cursor-pointer list-none items-center gap-3 px-5 text-[0.9375rem] sm:px-10 [&::-webkit-details-marker]:hidden focus-visible:-outline-offset-3">
+      <span class="shrink-0 font-semibold text-ink">Jump to section</span>
+      <span data-current class="min-w-0 flex-1 truncate text-right text-muted"></span>
+      <Icon name="arrow" class="ml-auto size-4 shrink-0 rotate-90 text-muted group-open:-rotate-90" />
+    </summary>
+    <ul class="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-y border-line bg-surface px-2.5 py-2 sm:px-7.5">
+      {items.map((s) => <li><a href={`#${s.id}`} class:list={[link, 'py-2.5']}>{s.title}</a></li>)}
+    </ul>
+  </details>
+  <ul class="hidden flex-col gap-0.5 lg:flex">
+    {items.map((s) => <li><a href={`#${s.id}`} class:list={[link, 'py-1.5 hover:bg-surface aria-[current]:bg-surface']}>{s.title}</a></li>)}
+  </ul>
+</nav>
+
+<style>
+  /* The bar sits inside the page's scroll padding; cancel it here, or focusing the bar scrolls the page. */
+  @media (width < 64rem) { summary, details a { scroll-margin-top: -4.5rem; } }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-section-index]');
+  if (nav) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a')];
+    const details = nav.querySelector('details')!;
+    const label = nav.querySelector<HTMLElement>('[data-current]')!;
+    const ids = [...new Set(links.map((a) => a.hash.slice(1)))];
+    const heads = ids.map((id) => document.getElementById(id)!);
+
+    const mark = () => {
+      // The section being read: the last heading at or above where a jump lands (a small margin added),
+      // so a short section isn't passed over for the next one.
+      const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 24;
+      let now = heads.findLast((h) => h.getBoundingClientRect().top <= line);
+      // At the end of the page the last sections can't reach the top: take the one asked for if it shows, else the last.
+      if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+        const asked = heads.find((h) => `#${h.id}` === location.hash);
+        now = asked && asked.getBoundingClientRect().top >= 0 ? asked : heads.at(-1);
+      }
+      for (const a of links) {
+        if (now && a.hash === `#${now.id}`) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      }
+      label.textContent = now?.textContent ?? '';
+    };
+    let queued = false;
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => { queued = false; mark(); });
+    };
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', queue);
+    addEventListener('hashchange', queue);
+    mark();
+
+    details.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) details.open = false; });
+    document.addEventListener('click', (e) => { if (!details.contains(e.target as Node)) details.open = false; });
+    details.addEventListener('focusout', (e) => { if (e.relatedTarget && !details.contains(e.relatedTarget as Node)) details.open = false; });
+    details.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && details.open) { details.open = false; details.querySelector('summary')!.focus(); }
+    });
+  }
+</script>

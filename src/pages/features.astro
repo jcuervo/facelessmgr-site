@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import SectionIndex from '../components/SectionIndex.astro';
 import { sections, byHand } from '../data/features';
 import { asOf, waitlistHref, waitlistOpen } from '../data/site';
 const total = sections.reduce((n, s) => n + s.rows.length, 0);
@@ -14,30 +15,23 @@ const total = sections.reduce((n, s) => n + s.rows.length, 0);
         <p class="mt-6 text-[1.125rem] text-body">As of <time datetime={asOf.iso}>{asOf.text}</time>. All {total} features, in the order a release takes. Each one is marked:</p>
       </div>
       <dl class="frame divide-y divide-line">
-        <div class="grid grid-cols-[7.5rem_minmax(0,1fr)] items-start gap-4 px-5 py-4">
+        <div class="grid items-start gap-x-4 gap-y-2.5 px-5 py-4 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
           <dt><span class="chip chip-ok">In use</span></dt>
           <dd class="text-body">Used for real on a live channel, with the date it was first seen where one was recorded.</dd>
         </div>
-        <div class="grid grid-cols-[7.5rem_minmax(0,1fr)] items-start gap-4 px-5 py-4">
+        <div class="grid items-start gap-x-4 gap-y-2.5 px-5 py-4 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
           <dt><span class="chip chip-muted">Built</span></dt>
           <dd class="text-body">Built and tested against simulated platform answers, not yet seen on the real platform.</dd>
         </div>
       </dl>
     </header>
 
-    <div class="mt-16 grid gap-12 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
-      <nav aria-label="Sections" class="lg:sticky lg:top-8 lg:self-start">
-        <ul class="flex flex-wrap gap-2 lg:flex-col lg:gap-0.5">
-          {sections.map((s) => (
-            <li><a href={`#${s.id}`} class="block rounded-md px-2.5 py-1.5 text-[0.9375rem] text-muted no-underline ring-1 ring-line hover:bg-surface hover:text-ink lg:ring-0">{s.title}</a></li>
-          ))}
-          <li><a href="#by-hand" class="block rounded-md px-2.5 py-1.5 text-[0.9375rem] text-muted no-underline ring-1 ring-line hover:bg-surface hover:text-ink lg:ring-0">Stays by hand</a></li>
-        </ul>
-      </nav>
+    <div class="mt-12 lg:mt-16 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
+      <SectionIndex label="Sections" items={[...sections, { id: 'by-hand', title: 'Stays by hand' }]} />
 
       <div class="space-y-14">
         {sections.map((s) => (
-          <section aria-labelledby={s.id} class="scroll-mt-8">
+          <section aria-labelledby={s.id}>
             <h2 id={s.id} class="h3 text-[1.625rem]">{s.title}</h2>
             <ul class="frame mt-5 divide-y divide-line">
               {s.rows.map((r) => (
@@ -57,7 +51,7 @@ const total = sections.reduce((n, s) => n + s.rows.length, 0);
           </section>
         ))}
 
-        <section aria-labelledby="by-hand" class="scroll-mt-8">
+        <section aria-labelledby="by-hand">
           <h2 id="by-hand" class="h3 text-[1.625rem]">Stays by hand</h2>
           <p class="prose-measure mt-3 text-body">The platforms offer no way to do these. Faceless Manager raises each one as an item with a link, so it is not forgotten.</p>
           <ul class="frame mt-5 divide-y divide-line">

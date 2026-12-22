@@ -135,3 +135,37 @@ test('byline is in the footer only, linked to LinkedIn', async ({ page }) => {
     await expect(page.getByRole('main').getByText('Richard Gonzales')).toHaveCount(0);
   }
 });
+
+// The section indexes: a list beside the text on desktop, a "Jump to section" bar on phones.
+for (const p of [
+  { path: '/features', label: 'Sections', to: 'Numbers' },
+  { path: '/how-its-built', label: 'On this page', to: 'On free tiers' },
+]) {
+  test(`${p.path} index goes to a section and marks it`, async ({ page, isMobile }) => {
+    await page.goto(p.path);
+    const nav = page.getByRole('navigation', { name: p.label });
+    const jump = nav.getByText('Jump to section');
+    if (isMobile) await jump.click();
+    else await expect(jump).toBeHidden();
+    await nav.getByRole('link', { name: p.to }).click();
+
+    const heading = page.getByRole('heading', { level: 2, name: p.to });
+    await expect(heading).toBeInViewport();
+    await expect(nav.locator(`a[aria-current]:has-text("${p.to}")`)).toHaveCount(2);
+    if (isMobile) {
+      await expect(nav.getByRole('link', { name: p.to })).toBeHidden();
+      await expect(nav.locator('[data-current]')).toHaveText(p.to);
+      const [bar, head] = [await nav.boundingBox(), await heading.boundingBox()];
+      expect(bar!.y).toBeCloseTo(0, 0);
+      expect(head!.y).toBeGreaterThanOrEqual(bar!.y + bar!.height);
+      // Opening it from the keyboard must not move the page.
+      const before = await page.evaluate(() => scrollY);
+      await nav.locator('summary').focus();
+      await page.keyboard.press('Enter');
+      await expect(nav.getByRole('link', { name: p.to })).toBeVisible();
+      expect(await page.evaluate(() => scrollY)).toBe(before);
+      await page.keyboard.press('Escape');
+      await expect(nav.getByRole('link', { name: p.to })).toBeHidden();
+    }
+  });
+}
