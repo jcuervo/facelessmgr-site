@@ -17,12 +17,12 @@
   },
   "dependencies": {
     "@tailwindcss/vite": "4.3.5",
-    "astro": "7.5.3",
+    "astro": "7.5.2",
     "tailwindcss": "4.3.5"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.66.1",
-    "wrangler": "4.176.2"
+    "@playwright/test": "1.66.0",
+    "wrangler": "4.175.0"
   }
 }

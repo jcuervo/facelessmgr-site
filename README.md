@@ -44,6 +44,12 @@ pnpm test:update                        # refresh screenshot baselines
 
 The tests cover page loads, internal links, the waitlist switch, the running order's final state, WCAG 2.2 AA (axe) and full-page screenshots. Each runs on desktop and phone, in light and dark. GitHub Actions runs them on every pull request and on `main`. Screenshot baselines are per system: macOS for local runs, Linux for CI. Use `--update-snapshots=all` when a change is too small for the tolerance to catch.
 
+## Packages
+
+- Versions are exact in `package.json`, and `pnpm-workspace.yaml` accepts a release only 5 days after it was published.
+- pnpm does not run packages' install scripts; none of them is needed.
+- CI fails on a known high or critical vulnerability (`pnpm audit --audit-level high`).
+
 ## Where things are
 
 ```

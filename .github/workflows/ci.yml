@@ -9,6 +9,17 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  # Fails on a known high or critical vulnerability in any package, build tools included.
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: pnpm audit --audit-level high
   test:
     # Pinned, not ubuntu-latest: the screenshot baselines depend on how this image draws text.
     runs-on: ubuntu-24.04
