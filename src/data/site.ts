@@ -1,6 +1,7 @@
 export const links = {
   signIn: 'https://app.facelessmgr.com/login',
   privacy: '/privacy',
+  terms: '/terms',
   email: 'contact@facelessmgr.com',
   /** This site's code. The app's own repo is private: never link to it. */
   source: 'https://github.com/jcuervo/facelessmgr-site',

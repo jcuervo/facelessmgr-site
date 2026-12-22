@@ -7,8 +7,7 @@
  * The one addition is the paragraph about this website; change it if
  * Cloudflare's Web Analytics or Bot Fight Mode is switched off, or the site gets a form or another outside service.
  */
-import Base from '../layouts/Base.astro';
-import SectionIndex from '../components/SectionIndex.astro';
+import Policy from '../layouts/Policy.astro';
 import { links } from '../data/site';
 
 /** Change it when the text below changes. */
@@ -21,124 +20,104 @@ const sections = [
   { id: 'questions', title: 'Questions' },
 ];
 ---
-<Base title="Privacy · Faceless Manager"
-  description="What Faceless Manager stores, why, and how to have it deleted.">
-  <article class="mx-auto max-w-[1328px] px-5 pt-12 sm:px-10 lg:pt-16">
-    <header class="max-w-[44rem]">
-      <h1 class="display text-[clamp(2.5rem,1.6rem+3.6vw,4rem)]">Privacy</h1>
-      <p class="mt-4 text-[0.9375rem] text-muted">Last changed <time datetime={updated.iso}>{updated.text}</time></p>
-      <p class="mt-6 text-[1.125rem] text-body">
-        Faceless Manager is a private tool for scheduling and publishing a channel's own videos. Only people an
-        administrator has added can sign in. It is not offered to the public, shows no advertising and uses no
-        tracking or analytics scripts.
-      </p>
-      <p class="mt-4 text-body">
-        This website (facelessmgr.com) is separate from the app. It is hosted by Cloudflare, which processes technical
-        data such as your IP address to deliver and protect it. Cloudflare Web Analytics counts visits: the page opened,
-        where the visit came from, the type of browser and how fast the page loaded. It uses no cookies. Cloudflare's
-        check for bots sets one cookie, cf_clearance, which lasts up to a year. The rest of this page is about the app.
-      </p>
-    </header>
+<Policy title="Privacy" description="What Faceless Manager stores, why, and how to have it deleted." updated={updated} sections={sections}>
+  <Fragment slot="intro">
+    <p class="mt-6 text-[1.125rem] text-body">
+      Faceless Manager is a private tool for scheduling and publishing a channel's own videos. Only people an
+      administrator has added can sign in. It is not offered to the public, shows no advertising and uses no
+      tracking or analytics scripts.
+    </p>
+    <p class="mt-4 text-body">
+      This website (facelessmgr.com) is separate from the app. It is hosted by Cloudflare, which processes technical
+      data such as your IP address to deliver and protect it. Cloudflare Web Analytics counts visits: the page opened,
+      where the visit came from, the type of browser and how fast the page loaded. It uses no cookies. Cloudflare's
+      check for bots sets one cookie, cf_clearance, which lasts up to a year. The rest of this page is about the app.
+    </p>
+  </Fragment>
 
-    <div class="mt-12 lg:mt-16 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
-      <SectionIndex label="On this page" items={sections} />
+  <section aria-labelledby="stored">
+    <h2 id="stored" class="h3 text-[1.75rem]">What is stored</h2>
+    <ul>
+      <li><strong>People who sign in:</strong> the e-mail address and account id of the Google account, and their role here.</li>
+      <li>
+        <strong>Connected Google accounts</strong> (calendar, Drive, YouTube): the account's e-mail address and id, what was
+        granted, and the access and refresh tokens Google issues; the id of the release calendar; the id and name of
+        the YouTube channel; and the ids, names, sizes and checksums of the Drive files to publish.
+      </li>
+      <li>
+        <strong>Connected Facebook accounts:</strong> the name and id of the person who signed in, the name and id of the Page
+        chosen, what was granted, and the access tokens Meta issues for the person and for the Page.
+      </li>
+      <li>
+        <strong>The channel's own material:</strong> what the channel's tools send for each episode (titles, descriptions, release times),
+        the ids of the videos published, and a record of what was uploaded and when.
+      </li>
+      <li>
+        <strong>The channel's own YouTube numbers,</strong> per video and day: views, watch time, how much of the video was
+        watched, how often its thumbnail was shown and clicked, likes, comments, shares, subscribers gained and lost, and the kind of place viewers came from
+        (search, subscriptions and so on); per video, how much of it is watched at each point, its length, and the searches on YouTube that led to it most often (at most 25); and for the whole channel, per day, its subscribers, views and watch time. These are totals; nothing about a single viewer is received or stored.
+      </li>
+      <li>
+        <strong>The channel's own Facebook numbers,</strong> per video and day: plays, people reached, watch time, reactions,
+        comments, shares and followers gained; and how many followers the Page has. These too are totals, without anything about a single viewer.
+      </li>
+      <li><strong>Cookies:</strong> one that keeps you signed in, and one that lasts ten minutes for each sign-in at Google or Facebook that is under way. No others.</li>
+    </ul>
+    <p>Tokens are stored encrypted. Passwords are never seen or stored: signing in happens at Google and Facebook.</p>
+  </section>
 
-      <div class="policy prose-measure space-y-14 text-[1.0625rem] leading-[1.7] text-body">
-        <section aria-labelledby="stored">
-          <h2 id="stored" class="h3 text-[1.75rem]">What is stored</h2>
-          <ul>
-            <li><strong>People who sign in:</strong> the e-mail address and account id of the Google account, and their role here.</li>
-            <li>
-              <strong>Connected Google accounts</strong> (calendar, Drive, YouTube): the account's e-mail address and id, what was
-              granted, and the access and refresh tokens Google issues; the id of the release calendar; the id and name of
-              the YouTube channel; and the ids, names, sizes and checksums of the Drive files to publish.
-            </li>
-            <li>
-              <strong>Connected Facebook accounts:</strong> the name and id of the person who signed in, the name and id of the Page
-              chosen, what was granted, and the access tokens Meta issues for the person and for the Page.
-            </li>
-            <li>
-              <strong>The channel's own material:</strong> what the channel's tools send for each episode (titles, descriptions, release times),
-              the ids of the videos published, and a record of what was uploaded and when.
-            </li>
-            <li>
-              <strong>The channel's own YouTube numbers,</strong> per video and day: views, watch time, how much of the video was
-              watched, how often its thumbnail was shown and clicked, likes, comments, shares, subscribers gained and lost, and the kind of place viewers came from
-              (search, subscriptions and so on); per video, how much of it is watched at each point, its length, and the searches on YouTube that led to it most often (at most 25); and for the whole channel, per day, its subscribers, views and watch time. These are totals; nothing about a single viewer is received or stored.
-            </li>
-            <li>
-              <strong>The channel's own Facebook numbers,</strong> per video and day: plays, people reached, watch time, reactions,
-              comments, shares and followers gained; and how many followers the Page has. These too are totals, without anything about a single viewer.
-            </li>
-            <li><strong>Cookies:</strong> one that keeps you signed in, and one that lasts ten minutes for each sign-in at Google or Facebook that is under way. No others.</li>
-          </ul>
-          <p>Tokens are stored encrypted. Passwords are never seen or stored: signing in happens at Google and Facebook.</p>
-        </section>
+  <section aria-labelledby="access">
+    <h2 id="access" class="h3 text-[1.75rem]">What the access is for</h2>
+    <ul>
+      <li><strong>Google Calendar</strong> (read only): reading the release times of the channel's calendar.</li>
+      <li><strong>Google Drive:</strong> reading the video, thumbnail and caption files that the channel's own tools put there for publishing. Other files in the Drive cannot be seen.</li>
+      <li><strong>YouTube:</strong> uploading and scheduling the channel's videos, setting their thumbnails, captions and playlist, checking that a scheduled video went public, reading and storing the channel's own statistics to show how its videos do, and reading and answering comments on the channel's own videos.</li>
+      <li><strong>Facebook:</strong> listing the Pages the person manages so one can be chosen, publishing and scheduling videos on that Page, commenting as the Page on its own videos, and reading the comments there to see whether the Page has commented already, and reading and storing the statistics of the Page and its videos to show how they do.</li>
+      <li><strong>E-mail addresses:</strong> signing in, and notices about releases that need approval or failed.</li>
+    </ul>
+    <p>
+      Nothing is published without an approval given in this app. Data received from Google and Meta is used only for
+      the purposes above. It is not sold, not used for advertising, and not passed to anyone except the services
+      named below, which only carry or hold it for this app.
+    </p>
+    <p>
+      The use of information received from Google APIs adheres to the
+      <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
+      including the Limited Use requirements.
+    </p>
+    <p>
+      This app uses YouTube API Services. Whoever connects a YouTube channel also agrees to
+      the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>; how Google handles data is in
+      the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
+    </p>
+  </section>
 
-        <section aria-labelledby="access">
-          <h2 id="access" class="h3 text-[1.75rem]">What the access is for</h2>
-          <ul>
-            <li><strong>Google Calendar</strong> (read only): reading the release times of the channel's calendar.</li>
-            <li><strong>Google Drive:</strong> reading the video, thumbnail and caption files that the channel's own tools put there for publishing. Other files in the Drive cannot be seen.</li>
-            <li><strong>YouTube:</strong> uploading and scheduling the channel's videos, setting their thumbnails, captions and playlist, checking that a scheduled video went public, reading and storing the channel's own statistics to show how its videos do, and reading and answering comments on the channel's own videos.</li>
-            <li><strong>Facebook:</strong> listing the Pages the person manages so one can be chosen, publishing and scheduling videos on that Page, commenting as the Page on its own videos, and reading the comments there to see whether the Page has commented already, and reading and storing the statistics of the Page and its videos to show how they do.</li>
-            <li><strong>E-mail addresses:</strong> signing in, and notices about releases that need approval or failed.</li>
-          </ul>
-          <p>
-            Nothing is published without an approval given in this app. Data received from Google and Meta is used only for
-            the purposes above. It is not sold, not used for advertising, and not passed to anyone except the services
-            named below, which only carry or hold it for this app.
-          </p>
-          <p>
-            The use of information received from Google APIs adheres to the
-            <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
-            including the Limited Use requirements.
-          </p>
-          <p>
-            This app uses YouTube API Services. Whoever connects a YouTube channel also agrees to
-            the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>; how Google handles data is in
-            the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
-          </p>
-        </section>
+  <section aria-labelledby="kept">
+    <h2 id="kept" class="h3 text-[1.75rem]">Where it is kept</h2>
+    <ul>
+      <li>Google Cloud (the app runs there, in the United States).</li>
+      <li>Neon (the database).</li>
+      <li>Resend (sends the notices by e-mail; it receives the recipient's address and the text of the notice).</li>
+    </ul>
+  </section>
 
-        <section aria-labelledby="kept">
-          <h2 id="kept" class="h3 text-[1.75rem]">Where it is kept</h2>
-          <ul>
-            <li>Google Cloud (the app runs there, in the United States).</li>
-            <li>Neon (the database).</li>
-            <li>Resend (sends the notices by e-mail; it receives the recipient's address and the text of the notice).</li>
-          </ul>
-        </section>
+  <section aria-labelledby="delete">
+    <h2 id="delete" class="h3 text-[1.75rem]">Deleting your data</h2>
+    <p>To stop this app's access at once, remove it where the access was given:</p>
+    <ul>
+      <li>Facebook: Settings &amp; privacy → Settings → Apps and websites → remove this app (or Business integrations, for a Page).</li>
+      <li>Google: <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a> → this app → remove access.</li>
+    </ul>
+    <p>
+      The tokens stored here stop working when you do that, and the YouTube numbers are deleted within 30 days.
+      The numbers of a video deleted on YouTube are deleted within 30 days as well. To have what is stored about you deleted (your sign-in,
+      the connected accounts and their tokens, the Facebook numbers), write to <a href={`mailto:${links.email}`}>{links.email}</a> and name the Google or Facebook account. It is done within 7 days. Videos already
+      published stay on YouTube and Facebook, where their owner can remove them.
+    </p>
+  </section>
 
-        <section aria-labelledby="delete">
-          <h2 id="delete" class="h3 text-[1.75rem]">Deleting your data</h2>
-          <p>To stop this app's access at once, remove it where the access was given:</p>
-          <ul>
-            <li>Facebook: Settings &amp; privacy → Settings → Apps and websites → remove this app (or Business integrations, for a Page).</li>
-            <li>Google: <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a> → this app → remove access.</li>
-          </ul>
-          <p>
-            The tokens stored here stop working when you do that, and the YouTube numbers are deleted within 30 days.
-            The numbers of a video deleted on YouTube are deleted within 30 days as well. To have what is stored about you deleted (your sign-in,
-            the connected accounts and their tokens, the Facebook numbers), write to <a href={`mailto:${links.email}`}>{links.email}</a> and name the Google or Facebook account. It is done within 7 days. Videos already
-            published stay on YouTube and Facebook, where their owner can remove them.
-          </p>
-        </section>
-
-        <section aria-labelledby="questions">
-          <h2 id="questions" class="h3 text-[1.75rem]">Questions</h2>
-          <p>For anything about this page, write to <a href={`mailto:${links.email}`}>{links.email}</a>.</p>
-        </section>
-      </div>
-    </div>
-  </article>
-</Base>
-
-<style>
-  .policy p, .policy ul { margin-top: 1rem; }
-  .policy ul { list-style: disc; padding-left: 1.25rem; }
-  .policy li + li { margin-top: .625rem; }
-  .policy li::marker { color: var(--c-line-strong); }
-  .policy strong { font-weight: 600; color: var(--c-ink); }
-  .policy a { color: var(--c-accent); text-decoration-line: underline; overflow-wrap: anywhere; }
-</style>
+  <section aria-labelledby="questions">
+    <h2 id="questions" class="h3 text-[1.75rem]">Questions</h2>
+    <p>For anything about this page, write to <a href={`mailto:${links.email}`}>{links.email}</a>.</p>
+  </section>
+</Policy>

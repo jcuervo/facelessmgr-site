@@ -1,0 +1,81 @@
+---
+/**
+ * The terms for the Faceless Manager app and this website. YouTube requires an app that uses its API to say in its own
+ * terms that users agree to the YouTube Terms of Service (Developer Policies III.A.1): keep that sentence and its link.
+ * Google's consent screen and Meta's app settings can link here. Facts about the app come from its PRODUCT.md.
+ */
+import Policy from '../layouts/Policy.astro';
+import { byline, links } from '../data/site';
+
+/** Change it when the text below changes. */
+const updated = { iso: '2026-12-22', text: '22 December 2026' };
+const sections = [
+  { id: 'who', title: 'Who can use the app' },
+  { id: 'content', title: 'Your videos and approvals' },
+  { id: 'platforms', title: "The platforms' own terms" },
+  { id: 'not-allowed', title: 'What is not allowed' },
+  { id: 'no-promises', title: 'No guarantees' },
+  { id: 'ending', title: 'Stopping' },
+  { id: 'website', title: 'This website' },
+  { id: 'changes', title: 'Changes and questions' },
+];
+---
+<Policy title="Terms" description="The terms for using the Faceless Manager app and this website." updated={updated} sections={sections}>
+  <Fragment slot="intro">
+    <p class="mt-6 text-[1.125rem] text-body">
+      These terms cover the Faceless Manager app (app.facelessmgr.com) and this website (facelessmgr.com). Both are run
+      by {byline.name}, "the owner" below. By using them you agree to these terms.
+    </p>
+  </Fragment>
+
+  <section aria-labelledby="who">
+    <h2 id="who" class="h3 text-[1.75rem]">Who can use the app</h2>
+    <p>The app is private. Only people an administrator has added can sign in, each with their own Google account. Keep that account secure, and do not let anyone else use the app through it.</p>
+  </section>
+
+  <section aria-labelledby="content">
+    <h2 id="content" class="h3 text-[1.75rem]">Your videos and approvals</h2>
+    <ul>
+      <li>Your videos, thumbnails and texts stay yours. You allow the app to read them, and to upload, schedule and publish them on the accounts you connect.</li>
+      <li>Connect only accounts you may manage, and publish only what you have the right to publish.</li>
+      <li><strong>An approval has a real effect.</strong> The release is uploaded and goes public at its time, or at once if that time has passed or is less than 15 minutes away. Check the title, description, files and time before you approve.</li>
+      <li>You are responsible for what you approve, including the settings the platforms ask for, such as made for kids and AI disclosure.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="platforms">
+    <h2 id="platforms" class="h3 text-[1.75rem]">The platforms' own terms</h2>
+    <p>The app uses YouTube API Services. By using the app, you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
+    <p>The <a href="https://policies.google.com/terms">Google Terms of Service</a> apply to the Google accounts you connect, and <a href="https://www.facebook.com/legal/terms">Meta's Terms</a> to Facebook. The platforms decide what they accept, limit or remove; the app cannot change that.</p>
+  </section>
+
+  <section aria-labelledby="not-allowed">
+    <h2 id="not-allowed" class="h3 text-[1.75rem]">What is not allowed</h2>
+    <ul>
+      <li>Publishing anything unlawful, or anything that breaks the platforms' rules or someone else's rights.</li>
+      <li>Getting around the sign-in, the approval step or the platforms' limits.</li>
+      <li>Reaching data that is not yours, or disturbing the app or this website.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="no-promises">
+    <h2 id="no-promises" class="h3 text-[1.75rem]">No guarantees</h2>
+    <p>The app and this website are provided as they are. They can be unavailable, an upload can fail, and a release can go out late or not at all. Figures can differ from those the platforms show.</p>
+    <p>As far as the law allows, the owner is not liable for losses from using them, such as a missed release, lost views or income, or a platform's decision about your account. Nothing here takes away rights that the law does not allow to be limited.</p>
+  </section>
+
+  <section aria-labelledby="ending">
+    <h2 id="ending" class="h3 text-[1.75rem]">Stopping</h2>
+    <p>You can stop using the app at any time. The privacy page says <a href="/privacy#delete">how to remove its access and have your data deleted</a>. The owner or an administrator can end your access, for example if these terms are broken or a platform requires it, and the owner can stop running the app.</p>
+  </section>
+
+  <section aria-labelledby="website">
+    <h2 id="website" class="h3 text-[1.75rem]">This website</h2>
+    <p>This website describes the app. The channels and episodes in its pictures are made up. You may link to it, and quote short parts with a link back. YouTube, Google, Facebook and Meta are names of their owners, who have not made, sponsored or approved the app or this website.</p>
+  </section>
+
+  <section aria-labelledby="changes">
+    <h2 id="changes" class="h3 text-[1.75rem]">Changes and questions</h2>
+    <p>These terms can change; the date at the top says when they last did. If you go on using the app after a change, the new terms apply. For anything about this page, write to <a href={`mailto:${links.email}`}>{links.email}</a>.</p>
+  </section>
+</Policy>

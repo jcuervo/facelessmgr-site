@@ -17,6 +17,7 @@ const pages = [
   { path: '/features', h1: /What Faceless Manager does today/ },
   { path: '/how-its-built', h1: /How it's built/ },
   { path: '/privacy', h1: /Privacy/ },
+  { path: '/terms', h1: /Terms/ },
 ];
 
 for (const p of pages) {
@@ -129,12 +130,12 @@ test('app screens load, in the variant for this device and scheme, with alt text
   }
 });
 
-test('byline is in the footer only, linked to LinkedIn', async ({ page }) => {
+test('byline is in the footer only, linked to LinkedIn; the terms also name who runs the app', async ({ page }) => {
   for (const p of pages) {
     await page.goto(p.path);
     const link = page.getByRole('contentinfo').getByRole('link', { name: 'Richard Gonzales' });
     await expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/chardgonzales/');
-    await expect(page.getByRole('main').getByText('Richard Gonzales')).toHaveCount(0);
+    await expect(page.getByRole('main').getByText('Richard Gonzales')).toHaveCount(p.path === '/terms' ? 1 : 0);
   }
 });
 
@@ -143,6 +144,7 @@ for (const p of [
   { path: '/features', label: 'Sections', to: 'Numbers' },
   { path: '/how-its-built', label: 'On this page', to: 'On free tiers' },
   { path: '/privacy', label: 'On this page', to: 'Deleting your data' },
+  { path: '/terms', label: 'On this page', to: 'No guarantees' },
 ]) {
   test(`${p.path} index goes to a section and marks it`, async ({ page, isMobile }) => {
     await page.goto(p.path);
@@ -183,6 +185,13 @@ test('nothing beyond what the privacy page names: outside services and cookies',
   expect((await context.cookies()).map((c) => c.name).filter((n) => n !== 'cf_clearance')).toEqual([]);
   await page.goto('/privacy');
   await expect(page.getByText('Cloudflare Web Analytics counts visits')).toContainText('cf_clearance');
+});
+
+test('terms bind users to the YouTube Terms of Service, as YouTube requires of apps that use its API', async ({ page }) => {
+  await page.goto('/terms');
+  const line = page.getByText('you agree to be bound by the YouTube Terms of Service');
+  await expect(line).toBeVisible();
+  await expect(line.getByRole('link', { name: 'YouTube Terms of Service' })).toHaveAttribute('href', 'https://www.youtube.com/t/terms');
 });
 
 test('privacy page keeps its #delete section', async ({ page }) => {

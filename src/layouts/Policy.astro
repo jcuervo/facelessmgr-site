@@ -1,0 +1,39 @@
+---
+/** A policy page (Privacy, Terms): title, date of the last change, introduction, section index and the text. */
+import Base from './Base.astro';
+import SectionIndex from '../components/SectionIndex.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  updated: { iso: string; text: string };
+  sections: { id: string; title: string }[];
+}
+const { title, description, updated, sections } = Astro.props;
+---
+<Base title={`${title} · Faceless Manager`} description={description}>
+  <article class="mx-auto max-w-[1328px] px-5 pt-12 sm:px-10 lg:pt-16">
+    <header class="max-w-[44rem]">
+      <h1 class="display text-[clamp(2.5rem,1.6rem+3.6vw,4rem)]">{title}</h1>
+      <p class="mt-4 text-[0.9375rem] text-muted">Last changed <time datetime={updated.iso}>{updated.text}</time></p>
+      <slot name="intro" />
+    </header>
+
+    <div class="mt-12 lg:mt-16 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
+      <SectionIndex label="On this page" items={sections} />
+
+      <div class="policy prose-measure space-y-14 text-[1.0625rem] leading-[1.7] text-body">
+        <slot />
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .policy :global(p), .policy :global(ul) { margin-top: 1rem; }
+  .policy :global(ul) { list-style: disc; padding-left: 1.25rem; }
+  .policy :global(li + li) { margin-top: .625rem; }
+  .policy :global(li::marker) { color: var(--c-line-strong); }
+  .policy :global(strong) { font-weight: 600; color: var(--c-ink); }
+  .policy :global(a) { color: var(--c-accent); text-decoration-line: underline; overflow-wrap: anywhere; }
+</style>
