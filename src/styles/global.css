@@ -85,12 +85,13 @@
   .h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; font-size: 1.375rem; color: var(--c-ink); }
   .tnum { font-variant-numeric: tabular-nums; }
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3.25rem; padding: 0 1.5rem;
-    border-radius: 6px; font-weight: 600; font-size: 1.0625rem; text-decoration: none;
+    border: 1px solid transparent; border-radius: 6px; font-weight: 600; font-size: 1.0625rem; text-decoration: none;
     transition: background-color .2s var(--ease-out-expo), border-color .2s var(--ease-out-expo), color .2s; }
   @media (width < 40rem) { .btn { padding: 0 1rem; } }
   .btn-primary { background: var(--c-accent); color: var(--c-on-accent); }
   .btn-primary:hover { background: var(--c-accent-hover); }
-  .btn-secondary { border: 1px solid var(--c-line-strong); color: var(--c-ink); }
+  .btn:active { transform: translateY(1px); }
+  .btn-secondary { border-color: var(--c-line-strong); color: var(--c-ink); }
   .btn-secondary:hover { border-color: var(--c-ink); background: var(--c-surface); }
   /* status chips always carry a word; colour is never the only signal */
   .chip { display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap; border-radius: 4px; padding: .4rem .65rem;
