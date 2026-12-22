@@ -48,7 +48,7 @@ _Confirmed by the owner, 2026-12-21. Product truth: `PRODUCT.md`. Claims: `docs/
 6. Testing, and this site's own stack.
 7. Byline.
 
-**Footer** on every page: Features, How it's built, Sign in, Privacy, contact@facelessmgr.com, "Built by [name]".
+**Footer** on every page: Features, How it's built, Sign in, Privacy, This site on GitHub, contact@facelessmgr.com, "Built by [name]".
 
 ## 5. States and ranges
 - Static pages; no loading or error states except the mailto (no mail app: the address is also shown as text to copy).
