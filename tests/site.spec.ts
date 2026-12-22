@@ -255,3 +255,28 @@ test('every page has a share image that exists', async ({ page, request }) => {
   const png = await (await request.get('/share.png')).body();
   expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
 });
+
+test('no word is broken across lines', async ({ page }) => {
+  for (const width of [page.viewportSize()!.width, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const p of pages) {
+      await page.goto(p.path);
+      const broken = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const out: string[] = [];
+        const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+          if (!n.parentElement?.checkVisibility()) continue;
+          // Letters only: addresses may break, and a hyphen or slash is a fair place to.
+          for (const m of n.textContent!.matchAll(/(?<![^\s"(])\p{L}{2,}(?![^\s.,;:"')])/gu)) {
+            const r = document.createRange();
+            r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+            if (new Set([...r.getClientRects()].map((b) => Math.round(b.top))).size > 1) out.push(m[0]);
+          }
+        }
+        return out;
+      });
+      expect(broken, `${p.path} at ${width}px`).toEqual([]);
+    }
+  }
+});
