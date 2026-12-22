@@ -66,7 +66,11 @@
 - [x] GitHub repo `jcuervo/facelessmgr-site` (public), `main` pushed 2026-12-21; BRIEF.md kept out of git.
 - Connect Cloudflare Pages; Playwright in GitHub Actions before deploy; branch protection once CI runs.
 - DNS: apex to site, www → apex, remove any apex→app redirect; leave `app` CNAME grey and MX/SPF/DKIM/DMARC untouched; verify after.
-- Check e-mail still routes; link privacy page for Google verification.
+- Check e-mail still routes.
+- Privacy page (`/privacy`, built 2026-12-22 from the app's text). In this order, after the site answers at facelessmgr.com and any apex → app redirect is gone (else a loop):
+  1. App repo: permanent redirect from `/privacy` to `https://facelessmgr.com/privacy`, so search engines see one copy; README, FEATURES.md and the audit notes updated.
+  2. Owner: change the privacy URL in Google's consent screen, and the privacy and data deletion (`#delete`) URLs in Meta's app settings and any pending YouTube audit form.
+- SEO at launch: sitemap.xml and robots.txt, a share image, Search Console.
 
 ## Milestone 6 — Later
 - Recorded walkthrough (the app's demo kit can drive it); `document` DESIGN.md.

@@ -31,7 +31,7 @@ Nothing goes public without a person's approval. An unapproved release is report
 
 Visitors arrive from LinkedIn, direct links and search, on desktop and phone. The links the site needs:
 - Sign in: https://app.facelessmgr.com/login
-- Privacy: https://app.facelessmgr.com/privacy (the app's policy). The site collects nothing in v1, so it has no policy of its own yet.
+- Privacy: `/privacy` on this site (owner, 2026-12-22), the app's policy word for word. The app's own page, https://app.facelessmgr.com/privacy, stays until the site is live, then redirects here. The site itself collects nothing in v1. When the app's text changes, change `src/pages/privacy.astro` with it.
 - Contact: contact@facelessmgr.com (footer). The mailto waitlist is built but off since 2026-12-22 (owner); switch: `waitlistOpen` in `src/data/site.ts`.
 
 Google will later want a home page on this domain that links to the privacy policy before the app leaves testing mode; this site is that page.

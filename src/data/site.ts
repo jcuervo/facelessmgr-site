@@ -1,6 +1,6 @@
 export const links = {
   signIn: 'https://app.facelessmgr.com/login',
-  privacy: 'https://app.facelessmgr.com/privacy',
+  privacy: '/privacy',
   email: 'contact@facelessmgr.com',
 };
 

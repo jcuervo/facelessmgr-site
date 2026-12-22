@@ -16,6 +16,7 @@ const pages = [
   { path: '/', h1: /Nothing goes public until you approve/ },
   { path: '/features', h1: /What Faceless Manager does today/ },
   { path: '/how-its-built', h1: /How it's built/ },
+  { path: '/privacy', h1: /Privacy/ },
 ];
 
 for (const p of pages) {
@@ -26,7 +27,7 @@ for (const p of pages) {
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(p.h1);
       await expect(page.getByRole('navigation', { name: 'Main' })).toBeVisible();
       const footer = page.getByRole('contentinfo');
-      await expect(footer.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', 'https://app.facelessmgr.com/privacy');
+      await expect(footer.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
       await expect(footer.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', 'https://app.facelessmgr.com/login');
     });
 
@@ -140,6 +141,7 @@ test('byline is in the footer only, linked to LinkedIn', async ({ page }) => {
 for (const p of [
   { path: '/features', label: 'Sections', to: 'Numbers' },
   { path: '/how-its-built', label: 'On this page', to: 'On free tiers' },
+  { path: '/privacy', label: 'On this page', to: 'Deleting your data' },
 ]) {
   test(`${p.path} index goes to a section and marks it`, async ({ page, isMobile }) => {
     await page.goto(p.path);
@@ -169,3 +171,17 @@ for (const p of [
     }
   });
 }
+
+// Meta's data deletion URL points at this heading: the id must stay.
+test('privacy page keeps its #delete section', async ({ page }) => {
+  await page.goto('/privacy#delete');
+  await expect(page.locator('h2#delete')).toHaveText('Deleting your data');
+  await expect(page.locator('h2#delete')).toBeInViewport();
+});
+
+test('every page names its own address as canonical', async ({ page }) => {
+  for (const p of pages) {
+    await page.goto(p.path);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://facelessmgr.com${p.path}`);
+  }
+});

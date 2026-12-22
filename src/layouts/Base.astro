@@ -4,7 +4,8 @@ import { links, byline, asOf } from '../data/site';
 
 interface Props { title: string; description: string; current?: 'home' | 'features' | 'how' }
 const { title, description, current } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+// The build writes features.html, served at /features: name the address people and search engines use.
+const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
 const nav = [
   { href: '/features', label: 'Features', key: 'features' },
   { href: '/how-its-built', label: "How it's built", key: 'how' },
