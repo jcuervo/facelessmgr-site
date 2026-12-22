@@ -96,23 +96,23 @@ after the first round's fixes. Not saved to Impeccable's storage. IDs: G, so the
 
 | ID | P | Where | What | Fix | Status |
 |---|---|---|---|---|---|
-| G1 | P1 | /features header, `features.astro` | From 1024 to about 1180px the legend squeezes to a sliver (86px of text at 1024) and pushes the heading to y=512 | Keep the header stacked until xl; align to the top | Pending |
-| G2 | P2 | Home, end of page | With the waitlist off the page stops on the by-hand list: no closing line, no next step | A short close from approved copy, linking to Features and How it's built | Pending |
-| G3 | P2 | Home hero | Nothing in the page's body leads to How it's built, the page meant for the portfolio audience | Secondary hero button "How it's built" | Pending |
-| G4 | P2 | Whole site | No 404 page of our own | `404.astro` with links to Home and Features | Pending |
-| G5 | P2 | Home screens, 768 to about 1100px | Desktop captures shrink to 50-64% at 768, too small to read | Phone or tighter captures up to about 1024 | Pending |
-| G6 | P2 | Home hero on phones | The 15:00 row changes state around the fold and finishes in about 3 seconds, so most phone visitors miss it | Start it when the row comes into view; final state as the fallback | Pending |
-| G7 | P2 | Home step 1; Features | "The production toolkit" is not explained | "the owner's own production toolkit" (PRODUCT.md's phrase) | Pending |
-| G8 | P2 | How it's built on phones, platform limits | In use / Built chips stretch across the row (308px) and look like empty fields | `justify-self-start` | Pending |
-| G9 | P2 | All pages on phones, text size 200% | Home scrolls sideways by 109px, the others by 28px; some Features rows and diagram boxes clip text. At 150% only one diagram box is affected (21px) | Let the header and rows wrap; `overflow-wrap`; diagram in one column at large text | Pending |
-| G10 | P2 | Dependencies | Astro 6.4.8 and its image library have published advisories (1 critical, 3 high). The affected parts (image optimizer, server rendering) are not used by this static site, but the fixes are only in Astro 7 | Upgrade to Astro 7 with M5; needs Node 22.23 or later | Pending |
-| G11 | P3 | /features intro | Does not say how many are In use (26) and Built (20) | Print the counts in the legend | Pending |
-| G12 | P3 | Hero vs screens; Home vs Features | Titles in two letter cases; the by-hand list worded two ways | Match the app's title case; share one list | Pending |
-| G13 | P3 (P2 at launch) | Shared head | No share image, so a LinkedIn link has no picture of ours | One 1200x630 image; already in PLAN.md M5 | Pending |
-| G14 | P3 | Home Overview screen on phones | Cut mid-row | End on a row edge, as the other lists do | Pending |
-| G15 | P3 | How it's built diagram | Text says release details go straight to the app; the only arrow goes to Drive | Label the arrow "files", or draw the second path | Pending |
-| G16 | P3 | Footer links on phones | 19px tall (pass WCAG 2.5.8 by spacing) | Same padding as the header links | Pending |
-| G17 | P3 | Lists and definitions | Single-word last lines: `text-wrap: pretty` covers only `p` | Add `li, dd` | Pending |
+| G1 | P1 | /features header, `features.astro` | From 1024 to about 1180px the legend squeezes to a sliver (86px of text at 1024) and pushes the heading to y=512 | Keep the header stacked until xl; align to the top | Done: stacked until 1280px |
+| G2 | P2 | Home, end of page | With the waitlist off the page stops on the by-hand list: no closing line, no next step | A short close from approved copy, linking to Features and How it's built | Done: a closing band with the rule and both links, while the waitlist is off |
+| G3 | P2 | Home hero | Nothing in the page's body leads to How it's built, the page meant for the portfolio audience | Secondary hero button "How it's built" | Done |
+| G4 | P2 | Whole site | No 404 page of our own | `404.astro` with links to Home and Features | Done: `404.astro`; check that Cloudflare serves it (M5) |
+| G5 | P2 | Home screens, 768 to about 1100px | Desktop captures shrink to 50-64% at 768, too small to read | Phone or tighter captures up to about 1024 | Done: phone captures beside the text below 1024px; full-width captures from 1024 to 1280px |
+| G6 | P2 | Home hero on phones | The 15:00 row changes state around the fold and finishes in about 3 seconds, so most phone visitors miss it | Start it when the row comes into view; final state as the fallback | Done |
+| G7 | P2 | Home step 1; Features | "The production toolkit" is not explained | "the owner's own production toolkit" (PRODUCT.md's phrase) | Done: "its owner's own production toolkit" |
+| G8 | P2 | How it's built on phones, platform limits | In use / Built chips stretch across the row (308px) and look like empty fields | `justify-self-start` | Done |
+| G9 | P2 | All pages on phones, text size 200% | Home scrolls sideways by 109px, the others by 28px; some Features rows and diagram boxes clip text. At 150% only one diagram box is affected (21px) | Let the header and rows wrap; `overflow-wrap`; diagram in one column at large text | Done: test at a 200% default text size on every page |
+| G10 | P2 | Dependencies | Astro 6.4.8 and its image library have published advisories (1 critical, 3 high). The affected parts (image optimizer, server rendering) are not used by this static site, but the fixes are only in Astro 7 | Upgrade to Astro 7 with M5; needs Node 22.23 or later | Deferred to M5 (owner, 22 Dec) |
+| G11 | P3 | /features intro | Does not say how many are In use (26) and Built (20) | Print the counts in the legend | Done |
+| G12 | P3 | Hero vs screens; Home vs Features | Titles in two letter cases; the by-hand list worded two ways | Match the app's title case; share one list | Done |
+| G13 | P3 (P2 at launch) | Shared head | No share image, so a LinkedIn link has no picture of ours | One 1200x630 image; already in PLAN.md M5 | Deferred to M5 (owner, 22 Dec) |
+| G14 | P3 | Home Overview screen on phones | Cut mid-row | End on a row edge, as the other lists do | Done |
+| G15 | P3 | How it's built diagram | Text says release details go straight to the app; the only arrow goes to Drive | Label the arrow "files", or draw the second path | Done: the Drive arrows say "files" |
+| G16 | P3 | Footer links on phones | 19px tall (pass WCAG 2.5.8 by spacing) | Same padding as the header links | Done |
+| G17 | P3 | Lists and definitions | Single-word last lines: `text-wrap: pretty` covers only `p` | Add `li, dd` | Done |
 
 Checked and fine: no layout shift; largest text painted within about 0.15 s locally; a phone downloads about 155-170 KB on the inner
 pages and 360 KB on Home over a full scroll (uncompressed); lowest text contrast 4.71:1 light, 5.2:1 dark; no axe violations; focus never hidden by the

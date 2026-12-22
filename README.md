@@ -47,7 +47,7 @@ The tests cover page loads, internal links, the waitlist switch, the running ord
 ## Where things are
 
 ```
-src/pages/        the four pages
+src/pages/        the four pages and the not-found page
 src/layouts/      shared head, header and footer
 src/components/   running order, step slots, icons
 src/components/Screen.astro  an app screen: phone or desktop capture, light or dark

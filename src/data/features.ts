@@ -12,7 +12,7 @@ const built: State = { kind: 'built' };
 
 export const sections: Section[] = [
   { id: 'getting-episodes-in', title: 'Getting episodes in', rows: [
-    { text: "Episodes arrive in one push from the production toolkit: videos, thumbnails, covers and captions go to the channel's Google Drive, with each release's title and description.", state: inUse('8 Dec 2026') },
+    { text: "Episodes arrive in one push from its owner's own production toolkit: videos, thumbnails, covers and captions go to the channel's Google Drive, with each release's title and description.", state: inUse('8 Dec 2026') },
     { text: 'A push that changes a release asks for approval again; only the approved version is ever published.', state: inUse('12 Dec 2026'), note: 'Seen with a real upload.' },
     { text: 'The toolkit reads the live links back once a release is published.', state: built },
   ]},
@@ -76,4 +76,10 @@ export const sections: Section[] = [
 ];
 
 /** The platforms offer no way to do these; the app raises each as an item with a link. */
-export const byHand = ['Pinning comments', 'End screens', "YouTube's Test & Compare", "A Short's related video", 'Posts'];
+export const byHand = [
+  { what: 'Pinning a comment', where: 'YouTube and Facebook' },
+  { what: 'End screens', where: 'YouTube' },
+  { what: 'Test & Compare for thumbnails', where: 'YouTube' },
+  { what: "A Short's related video", where: 'YouTube' },
+  { what: 'Posts', where: 'YouTube' },
+];

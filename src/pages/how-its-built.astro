@@ -42,9 +42,9 @@ const sections = [
           <figure class="mt-8 lg:-mr-[min(10rem,calc((100vw-min(100vw,1328px))/2+16px))]">
             <ol class="diagram text-[0.9375rem] leading-snug" aria-label="How an episode travels">
               <li class="n-toolkit frame p-4"><p class="font-semibold text-ink">Production toolkit</p><p class="mt-1 text-muted">Sends the files to Drive and the release details to the app</p></li>
-              <li class="a-toolkit arrow" aria-hidden="true"><Icon name="arrow" class="size-5 max-md:rotate-90" /></li>
+              <li class="a-toolkit arrow" aria-hidden="true"><span class="text-[0.875rem] text-muted">files</span><Icon name="arrow" class="size-5 max-md:rotate-90" /></li>
               <li class="n-drive frame p-4"><p class="font-semibold text-ink">Google Drive</p><p class="mt-1 text-muted">One folder per channel</p></li>
-              <li class="a-drive arrow" aria-hidden="true"><Icon name="arrow" class="size-5 max-md:rotate-90" /></li>
+              <li class="a-drive arrow" aria-hidden="true"><span class="text-[0.875rem] text-muted">files</span><Icon name="arrow" class="size-5 max-md:rotate-90" /></li>
               <li class="n-calendar frame border-dashed border-line-strong p-4"><p class="font-semibold text-ink">Google Calendar</p><p class="mt-1 text-muted">Holds the schedule</p></li>
               <li class="a-calendar arrow" aria-hidden="true"><Icon name="arrow" class="size-5 rotate-90 md:rotate-180" /></li>
               <li class="n-app frame p-4">
@@ -80,7 +80,7 @@ const sections = [
             {limits.map((l) => (
               <li class="grid gap-3 px-5 py-4 sm:grid-cols-[1fr_auto] sm:gap-6">
                 <p class="text-ink">{l.text}</p>
-                <span class:list={['chip self-start', l.state === 'In use' ? 'chip-ok' : 'chip-muted']}>{l.state}</span>
+                <span class:list={['chip self-start justify-self-start sm:justify-self-end', l.state === 'In use' ? 'chip-ok' : 'chip-muted']}>{l.state}</span>
               </li>
             ))}
           </ul>
@@ -105,12 +105,17 @@ const sections = [
   /* Phones: Drive and Calendar side by side, both leading into the app. From 768px: one row into the gate. */
   .diagram { display: grid; gap: .625rem; grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-areas: "toolkit toolkit" "at ." "drive calendar" "ad ac" "app app" "ap ap" "gate gate" "yes no"; }
-  .arrow { display: grid; place-items: center; color: var(--c-line-strong); }
+  .arrow { display: grid; place-items: center; align-content: center; color: var(--c-line-strong); }
   .n-toolkit { grid-area: toolkit; } .n-drive { grid-area: drive; } .n-calendar { grid-area: calendar; }
   .n-app { grid-area: app; } .n-gate { grid-area: gate; }
   .n-yes { grid-area: yes; } .n-no { grid-area: no; }
   .a-toolkit { grid-area: at; } .a-drive { grid-area: ad; } .a-calendar { grid-area: ac; } .a-app { grid-area: ap; }
   .n-yes, .n-no { display: grid; grid-template-rows: auto 1fr; gap: .625rem; }
+  /* Very narrow for its text size (large text on a phone): one column. */
+  @media (width < 20rem) {
+    .diagram { grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "toolkit" "at" "drive" "ad" "calendar" "ac" "app" "ap" "gate" "yes" "no"; }
+  }
   @media (width >= 48rem) {
     .diagram { grid-template-columns: minmax(0, 1fr) auto minmax(0, .8fr) auto minmax(0, 1.5fr) auto minmax(0, .8fr);
       grid-template-areas: "toolkit at drive ad app ac calendar" ". . . . ap . ." "gate gate gate gate gate gate gate" "outs outs outs outs outs outs outs"; }

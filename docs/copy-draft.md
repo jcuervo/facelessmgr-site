@@ -1,6 +1,6 @@
 # Copy draft v1
 
-_Update, 22 Dec 2026 (owner): the waitlist is off for now (`waitlistOpen` in `src/data/site.ts`) and the byline is in the footer only. Where the text below differs, this line wins._
+_Update, 22 Dec 2026 (owner): the waitlist is off for now (`waitlistOpen` in `src/data/site.ts`) and the byline is in the footer only. Home closes with PRODUCT.md's rule ("Nothing goes public without a person's approval") and links to How it's built and Features; the toolkit is "its owner's own production toolkit". Where the text below differs, this line wins._
 
 _2026-12-21. For the owner's review. Every claim maps to the app's FEATURES.md (state in brackets, to be removed on the site). Structure: `docs/site-brief.md`._
 

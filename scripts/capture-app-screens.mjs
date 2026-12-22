@@ -35,7 +35,7 @@ const lighthouse = '/channels/lantern-atlas/episodes/012-the-lighthouse-that-mov
 const episodeTop = (p) => ({ from: p.locator('main h1').first(), to: p.locator('section#long-youtube') });
 const all = {
   // The whole window, menu included: the one screen that shows the app as a whole.
-  overview: { stage: 'before', route: '/', region: 'window', phoneMax: 900 },
+  overview: { stage: 'before', route: '/', region: 'window', phoneMax: 800 },
   episodes: { stage: 'before', route: '/channels/lantern-atlas/episodes', region: section('In progress'), phoneMax: 760 },
   calendar: { stage: 'before', route: '/calendar?view=week', region: section(/20\d\d/), phoneMax: 740 },
   episode: { stage: 'before', route: lighthouse, region: episodeTop },
@@ -115,9 +115,9 @@ for (const [device, opts] of Object.entries(devices)) {
         const b = await r.boundingBox();
         clip = { x: b.x + 1, y: b.y + 1, width: b.width - 2, height: b.height - 2 }; // inside the card's own border: the site's frame is the border
       }
-      if (device === 'phone' && phoneMax && r && clip.height > phoneMax) {
+      if (device === 'phone' && phoneMax && clip.height >= Math.min(phoneMax, opts.viewport.height)) {
         // End on a row's edge, not through one.
-        const edges = await r.locator('li:not(li li), tr').evaluateAll((els, min) => els.map((e) => e.getBoundingClientRect()).filter((b) => b.width >= min).map((b) => b.bottom), clip.width * 0.9);
+        const edges = await (r ?? page.locator('main')).locator('li:not(li li), tr').evaluateAll((els, min) => els.map((e) => e.getBoundingClientRect()).filter((b) => b.width >= min).map((b) => b.bottom), clip.width * 0.85);
         const fits = edges.filter((y) => y <= clip.y + phoneMax);
         clip.height = fits.length ? Math.max(...fits) - clip.y : phoneMax;
       } else if (device === 'phone' && phoneMax) clip.height = Math.min(clip.height, phoneMax);

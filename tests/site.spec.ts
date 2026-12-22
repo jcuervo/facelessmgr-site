@@ -185,3 +185,56 @@ test('every page names its own address as canonical', async ({ page }) => {
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://facelessmgr.com${p.path}`);
   }
 });
+
+test('an unknown address gets our own not-found page', async ({ page }) => {
+  const res = await page.goto('/no-such-page');
+  expect(res?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Page not found');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await expect(page.getByRole('main').getByRole('link', { name: 'Go to the home page' })).toHaveAttribute('href', '/');
+});
+
+test('Home leads to How it\'s built from its hero and its end', async ({ page }) => {
+  test.skip(waitlistOpen, 'the waitlist close takes its place');
+  await page.goto('/');
+  await expect(page.getByRole('main').getByRole('link', { name: /how it's built/i })).toHaveCount(2);
+});
+
+test('the 15:00 row waits to be seen before it changes', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'on desktop the row is in view from the start');
+  await page.goto('/');
+  const rundown = page.locator('.rundown');
+  await expect(rundown).toHaveAttribute('data-play', 'wait');
+  await expect(rundown.locator('.from-1')).toHaveCSS('opacity', '1');
+  await page.locator('.is-live').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await expect(rundown).toHaveAttribute('data-play', 'run');
+  await expect(rundown.locator('.to')).toHaveCSS('opacity', '1');
+  await expect(rundown.locator('.from-1')).toHaveCSS('opacity', '0');
+});
+
+test('the Features legend keeps a readable width', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'widths are set here');
+  await page.goto('/features');
+  for (const width of [1024, 1100, 1180, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const text = await page.locator('dl dd').first().evaluate((e) => e.clientWidth);
+    expect(text, `at ${width}px`).toBeGreaterThan(300);
+  }
+});
+
+// WCAG 1.4.4: the browser's own default text size doubled (what a visitor sets), on a phone-sized window.
+test('nothing overflows or clips at 200% default text size', async ({ playwright, baseURL }, info) => {
+  test.skip(info.project.name !== 'desktop-light', 'one run is enough');
+  const browser = await playwright.chromium.launch({ args: ['--blink-settings=defaultFontSize=32'] });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  for (const p of pages) {
+    await page.goto(baseURL + p.path);
+    const r = await page.evaluate(() => ({
+      over: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      clipped: [...document.querySelectorAll('main *')].filter((e) => getComputedStyle(e).overflowX !== 'visible'
+        && e.scrollWidth > e.clientWidth + 1 && !e.closest('.sr-only') && !e.classList.contains('truncate')).map((e) => e.className),
+    }));
+    expect(r, p.path).toEqual({ over: 0, clipped: [] });
+  }
+  await browser.close();
+});

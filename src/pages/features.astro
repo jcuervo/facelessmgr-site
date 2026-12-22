@@ -3,25 +3,27 @@ import Base from '../layouts/Base.astro';
 import SectionIndex from '../components/SectionIndex.astro';
 import { sections, byHand } from '../data/features';
 import { asOf, waitlistHref, waitlistOpen } from '../data/site';
-const total = sections.reduce((n, s) => n + s.rows.length, 0);
+const rows = sections.flatMap((s) => s.rows);
+const total = rows.length;
+const inUse = rows.filter((r) => r.state.kind === 'in-use').length;
 ---
 <Base title="Features · Faceless Manager"
   description="Everything Faceless Manager does today, each feature marked In use (used for real on a live channel) or Built (tested against simulated platform answers)."
   current="features">
   <div class="mx-auto max-w-[1328px] px-5 pt-12 sm:px-10 lg:pt-16">
-    <header class="grid gap-10 lg:grid-cols-[minmax(0,40rem)_1fr] lg:items-end">
+    <header class="grid grid-cols-[minmax(0,1fr)] gap-10 xl:grid-cols-[minmax(0,40rem)_minmax(0,1fr)] xl:items-end">
       <div>
         <h1 class="display text-[clamp(2.5rem,1.6rem+3.6vw,4rem)]">What Faceless Manager does today</h1>
         <p class="mt-6 text-[1.125rem] text-body">As of <time datetime={asOf.iso}>{asOf.text}</time>. All {total} features, in the order a release takes. Each one is marked:</p>
       </div>
       <dl class="frame divide-y divide-line">
-        <div class="grid items-start gap-x-4 gap-y-2.5 px-5 py-4 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
+        <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-4 gap-y-2.5 px-5 py-4 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
           <dt><span class="chip chip-ok">In use</span></dt>
-          <dd class="text-body">Used for real on a live channel, with the date it was first seen where one was recorded.</dd>
+          <dd class="text-body"><strong class="font-semibold text-ink">{inUse} features.</strong> Used for real on a live channel, with the date it was first seen where one was recorded.</dd>
         </div>
-        <div class="grid items-start gap-x-4 gap-y-2.5 px-5 py-4 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
+        <div class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-4 gap-y-2.5 px-5 py-4 sm:grid-cols-[7.5rem_minmax(0,1fr)]">
           <dt><span class="chip chip-muted">Built</span></dt>
-          <dd class="text-body">Built and tested against simulated platform answers, not yet seen on the real platform.</dd>
+          <dd class="text-body"><strong class="font-semibold text-ink">{total - inUse} features.</strong> Built and tested against simulated platform answers, not yet seen on the real platform.</dd>
         </div>
       </dl>
     </header>
@@ -35,7 +37,7 @@ const total = sections.reduce((n, s) => n + s.rows.length, 0);
             <h2 id={s.id} class="h3 text-[1.625rem]">{s.title}</h2>
             <ul class="frame mt-5 divide-y divide-line">
               {s.rows.map((r) => (
-                <li class="grid gap-x-6 gap-y-2 px-5 py-4 sm:px-6 md:grid-cols-[minmax(0,1fr)_13.5rem]">
+                <li class="grid grid-cols-[minmax(0,1fr)] gap-x-6 gap-y-2 px-5 py-4 sm:px-6 md:grid-cols-[minmax(0,1fr)_13.5rem]">
                   <div>
                     <p class="text-ink">{r.text}</p>
                     {r.note && <p class="mt-1 text-[0.9375rem] text-muted">{r.note}</p>}
@@ -56,7 +58,7 @@ const total = sections.reduce((n, s) => n + s.rows.length, 0);
           <p class="prose-measure mt-3 text-body">The platforms offer no way to do these. Faceless Manager raises each one as an item with a link, so it is not forgotten.</p>
           <ul class="frame mt-5 divide-y divide-line">
             {byHand.map((h) => (
-              <li class="flex items-center gap-4 px-5 py-3.5 sm:px-6"><span class="chip chip-hand">By hand</span><span class="text-ink">{h}</span></li>
+              <li class="flex flex-wrap items-center gap-x-4 gap-y-1.5 px-5 py-3.5 sm:px-6"><span class="chip chip-hand">By hand</span><span class="min-w-0 flex-1 text-ink">{h.what}</span><span class="text-[0.9375rem] text-muted">{h.where}</span></li>
             ))}
           </ul>
         </section>
