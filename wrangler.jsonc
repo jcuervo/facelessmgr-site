@@ -3,6 +3,10 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "facelessmgr-site",
   "compatibility_date": "2026-12-22",
+  // The test address, on until facelessmgr.com works (docs/launch-plan.md, step 4). A deploy sets it as written here,
+  // whatever the dashboard says. No separate addresses for previews.
+  "workers_dev": true,
+  "preview_urls": false,
   "assets": {
     "directory": "./dist/",
     // features.html answers at /features; /features/ and /features.html redirect there.

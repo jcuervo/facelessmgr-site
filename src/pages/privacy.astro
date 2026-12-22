@@ -3,13 +3,14 @@
  * The privacy policy for Faceless Manager: the same text as the app's own page (app/privacy/page.tsx in the app repo).
  * Google's consent screen and Meta's app settings need it, and Meta's data deletion URL is this page's #delete: keep
  * that id. When the app's text changes (a scope, a stored field, an outside service), change this one with it.
+ * The one addition is the paragraph about this website; change it if the site gets cookies, analytics or a form.
  */
 import Base from '../layouts/Base.astro';
 import SectionIndex from '../components/SectionIndex.astro';
 import { links } from '../data/site';
 
 /** Change it when the text below changes. */
-const updated = { iso: '2026-12-14', text: '14 December 2026' };
+const updated = { iso: '2026-12-22', text: '22 December 2026' };
 const sections = [
   { id: 'stored', title: 'What is stored' },
   { id: 'access', title: 'What the access is for' },
@@ -28,6 +29,10 @@ const sections = [
         Faceless Manager is a private tool for scheduling and publishing a channel's own videos. Only people an
         administrator has added can sign in. It is not offered to the public, shows no advertising and uses no
         tracking or analytics scripts.
+      </p>
+      <p class="mt-4 text-body">
+        This website (facelessmgr.com) sets no cookies and uses no analytics. It is hosted by Cloudflare, which processes
+        technical data such as your IP address to deliver and protect it.
       </p>
     </header>
 

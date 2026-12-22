@@ -11,7 +11,7 @@ The app itself lives at [app.facelessmgr.com](https://app.facelessmgr.com) and i
 | Home | `/` | People who run faceless YouTube and Facebook channels: what it does (the e-mail waitlist is off for now) |
 | Features | `/features` | Every feature, marked **In use** (used for real on a live channel, with the date where recorded) or **Built** (tested against simulated platform answers) |
 | How it's built | `/how-its-built` | How the app is put together and why, in the builder's own words |
-| Privacy | `/privacy` | The app's privacy policy, same text as the app's own page; `#delete` is the data deletion section |
+| Privacy | `/privacy` | The app's privacy policy, same text as the app's own page plus a paragraph about this website; `#delete` is the data deletion section |
 
 ## Stack
 
