@@ -1,0 +1,43 @@
+# Launch plan: facelessmgr.com
+
+_Written 22 December 2026. Started the same day; decisions at the end._
+
+**Now:** PR #2 is merged. `facelessmgr.com` and `www` have no DNS address, so nothing is live there. E-mail records and `app` are in place and stay untouched.
+
+**Owner** marks a step only the owner can do. Ask the owner before every push, PR and Cloudflare or DNS change.
+
+## 1. Get the code ready (one PR)
+- Install Node 24 LTS with nvm beside the other versions, and pin it for this repo only. Astro 7 needs 22.23.4 or later; the owner's machine has 22.13.1.
+- Upgrade to Astro 7, which clears the Astro 6 security advisories. Compare all pages with today's screenshots, watching for lost spaces between words, since Astro 7 changes how HTML is compressed.
+- Add the share image, `sitemap.xml` and `robots.txt`, with tests.
+- Add the Cloudflare settings file: static files only, clean addresses, our own 404 page.
+
+## 2. Automatic checks on GitHub (same PR)
+- GitHub Actions runs the build and all Playwright tests on each PR and on `main`. Free, as the repo is public.
+- Create Linux screenshot baselines in CI; today's are macOS only. Look at them before they are committed.
+- After the first green run, protect `main`: changes only by PR, with tests passing.
+
+## 3. Cloudflare, on a test address first
+- **Owner:** in Cloudflare, create a Worker from this GitHub repo. Claude gives the exact settings. It then deploys whenever `main` changes, and no Cloudflare key is stored in GitHub.
+- Check the test address: every page, light and dark, 404 status, `/privacy#delete`, and that `/features.html` leads to `/features`.
+
+## 4. Put the domain live
+- **Owner:** look for an old redirect rule from `facelessmgr.com` to the app and remove it. It would do nothing today, but would start working once the domain has an address.
+- **Owner:** export the DNS records as a backup, then attach `facelessmgr.com` to the Worker and forward `www` to it.
+- Compare DNS before and after: `app` (grey cloud), MX, SPF, DKIM, DMARC and the Google verification record must be identical.
+- **Owner:** send a test e-mail to contact@, and check that an app notice still arrives.
+- Then switch off the test address, so search engines see one site.
+- **To undo:** detach the domain from the Worker. The app and e-mail don't depend on it.
+
+## 5. After the site answers
+- App repo, its own PR: redirect the app's `/privacy` to the site's. Never before step 4, or the policy link breaks.
+- **Owner:** update the home page and privacy addresses in Google's consent screen, and the privacy and data deletion addresses in Meta's settings.
+- **Owner:** add the site to Search Console and submit the sitemap.
+- Test in Safari and on a real phone, check the LinkedIn preview, then rescore the design.
+
+## Decisions (owner, 22 December 2026)
+1. **Hosting:** Cloudflare Workers static files, deploying from `main`.
+2. **Privacy page:** add one line about the website itself, worded after checking the live site. Cloudflare analytics stays off.
+3. **App repo:** open the PR for `feat/demo-data` before the privacy redirect in step 5.
+
+Sources: [Workers static sites and 404 pages](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/), [Upgrade to Astro 7](https://docs.astro.build/en/guides/upgrade-to/v7/)
