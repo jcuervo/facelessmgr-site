@@ -134,3 +134,51 @@ plus keyboard focus, high-contrast mode and print. Not a rescore. The owner chec
 | H6 | P3 | Section index, desktop | Text sits 10px off the page's left edge | Aligned to the edge | Done |
 | H7 | P3 | Buttons | No pressed state | Move down 1px | Done |
 | H8 | P3 | Read pages, print | The "Jump to section" bar prints | Hidden in print | Done |
+
+# Third review, 22 December 2026 (rescore after launch)
+
+Critique (design review and detector run separately, neither seeing the other) and technical audit of the live site, all six pages,
+after the polish pass. Not saved to Impeccable's storage. IDs: J. The review was read-only; fixes followed the same day, with the wording approved by the owner.
+
+- Critique: **25/36** (69%, Acceptable; Good starts at 70%). Second round: 25/36. Scores: status 3, real-world match 2, control 3,
+  consistency 3, error prevention 3, recognition 3, flexibility n/a, minimalist 3, error recovery 3, help 2.
+- Audit: **18/20** (Excellent; was 17/20). Accessibility 3, Performance 4, Theming 4, Responsive 4, Implementation integrity 3.
+- Not covered: Firefox, screen readers, slow connections. The owner checked Safari and a real phone before the polish pass.
+
+| ID | P | Where | What | Fix | Status |
+|---|---|---|---|---|---|
+| J1 | P1 | Home, Push step; Features, first row | Does not say in plain words how episodes get in; "Push" and "its owner's own production toolkit" are the builder's words, and that there is no upload form is only on How it's built | Name the step plainly and state the limit there | Done: the step is "Arrive", and says there is no upload form |
+| J2 | P2 | Home, Approve step | "Never uploaded" against the Overview screen's "Approve it to publish now" and the terms (a late approval publishes at once) | "Stays unpublished until you act"; late approval has no row in FEATURES.md, so confirm it first | Partly done; late approval handed to the app's session (22 Dec). Until it is Seen, Home says only that nothing is published until you act |
+| J3 | P2 | Home hero animation | The release goes from To approve to Published with no sign of a person | Show the approval between the states | Done: "Approved by you" between To approve and Scheduled, with a test that no chip covers the title |
+| J4 | P2 | Home, Approve screen | The text promises the description and the video; the screen shows the description collapsed and a Watch on Drive button | Retake with that section open, or reword | Done: reworded, and the screen shows the description and files |
+| J5 | P2 | Home | Nothing about the daily YouTube and Facebook figures, which are Seen and cleared for Home | One sentence | Done: one sentence under Where it publishes |
+| J6 | P2 | How it's built | Promises "what I learned" but gives facts, not decisions | Two or three short decisions with their cost; the owner supplies the reasons | Done: "What I chose, and what I learned" |
+| J7 | P2 | Home, close | Repeats the hero and its two links, with primary and secondary swapped | End on something new, one next step | Done: ends on what is proven and what is not yet; the same primary button as the hero |
+| J8 | P2 | How it's built, end | No invitation to write, for a client who is interested | "Questions? Write to contact@facelessmgr.com" | Done |
+| J9 | P3 | Features, end | Stops with no link onward | Link to How it's built | Pending |
+| J10 | P3 | Home, Approve and Publish screens | Show the Hold and Numbers buttons, which are Built only | Accept, or crop | Pending; in the hand-off to the app's session |
+| J11 | P3 | Home, Features | "Item" is never defined | "A task in Needs you", once | Pending |
+| J12 | P3 | Features notes | "Seen" is the internal label | "Tried with a real upload" and the like | Pending |
+| J13 | P3 | Features legend | Scrolls away on a long page | One-line key per section, or a clearer chip | Pending |
+| J14 | P3 | Home, 768 to 1023px | Short text beside tall screens leaves empty columns | Shorter captures, or text that sticks | Pending |
+| J15 | P3 | Home, Publish screen | Nearly the same as the Approve one | Crop to the changed row | Pending |
+| J16 | P3 | Section index | Blank until the first heading passes | Default to the first section | Done |
+| J17 | P3 | By hand chips | Blue on the site, grey in the app's screens | Align, or accept | Pending; in the hand-off to the app's session |
+| J18 | P3 | How it's built diagram | "Approved" is not a state used elsewhere | "Scheduled", or plain text | Pending |
+| J19 | P3 | 404 | The red Missed chip breaks DESIGN.md's Lamp Rule (found by both the review and the detector) | Remove it | Done: removed |
+| J20 | P3 | Privacy intro | "No analytics scripts" (the app) sits right above "Web Analytics counts visits" (the site) | Give the website part its own heading and index entry | Pending |
+| J21 | P3 | Privacy, YouTube access | Lists reading and answering comments; FEATURES.md has the comment inbox as not built | Not built (owner, 22 Dec): take the use out of the policy | Done: taken out of the policy; the app's session checks what Google was told |
+| J22 | P3 | Privacy, YouTube numbers | One very long bullet | Split it | Pending |
+| J23 | P3 | How it's built diagram | The release details' path from toolkit to app has no arrow | Draw it | Pending |
+| J24 | P3 | How it's built, free tiers | Sentence mixes a clause with nouns | Rewrite | Pending |
+| J25 | P3 | How it's built, this site | Does not link the public code | Link it | Pending |
+| J26 | P3 | Overview screen's alt text | Says two approvals; the screen shows three | Correct it | Done |
+| J27 | P3 | Overview screen on phones | Shows no approval, and the alt text describes parts that are not there | New crop, and alt text true of both | Partly done: the alt text is true of both; the crop is unchanged |
+| J28 | P3 | Hero against the screens | The screens are from two days earlier, and nothing says so | A few words in the steps' introduction | Pending |
+| J29 | P3 | Byline link; hero Sign in, phones | 19px tall (allowed: links in text) | More padding | Pending |
+| J30 | P3 | Privacy intro, desktop | Second paragraph runs about 90 characters a line (detector) | Limit its width | Done |
+| J31 | P3 | DESIGN.md | The 2.25rem small-phone heading and the policy pages' 17px text are not listed | List them | Done |
+
+Checked and fine: no WCAG A or AA violations; lowest contrast 4.71:1 light, 5.0:1 dark; no layout shift; no sideways scrolling at 320px or
+with WCAG text spacing; largest content painted in about 0.1 to 0.5 s from the owner's machine. Detector: Inter "overused" is the brand font, and 50 of its
+51 type-size notes are sizes DESIGN.md lists in its text.

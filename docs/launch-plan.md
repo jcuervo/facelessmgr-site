@@ -2,7 +2,7 @@
 
 _Written 22 December 2026. Started the same day; decisions at the end._
 
-**Now (22 December):** the site is live at https://facelessmgr.com. Left in step 5: the rescore.
+**Now (22 December):** the site is live at https://facelessmgr.com. Step 5 is done; what is left is in `docs/design-review.md`.
 
 **Owner** marks a step only the owner can do. Ask the owner before every push, PR and Cloudflare or DNS change.
 
@@ -40,7 +40,7 @@ _Done 22 December: https://facelessmgr.com passed every check, `www` and `http:/
 - **Owner:** update the home page and privacy addresses in Google's consent screen, and the privacy and data deletion addresses in Meta's settings. The terms address, `/terms`, goes in both. _Done 22 December._
 - **Owner:** add the site to Search Console and submit the sitemap. _Done 22 December._
 - **Owner:** test in Safari and on a real phone, and check the LinkedIn preview. _Done 22 December, all good._
-- Polish pass, then rescore the design. _Polish done 22 December (H1-H8 in `docs/design-review.md`); rescore to do._
+- Polish pass, then rescore the design. _Both done 22 December: critique 25/36, audit 18/20; findings J1-J31 in `docs/design-review.md`._
 
 ## Decisions (owner, 22 December 2026)
 1. **Hosting:** Cloudflare Workers static files, deploying from `main`.
