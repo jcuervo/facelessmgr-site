@@ -22,6 +22,7 @@ _Done 22 December. `main` takes changes only by PR with `test` and `audit` passi
 ## 3. Cloudflare, on a test address first
 _Done 22 December: https://facelessmgr-site.richard-gonzales.workers.dev passed every check. Still to see: a deploy by itself after a merge._
 - **Owner:** in Cloudflare, create a Worker from this GitHub repo. Claude gives the exact settings. It then deploys whenever `main` changes, and no Cloudflare key is stored in GitHub.
+- Cloudflare's GitHub app needs access to this repo (GitHub > Settings > Applications > Cloudflare Workers and Pages > Repository access). Without it the first deploy works, but merges are not deployed: that happened to PR #4.
 - Check the test address: every page, light and dark, 404 status, `/privacy#delete`, and that `/features.html` leads to `/features`.
 
 ## 4. Put the domain live
