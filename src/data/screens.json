@@ -32,11 +32,11 @@
   "episode": {
     "desktop": {
       "width": 1104,
-      "height": 303
+      "height": 417
     },
     "phone": {
       "width": 390,
-      "height": 524
+      "height": 767
     }
   },
   "published": {

@@ -4,7 +4,7 @@
 //   in the app repo: sh demo/run.sh after     then here: node scripts/capture-app-screens.mjs
 // Two things differ from what the app shows: its internal release keys (long-youtube, reel-1) and the platform's error
 // code are left out, as they mean nothing to a visitor. Nothing else on the page is changed.
-// Optional argument: the app repo's path (default ~/Desktop/FacelessManager).
+// Optional arguments: the app repo's path (default ~/Desktop/FacelessManager), then the names of the only screens to take.
 // Writes public/screens/<name>-<desktop|phone>-<light|dark>[-1x].webp and src/data/screens.json (sizes in CSS px).
 import { chromium } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
@@ -38,10 +38,11 @@ const all = {
   overview: { stage: 'before', route: '/', region: 'window', phoneMax: 800 },
   episodes: { stage: 'before', route: '/channels/lantern-atlas/episodes', region: section('In progress'), phoneMax: 760 },
   calendar: { stage: 'before', route: '/calendar?view=week', region: section(/20\d\d/), phoneMax: 740 },
-  episode: { stage: 'before', route: lighthouse, region: episodeTop },
+  episode: { stage: 'before', route: lighthouse, region: episodeTop, open: 'section#long-youtube details', // shows the text it asks you to check
+    end: (p) => p.locator('section#long-youtube').getByRole('link', { name: /\.srt$/ }) }, // and the files, not the settings below
   published: { stage: 'after', route: lighthouse, region: episodeTop },
 };
-const shots = Object.fromEntries(Object.entries(all).filter(([, s]) => s.stage === stage));
+const shots = Object.fromEntries(Object.entries(all).filter(([name, s]) => s.stage === stage && (process.argv.length < 4 || process.argv.slice(3).includes(name))));
 const devices = {
   desktop: { viewport: { width: 1360, height: 1000 } },
   phone: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
@@ -95,10 +96,11 @@ for (const [device, opts] of Object.entries(devices)) {
       globalThis.Date = DemoDate;
     }, now);
     const page = await ctx.newPage();
-    for (const [name, { route, region, phoneMax }] of Object.entries(shots)) {
+    for (const [name, { route, region, phoneMax, open, end }] of Object.entries(shots)) {
       await page.goto(base + route, { waitUntil: 'networkidle' });
       await page.addStyleTag({ content: 'nextjs-portal{display:none!important}' }); // the dev server's badge
       await page.evaluate(() => document.fonts.ready);
+      if (open) await page.locator(open).first().evaluate((d) => { d.open = true; });
       await dropInternals(page);
       let clip;
       const r = region === 'window' ? null : region(page);
@@ -111,6 +113,7 @@ for (const [device, opts] of Object.entries(devices)) {
         const a = await r.from.boundingBox(), b = await r.to.boundingBox();
         const top = a.y - 16;
         clip = { x: b.x - 16, y: top, width: b.width + 32, height: b.y + b.height - top + 6 };
+        if (end) { const e = await end(page).last().boundingBox(); clip.height = e.y + e.height - top + (device === 'phone' ? 8 : 20); }
       } else {
         const b = await r.boundingBox();
         clip = { x: b.x + 1, y: b.y + 1, width: b.width - 2, height: b.height - 2 }; // inside the card's own border: the site's frame is the border
