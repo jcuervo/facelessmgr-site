@@ -10,6 +10,13 @@ const nav = [
   { href: '/features', label: 'Features', key: 'features' },
   { href: '/how-its-built', label: "How it's built", key: 'how' },
 ];
+const footer = [
+  ...nav,
+  { href: links.signIn, label: 'Sign in' },
+  { href: links.privacy, label: 'Privacy' },
+  { href: links.terms, label: 'Terms' },
+  { href: links.source, label: 'This site on GitHub' },
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -70,18 +77,16 @@ const nav = [
             {byline.name && byline.href
               ? <>Built by <a href={byline.href} class="text-ink underline">{byline.name}</a>.</>
               : <>Built by <span class="rounded-sm border border-dashed border-line-strong px-1.5 text-ink">[name to come]</span>.</>}
-            {' '}Features as of <time datetime={asOf.iso}>{asOf.text}</time>.
+            {' '}Features as of <time class="whitespace-nowrap" datetime={asOf.iso}>{asOf.text}</time>.
           </p>
         </div>
         <nav aria-label="Footer">
           <ul class="-my-2.5 flex flex-wrap gap-x-6 text-[0.9375rem]">
-            <li><a href="/features" class="inline-block py-2.5 text-muted hover:text-ink">Features</a></li>
-            <li><a href="/how-its-built" class="inline-block py-2.5 text-muted hover:text-ink">How it's built</a></li>
-            <li><a href={links.signIn} class="inline-block py-2.5 text-muted hover:text-ink">Sign in</a></li>
-            <li><a href={links.privacy} class="inline-block py-2.5 text-muted hover:text-ink">Privacy</a></li>
-            <li><a href={links.terms} class="inline-block py-2.5 text-muted hover:text-ink">Terms</a></li>
-            <li><a href={links.source} class="inline-block py-2.5 text-muted hover:text-ink">This site on GitHub</a></li>
-            <li class="min-w-0"><a href={`mailto:${links.email}`} class="[overflow-wrap:anywhere] inline-block py-2.5 text-muted hover:text-ink">{links.email}</a></li>
+            {footer.map((n) => (
+              <li><a href={n.href} aria-current={n.href === canonical.pathname ? 'page' : undefined}
+                class="inline-block py-2.5 text-muted hover:text-ink hover:underline aria-[current]:font-semibold aria-[current]:text-ink">{n.label}</a></li>
+            ))}
+            <li class="min-w-0"><a href={`mailto:${links.email}`} class="[overflow-wrap:anywhere] inline-block py-2.5 text-muted hover:text-ink hover:underline">{links.email}</a></li>
           </ul>
         </nav>
       </div>

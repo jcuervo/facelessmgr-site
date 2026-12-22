@@ -301,3 +301,30 @@ test('no word is broken across lines', async ({ page }) => {
     }
   }
 });
+
+test('dates in the running order header and the footer stay on one line', async ({ page }) => {
+  for (const width of [360, 390, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    for (const date of [page.getByText('Wed 23 Dec', { exact: true }), page.locator('footer time')]) {
+      expect(await date.evaluate((e) => e.getClientRects().length), `at ${width}px`).toBe(1);
+    }
+  }
+});
+
+test('the running order is wide enough for its status column from 768px', async ({ page }) => {
+  for (const width of [768, 1024, 1180, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    expect((await page.locator('.rundown').boundingBox())!.width, `at ${width}px`).toBeGreaterThanOrEqual(480);
+  }
+});
+
+test('the footer marks the page you are on', async ({ page }) => {
+  for (const path of ['/features', '/how-its-built', '/privacy', '/terms']) {
+    await page.goto(path);
+    const current = page.locator('footer [aria-current="page"]');
+    await expect(current).toHaveCount(1);
+    await expect(current).toHaveAttribute('href', path);
+  }
+});

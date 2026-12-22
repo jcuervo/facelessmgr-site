@@ -118,3 +118,19 @@ Checked and fine: no layout shift; largest text painted within about 0.15 s loca
 pages and 360 KB on Home over a full scroll (uncompressed); lowest text contrast 4.71:1 light, 5.2:1 dark; no axe violations; focus never hidden by the
 phone bar; WCAG text spacing causes no loss except shortened screen titles. Detector: Inter "overused" is a false
 positive (brand font); its type-size advisories read only DESIGN.md's front matter, and the text documents the sizes.
+
+# Polish pass, 22 December 2026
+
+Impeccable `polish` over all six pages (Home, Features, How it's built, Privacy, Terms, 404) in light and dark at 320 to 1440px,
+plus keyboard focus, high-contrast mode and print. Not a rescore. The owner checked Safari, a real phone and the LinkedIn preview the same day.
+
+| ID | P | Where | What | Fix | Status |
+|---|---|---|---|---|---|
+| H1 | P2 | Home hero, 1024 to 1279px | The running order squeezed to 288px at 1024: a tall strip beside an empty area | Stack the hero until 1280px, text at most 46rem wide | Done, with a test |
+| H2 | P2 | Primary button, high-contrast mode | Loses its shape, so the secondary button looks more important | A transparent border, which that mode draws | Done |
+| H3 | P3 | Running order header on phones | The date breaks mid-way ("Wed / 23 Dec") | The date stays whole; tighter letter spacing in a narrow frame | Done, with a test |
+| H4 | P3 | Footer | The date breaks mid-way; links lack the header's hover underline and current-page mark | Same states as the header | Done, with a test |
+| H5 | P3 | Episode screens on phones and tablets | Title bar cut off ("Episode · The Lighthouse T…") | "Episode · Lantern Atlas"; the episode's title shows just below | Done |
+| H6 | P3 | Section index, desktop | Text sits 10px off the page's left edge | Aligned to the edge | Done |
+| H7 | P3 | Buttons | No pressed state | Move down 1px | Done |
+| H8 | P3 | Read pages, print | The "Jump to section" bar prints | Hidden in print | Done |
