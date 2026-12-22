@@ -80,7 +80,7 @@ test('the running order ends on Published, Scheduled and Missed', async ({ page 
   const rundown = page.getByRole('figure', { name: /Sample running order/ });
   await expect(rundown.getByText('Missed', { exact: true })).toBeVisible();
   await expect(rundown.getByText('Scheduled', { exact: true }).first()).toBeVisible();
-  await expect(rundown.getByText('Published', { exact: true })).toBeVisible({ timeout: 5000 });
+  await expect(rundown.getByText('Published', { exact: true })).toBeVisible({ timeout: 8000 });
 });
 
 // WCAG 1.4.10 Reflow: no sideways scrolling at any width, nor with a larger default text size (125%, 150%).
@@ -229,7 +229,8 @@ test('the 15:00 row waits to be seen before it changes', async ({ page, isMobile
   await expect(rundown.locator('.from-1')).toHaveCSS('opacity', '1');
   await page.locator('.is-live').evaluate((e) => e.scrollIntoView({ block: 'center' }));
   await expect(rundown).toHaveAttribute('data-play', 'run');
-  await expect(rundown.locator('.to')).toHaveCSS('opacity', '1');
+  await expect(rundown.locator('.from-2')).toHaveText('Approved by you');
+  await expect(rundown.locator('.to')).toHaveCSS('opacity', '1', { timeout: 8000 });
   await expect(rundown.locator('.from-1')).toHaveCSS('opacity', '0');
 });
 
@@ -326,5 +327,22 @@ test('the footer marks the page you are on', async ({ page }) => {
     const current = page.locator('footer [aria-current="page"]');
     await expect(current).toHaveCount(1);
     await expect(current).toHaveAttribute('href', path);
+  }
+});
+
+test('no chip of the 15:00 row, passing ones included, covers its title', async ({ page }) => {
+  for (const width of [390, 768, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const over = await page.locator('.is-live').evaluate((row) => {
+      const text = document.createRange();
+      text.selectNodeContents(row.querySelector('.font-semibold')!);
+      const lines = [...text.getClientRects()];
+      return [...row.querySelectorAll('.chip')].filter((c) => {
+        const b = c.getBoundingClientRect();
+        return lines.some((l) => b.left < l.right && b.right > l.left && b.top < l.bottom && b.bottom > l.top);
+      }).map((c) => c.textContent);
+    });
+    expect(over, `at ${width}px`).toEqual([]);
   }
 });

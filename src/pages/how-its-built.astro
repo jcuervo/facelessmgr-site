@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import SectionIndex from '../components/SectionIndex.astro';
 import Icon from '../components/Icon.astro';
+import { links } from '../data/site';
 
 const limits = [
   { text: 'YouTube can refuse a custom thumbnail (a channel not yet verified). The app turns that into an item to do by hand.', state: 'In use' },
@@ -14,6 +15,7 @@ const sections = [
   ['shape', 'The shape of it'],
   ['free', 'On free tiers'],
   ['limits', "Working with the platforms' limits"],
+  ['chosen', 'What I chose, and what I learned'],
   ['true', 'Saying only what is true'],
   ['tests', 'Tests, and this site'],
 ];
@@ -86,6 +88,16 @@ const sections = [
           </ul>
         </section>
 
+        <section aria-labelledby="chosen">
+          <h2 id="chosen" class="h3 text-[1.75rem]">What I chose, and what I learned</h2>
+          <h3 class="h3 mt-6">The calendar holds the schedule</h3>
+          <p class="mt-2">Google Calendar can already notify me on my devices, and moving a release is just moving an event. So the calendar is the source of truth: I change a time there, and the app follows. The cost: a release that is already uploaded has to be moved on the platform too, and Meta has no way to move a scheduled Reel.</p>
+          <h3 class="h3 mt-8">Passing tests were not enough</h3>
+          <p class="mt-2">All 433 tests passed while every real Reel upload would have failed: my stand-in for Facebook only knew what I had told it. Now, when a platform answers differently, I teach the stand-in first, watch the tests fail, and then fix the code.</p>
+          <h3 class="h3 mt-8">One rule beat several</h3>
+          <p class="mt-2">YouTube sets deadlines for deleting stored numbers. I first gave each case its own clock, and reviews kept finding ways they deleted too early. Now there is one rule: numbers that no run has confirmed for 14 days are deleted.</p>
+        </section>
+
         <section aria-labelledby="true">
           <h2 id="true" class="h3 text-[1.75rem]">Saying only what is true</h2>
           <p class="mt-4">Every feature is tracked as In use or Built, and the <a href="/features" class="text-accent underline">Features page</a> shows which. Figures come from YouTube's and Facebook's own numbers; anything the app works out itself is marked "calculated by Faceless Manager". The app works by keyboard, in light and dark, and never tells a state by colour alone.</p>
@@ -95,6 +107,7 @@ const sections = [
           <h2 id="tests" class="h3 text-[1.75rem]">Tests, and this site</h2>
           <p class="mt-4">The app has 849 automated tests as of 21 December 2026. This site is a separate Astro and Tailwind build on Cloudflare, checked with Playwright for links, accessibility and both colour modes.</p>
           <p class="mt-8 border-t border-line pt-6"><a href="/features" class="font-semibold text-accent underline">See every feature</a>, and which ones are in use today.</p>
+          <p class="mt-3">Questions about how it was built? Write to <a href={`mailto:${links.email}`} class="text-accent underline [overflow-wrap:anywhere]">{links.email}</a>.</p>
         </section>
       </div>
     </div>

@@ -4,7 +4,7 @@ import Rundown from '../components/Rundown.astro';
 import Screen from '../components/Screen.astro';
 import Icon from '../components/Icon.astro';
 import StepSlot from '../components/StepSlot.astro';
-import { byHand } from '../data/features';
+import { byHand, inUse, total } from '../data/features';
 import { links, waitlistHref, waitlistOpen } from '../data/site';
 ---
 <Base title="Faceless Manager: nothing goes public until you approve it"
@@ -36,8 +36,8 @@ import { links, waitlistHref, waitlistOpen } from '../data/site';
         <li class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-4 xl:grid-cols-[9rem_minmax(0,1fr)] xl:gap-12">
           <StepSlot chips={[{ cls: 'chip-muted', text: 'Received' }]} />
           <div class="screen-beside">
-            <div class="max-w-[40rem]"><h3 class="h3">Push</h3>
-              <p class="mt-3 text-body">Episodes arrive in one push from its owner's own production toolkit. Videos, thumbnails, covers and captions go to the channel's Google Drive, with each release's title and description.</p></div>
+            <div class="max-w-[40rem]"><h3 class="h3">Arrive</h3>
+              <p class="mt-3 text-body">Finished episodes arrive ready to publish: videos, thumbnails, covers and captions go to the channel's Google Drive, with each release's title and description. Today they come from its owner's own production tools; there is no upload form.</p></div>
             <Screen class="mt-8 max-w-[1072px] md:max-lg:mt-0" name="episodes" title="Episodes · Lantern Atlas"
               alt="The app's episode list for a made-up channel. Each episode shows its YouTube and Facebook releases with their dates and states: Published, Failed, Missed and To approve." />
           </div>
@@ -46,7 +46,7 @@ import { links, waitlistHref, waitlistOpen } from '../data/site';
           <StepSlot chips={[{ cls: 'chip-muted', text: 'On calendar' }]} />
           <div class="screen-beside">
             <div class="max-w-[40rem]"><h3 class="h3">Schedule</h3>
-              <p class="mt-3 text-body">Every release goes on the channel's Google Calendar. Move it there and Faceless Manager takes the new time; no later push overwrites it.</p></div>
+              <p class="mt-3 text-body">Every release goes on the channel's Google Calendar. Move it there and Faceless Manager takes the new time; nothing sent later overwrites it.</p></div>
             <Screen class="mt-8 max-w-[1072px] md:max-lg:mt-0" name="calendar" title="Calendar · all channels"
               alt="A week in the app's calendar across two made-up channels: each release at its time, marked with its channel and its state. The lighthouse release is at 15:00 on Wednesday 23 December, To approve; one Short on Monday is Missed." />
           </div>
@@ -55,12 +55,12 @@ import { links, waitlistHref, waitlistOpen } from '../data/site';
           <StepSlot chips={[{ cls: 'chip-wait', text: 'To approve' }, { cls: 'chip-ok', text: 'Scheduled' }]} />
           <div class="screen-beside">
             <div class="max-w-[40rem]"><h3 class="h3 text-[1.75rem]">Approve</h3>
-              <p class="mt-3 text-body">Ahead of each release you get an e-mail and an item to approve. The episode page shows the title, description, thumbnails, times and the video itself before you decide.</p>
-              <p class="mt-3 text-body">Change something with a new push, and it asks you again: only the version you approved is published.</p>
-              <p class="mt-6 text-ink"><span class="chip chip-miss mr-2 align-[0.1em]">Missed</span>Not approved by its time? It is reported to you and never uploaded.</p>
+              <p class="mt-3 text-body">Ahead of each release you get an e-mail and an item to approve. The episode page shows the title, description, thumbnails and times, with a link to watch the video, before you decide.</p>
+              <p class="mt-3 text-body">Send a changed version, and it asks you again: only the version you approved is published.</p>
+              <p class="mt-6 text-ink"><span class="chip chip-miss mr-2 align-[0.1em]">Missed</span>Not approved by its time? It is reported to you, and nothing is published until you act.</p>
             </div>
             <Screen class="mt-8 max-w-[1072px] md:max-lg:mt-0" name="episode" title="Episode · Lantern Atlas"
-              alt="An episode page in the app, from a made-up channel: the YouTube long-form release with its thumbnail, title and time, Wed 23 Dec, 15:00, marked To approve, with Approve, Hold and Watch on Drive buttons." />
+              alt="An episode page in the app, from a made-up channel: the YouTube long-form release with its thumbnail, title and time, Wed 23 Dec, 15:00, marked To approve, with Approve, Hold and Watch on Drive buttons, and below them its description and files." />
           </div>
         </li>
         <li class="grid grid-cols-[minmax(0,1fr)] items-start gap-x-8 gap-y-4 xl:grid-cols-[9rem_minmax(0,1fr)] xl:gap-12">
@@ -87,7 +87,7 @@ import { links, waitlistHref, waitlistOpen } from '../data/site';
       </div>
     </div>
     <Screen class="mt-12 md:max-lg:mt-0" name="overview" title="Faceless Manager · Overview"
-      alt="The app's Overview for an account with two made-up channels. The menu lists Overview, Calendar, the two channels with their counts, Operations and Settings. Needs you comes first: a failed upload, a missed release, two approvals and two steps to do by hand, each with Review, Done or Dismiss. Below, a card per channel shows what is to approve, to post by hand, missed or failed, its next release and its connections." />
+      alt="The app's Overview for an account with two made-up channels. Needs you comes first, starting with a failed upload and a missed release, each with buttons to review it or clear it. On a wide screen it goes on with three approvals and two steps to do by hand, beside the menu and above a card for each channel." />
   </section>
 
   <!-- Where it publishes -->
@@ -108,6 +108,7 @@ import { links, waitlistHref, waitlistOpen } from '../data/site';
         </div>
       </div>
       <p class="mt-8 text-[1.0625rem] text-body">Several channels in one account, each with its own Calendar, Drive, YouTube and Facebook connections.</p>
+      <p class="mt-4 text-[1.0625rem] text-body">Once a video is out, its YouTube and Facebook figures are collected every day: views, watch time, likes, comments and shares.</p>
     </div>
   </section>
 
@@ -130,14 +131,14 @@ import { links, waitlistHref, waitlistOpen } from '../data/site';
     </ul>
   </section>
 
-  <!-- The close while the waitlist is off: the rule once more, and where to go next -->
+  <!-- The close while the waitlist is off: what is proven and what is not yet, and where to go next -->
   {!waitlistOpen && <section aria-labelledby="close" class="mx-auto max-w-[1328px] px-5 sm:px-10">
     <div class="rounded-lg border-2 border-accent bg-accent-soft px-6 py-12 sm:px-12 lg:py-16">
-      <h2 id="close" class="h2 max-w-[20ch]">Nothing goes public without a person's approval</h2>
-      <p class="mt-5 max-w-[40rem] text-[1.0625rem] text-body">An unapproved release is reported as missed at its time. It is never published anyway.</p>
+      <h2 id="close" class="h2 max-w-[20ch]">See what is proven, and what isn't yet</h2>
+      <p class="mt-5 max-w-[40rem] text-[1.0625rem] text-body">{inUse} of its {total} features have been used for real on a live channel. The other {total - inUse} are built and tested, and marked that way.</p>
       <div class="mt-8 flex flex-wrap gap-3.5">
-        <a class="btn btn-primary" href="/how-its-built">Read how it's built</a>
-        <a class="btn btn-secondary" href="/features">See every feature</a>
+        <a class="btn btn-primary" href="/features">See every feature</a>
+        <a class="btn btn-secondary" href="/how-its-built">Read how it's built</a>
       </div>
     </div>
   </section>}
