@@ -42,7 +42,7 @@ _Done 22 December: https://facelessmgr-site.richard-gonzales.workers.dev passed 
 
 ## Decisions (owner, 22 December 2026)
 1. **Hosting:** Cloudflare Workers static files, deploying from `main`.
-2. **Privacy page:** add one line about the website itself, worded after checking the live site (done, 22 December). Cloudflare analytics stays off.
+2. **Privacy page:** add one line about the website itself, worded after checking the live site (done, 22 December). Changed the same day: Cloudflare Web Analytics and Bot Fight Mode stay on, and the page says so. Cloudflare adds both only on the real domain, not on the test address.
 3. **App repo:** open the PR for `feat/demo-data` before the privacy redirect in step 5.
 
 Sources: [Workers static sites and 404 pages](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/), [Upgrade to Astro 7](https://docs.astro.build/en/guides/upgrade-to/v7/)

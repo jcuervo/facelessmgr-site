@@ -173,12 +173,15 @@ for (const p of [
 }
 
 // Meta's data deletion URL points at this heading: the id must stay.
-test('the site sets no cookies and loads nothing from elsewhere, as the privacy page says', async ({ page, context, baseURL }) => {
+/** The pages themselves use no outside service and no cookie. On the live domain Cloudflare adds the two the privacy page names. */
+test('nothing beyond what the privacy page names: outside services and cookies', async ({ page, context, baseURL }) => {
   const elsewhere: string[] = [];
   page.on('request', (r) => { if (/^http/.test(r.url()) && new URL(r.url()).origin !== new URL(baseURL!).origin) elsewhere.push(r.url()); });
   for (const p of pages) { await page.goto(p.path); await loadImages(page); }
-  expect(elsewhere).toEqual([]);
-  expect(await context.cookies()).toEqual([]);
+  expect(elsewhere.filter((u) => !u.startsWith('https://static.cloudflareinsights.com/beacon.min.js'))).toEqual([]);
+  expect((await context.cookies()).map((c) => c.name).filter((n) => n !== 'cf_clearance')).toEqual([]);
+  await page.goto('/privacy');
+  await expect(page.getByText('Cloudflare Web Analytics counts visits')).toContainText('cf_clearance');
 });
 
 test('privacy page keeps its #delete section', async ({ page }) => {
