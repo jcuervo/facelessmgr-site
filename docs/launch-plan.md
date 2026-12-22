@@ -20,12 +20,13 @@ _Done 22 December. `main` takes changes only by PR with `test` and `audit` passi
 - After the first green run, protect `main`: changes only by PR, with tests passing.
 
 ## 3. Cloudflare, on a test address first
-_Done 22 December: https://facelessmgr-site.richard-gonzales.workers.dev passed every check. Still to see: a deploy by itself after a merge._
+_Done 22 December: https://facelessmgr-site.richard-gonzales.workers.dev passed every check. Merges to `main` deploy by themselves._
 - **Owner:** in Cloudflare, create a Worker from this GitHub repo. Claude gives the exact settings. It then deploys whenever `main` changes, and no Cloudflare key is stored in GitHub.
 - Cloudflare's GitHub app needs access to this repo (GitHub > Settings > Applications > Cloudflare Workers and Pages > Repository access). Without it the first deploy works, but merges are not deployed: that happened to PR #4.
 - Check the test address: every page, light and dark, 404 status, `/privacy#delete`, and that `/features.html` leads to `/features`.
 
 ## 4. Put the domain live
+_Done 22 December: https://facelessmgr.com passed every check, `www` and `http://` forward to it, the other DNS records are unchanged and the owner's test e-mail arrived._
 - **Owner:** look for an old redirect rule from `facelessmgr.com` to the app and remove it. It would do nothing today, but would start working once the domain has an address.
 - **Owner:** export the DNS records as a backup, then attach `facelessmgr.com` to the Worker and forward `www` to it.
 - Compare DNS before and after: `app` (grey cloud), MX, SPF, DKIM, DMARC and the Google verification record must be identical.
