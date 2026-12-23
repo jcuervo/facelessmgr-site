@@ -207,6 +207,20 @@ test('every page names its own address as canonical', async ({ page }) => {
   }
 });
 
+test('titles say what each page is about, and Home names the site for search engines', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle('Faceless Manager: YouTube and Facebook publishing you approve');
+  const markup = page.locator('script[type="application/ld+json"]');
+  expect(JSON.parse((await markup.textContent())!)).toEqual({
+    '@context': 'https://schema.org', '@type': 'WebSite', name: 'Faceless Manager', url: 'https://facelessmgr.com/', inLanguage: 'en',
+  });
+  await page.goto('/features');
+  await expect(page).toHaveTitle('YouTube and Facebook publishing features · Faceless Manager');
+  await expect(markup).toHaveCount(0);
+  await page.goto('/how-its-built');
+  await expect(page).toHaveTitle('How I built an approval-first publishing app · Faceless Manager');
+});
+
 test('an unknown address gets our own not-found page', async ({ page }) => {
   const res = await page.goto('/no-such-page');
   expect(res?.status()).toBe(404);
