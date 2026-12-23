@@ -65,7 +65,7 @@ const chip: Record<Status, string> = { published: 'chip chip-on', scheduled: 'ch
   /* All of a row's chips share one cell, so the row keeps room for the widest and the title never runs under it. */
   .rundown .status > * { grid-area: 1 / 1; }
   .rundown .from { opacity: 0; }
-  @container (width < 15rem) { .rundown .from { white-space: normal; } } /* large text on a phone */
+  @container (width < 18rem) { .rundown .from { white-space: normal; } } /* large text on a phone */
   .rundown .is-live { background: var(--c-accent-soft); }
   @media (prefers-reduced-motion: no-preference) {
     .rundown[data-play="wait"] .from-1 { opacity: 1; }

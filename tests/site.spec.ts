@@ -116,6 +116,31 @@ test('running order chips are not clipped', async ({ page, isMobile }) => {
   }
 });
 
+// With larger default text on a phone, every chip stays inside the frame, the passing "Approved by you" too.
+test('running order chips are not clipped on phones with larger text', async ({ playwright, baseURL }, info) => {
+  test.skip(info.project.name !== 'phone-light', 'one run is enough');
+  for (const size of [16, 18, 20, 22, 24]) {
+    const browser = await playwright.chromium.launch({ args: [`--blink-settings=defaultFontSize=${size}`] });
+    try {
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      for (const width of [320, 360, 390, 412]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(`${baseURL}/`);
+        const clipped = await page.evaluate(async () => {
+          await document.fonts.ready;
+          const frame = document.querySelector('.rundown')!.getBoundingClientRect();
+          return [...document.querySelectorAll('.rundown .status .chip')]
+            .filter((c) => { const r = c.getBoundingClientRect(); return r.width > 0 && (r.right > frame.right + 0.5 || r.left < frame.left - 0.5); })
+            .map((c) => c.textContent!.trim());
+        });
+        expect(clipped, `${size}px text at ${width}px`).toEqual([]);
+      }
+    } finally {
+      await browser.close();
+    }
+  }
+});
+
 test('app screens load, in the variant for this device and scheme, with alt text', async ({ page, isMobile }) => {
   await page.goto('/');
   await loadImages(page);

@@ -167,7 +167,7 @@ after the polish pass. Not saved to Impeccable's storage. IDs: J. The review was
 | J18 | P3 | How it's built diagram | "Approved" is not a state used elsewhere | "Scheduled", or plain text | Pending |
 | J19 | P3 | 404 | The red Missed chip breaks DESIGN.md's Lamp Rule (found by both the review and the detector) | Remove it | Done: removed |
 | J20 | P3 | Privacy intro | "No analytics scripts" (the app) sits right above "Web Analytics counts visits" (the site) | Give the website part its own heading and index entry | Pending |
-| J21 | P3 | Privacy, YouTube access | Lists reading and answering comments; FEATURES.md has the comment inbox as not built | Not built (owner, 22 Dec): take the use out of the policy | Done: taken out of the policy; the app's session checks what Google was told |
+| J21 | P3 | Privacy, YouTube access | Lists reading and answering comments; FEATURES.md has the comment inbox as not built | Not built (owner, 22 Dec): take the use out of the policy | Done: taken out of the policy |
 | J22 | P3 | Privacy, YouTube numbers | One very long bullet | Split it | Pending |
 | J23 | P3 | How it's built diagram | The release details' path from toolkit to app has no arrow | Draw it | Pending |
 | J24 | P3 | How it's built, free tiers | Sentence mixes a clause with nouns | Rewrite | Pending |
