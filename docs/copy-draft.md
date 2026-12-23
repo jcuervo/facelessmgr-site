@@ -95,10 +95,12 @@ No "Not built" section (owner, 2026-12-21).
 ### Why the gate is the product
 I make faceless video episodes, and I wanted their publishing to run on a schedule without anything going public that I had not seen. So approval is not a setting you can turn off. If I have not approved a release by its time, nothing is uploaded: Faceless Manager tells me it was missed and leaves it.
 
+Before its release time a video stays private: first in my Google Drive, then, once I have approved it, on YouTube. YouTube makes it public when the time comes.
+
 ### The shape of it
 _Diagram:_ production toolkit → Google Drive → Faceless Manager (Next.js on Google Cloud Run, Neon Postgres) → YouTube and Facebook. Google Calendar holds the schedule; Cloud Scheduler runs an hourly check; Cloud Tasks runs each upload.
 
-Episodes come from my own toolkit, which pushes the files to Drive and the release details to the app. The app never takes uploads in the browser.
+Episodes come from my own toolkit, which pushes the files to Drive and the release details to the app. The app never takes video uploads in the browser.
 
 ### On free tiers
 It runs inside free tiers: Cloud Run scales to zero, Neon's free Postgres, Cloud Scheduler and Cloud Tasks. Live at app.facelessmgr.com since 14 December 2026.
@@ -110,7 +112,7 @@ It runs inside free tiers: Cloud Run scales to zero, Neon's free Postgres, Cloud
 - YouTube publishes a scheduled video without telling anyone, so an hourly check asks, then raises the steps left to do by hand. [Built]
 
 ### Saying only what is true
-Every feature is tracked as In use or Built, and the Features page shows which. Figures come from YouTube's and Facebook's own numbers; anything the app works out itself is marked "calculated by Faceless Manager". The app works by keyboard, in light and dark, and never tells a state by colour alone. _(The app's WCAG 2.2 AA target is still marked "proposed, not confirmed" in its PRODUCT.md, so the site does not claim it.)_
+Every feature is tracked as In use or Built, and the Features page shows which. Figures come from YouTube's and Facebook's own numbers; anything the app works out itself is marked "calculated by Faceless Manager" (Built, not yet In use). The app works by keyboard, in light and dark, and never tells a state by colour alone. _(The app's WCAG 2.2 AA target is still marked "proposed, not confirmed" in its PRODUCT.md, so the site does not claim it.)_
 
 ### Tests, and this site
 The app has 849 automated tests as of 21 December 2026. This site is a separate Astro and Tailwind build on Cloudflare, checked with Playwright for links, accessibility and both colour modes.
