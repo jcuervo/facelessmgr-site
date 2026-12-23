@@ -1,3 +1,8 @@
 # Accept a package version only 5 days after it was published (in minutes): a hijacked release is usually found and
 # removed within days. For an urgent security fix, name it under minimumReleaseAgeExclude, and take it out after.
 minimumReleaseAge: 7200
+
+# Two high advisories in domutils up to 4.0.2 (GHSA-42h4-gpjh-8xhf, GHSA-67qx-9g9r-35qr), which css-select 6 asks for.
+# Build-time only: astro > svgo > css-select. Take this out once svgo uses a css-select that accepts domutils 4.1 or later.
+overrides:
+  css-select>domutils: 4.1.2

@@ -212,12 +212,12 @@ A cool slate studio with one teal tally light and two warning lamps; every hue e
 **Body Font:** Inter (400 to 700), self-hosted, the app's own face, for text, buttons, navigation, labels and chips.
 
 ### Hierarchy
-- **Display** (Schibsted 900, clamp 2.75rem to 4.625rem on Home, clamp 2.5rem to 4rem on Read pages, line-height 0.98, -0.025em): one h1 per page, balanced wrap.
+- **Display** (Schibsted 900, clamp 2.75rem to 4.625rem on Home, clamp 2.5rem to 4rem on Read pages, 2.25rem below 320px so words stay whole at large text sizes, line-height 0.98, -0.025em): one h1 per page, balanced wrap.
 - **Headline** (Schibsted 900, clamp 2rem to 3.25rem, 1.02, -0.02em): section h2 on Home and the waitlist close.
 - **Title** (Schibsted 800, 1.375rem, 1.15, -0.01em; 1.625rem to 1.75rem where it heads a Read-page section or the Approve step): h3.
 - **Timecode** (Schibsted 700, 1.375rem to 1.5rem, tabular figures): rundown and step-slot times.
 - **Lede** (Inter 400, 1.125rem to 1.1875rem, 1.6, body colour): the paragraph under a display heading.
-- **Body** (Inter 400, 1rem, 1.6; 1.0625rem at 1.7 on How it's built, held to 64ch): running text, pretty wrap.
+- **Body** (Inter 400, 1rem, 1.6; 1.0625rem at 1.7 on How it's built and the policy pages, held to 64ch): running text, pretty wrap.
 - **Small** (Inter 400 to 600, 0.9375rem): notes, captions, section indexes, header and footer links, the diagram.
 - **Fine** (Inter 400, 0.875rem): a rundown row's channel line and the dates beside In use chips.
 - **Label** (Inter 700, 0.8125rem, +0.08em, uppercase): status chips and the rundown header line (+0.12em).
@@ -246,7 +246,7 @@ Small, even radii: 4px for chips and calendar events; 6px for buttons and nav li
 
 ### Buttons
 Plain and tall, Inter Semibold 1.0625rem, 52px minimum height, 24px side padding, 6px radius, 8px gap to an optional trailing arrow icon.
-- **Primary:** tally teal fill, on-accent text; hover deepens. One per group: in the hero, See every feature while the waitlist is off, Join the waitlist when it is on; in Home's close, Read how it's built.
+- **Primary:** tally teal fill, on-accent text; hover deepens. One per group: in the hero, See every feature while the waitlist is off, Join the waitlist when it is on; in Home's close, See every feature again.
 - **Secondary:** transparent with a 1px line-strong border and ink text; hover turns the border ink and fills with surface.
 - **Pressed:** the button moves down 1px. Both carry a 1px border (transparent on the primary), so the primary keeps its shape in high-contrast mode.
 - **Focus:** a 3px teal outline offset 3px (global). Transitions run 0.2s on the expo-out curve.
@@ -255,7 +255,7 @@ Plain and tall, Inter Semibold 1.0625rem, 52px minimum height, 24px side padding
 The signature of the world. Inline-flex, Inter Bold 0.8125rem uppercase at +0.08em, 6.4px by 10.4px padding, 4px radius, a 1px border in currentColor, never wrapping. Words for a release's state are the app's own: To approve, Scheduled, Published, Missed. Variants: Published (solid teal, on-accent text), Scheduled / In use (teal outline), To approve (amber on amber-soft), Missed / Connection (red on red-soft), By hand (blue on blue-soft), Received / On calendar / Built (muted outline).
 
 ### Running order (signature)
-A frame with a header line (tally dot, "Running order · day" label, Sample tag) over an ordered list of rows: timecode column (4.25rem, 5.5rem when the rundown is 30rem wide or more), title over muted "Channel · Platform", status chip right-aligned at that width and under the title below it. The rows lay out by the rundown's own width (container query), not the window's. It shows the app demo's day, Wednesday 23 December, just after 15:00, so it matches the screens further down. The live 15:00 row sits on the on-air wash. It plays once, when the 15:00 row comes into view: the 15:00 row goes To approve, Scheduled, Published, each chip leaving before the next arrives, and its wash fades in on Published; every other row stays as it is; the tally dot blinks four times. Under reduced motion the final state shows at once. Phones show three of the five rows (Missed, the live row and a scheduled one).
+A frame with a header line (tally dot, "Running order · day" label, Sample tag) over an ordered list of rows: timecode column (4.25rem, 5.5rem when the rundown is 30rem wide or more), title over muted "Channel · Platform", status chip right-aligned at that width and under the title below it. The rows lay out by the rundown's own width (container query), not the window's. It shows the app demo's day, Wednesday 23 December, just after 15:00, so it matches the screens further down. The live 15:00 row sits on the on-air wash. It plays once, when the 15:00 row comes into view: the 15:00 row goes To approve, Approved by you, Scheduled, Published, so a person is seen to act, each chip leaving before the next arrives, and its wash fades in on Published; every other row stays as it is; the tally dot blinks four times. Under reduced motion the final state shows at once. Phones show three of the five rows (Missed, the live row and a scheduled one).
 
 ### Step slot
 The rundown slot carried through the steps: a 2px line-strong top rule (a 1px top and bottom rule on phones), the 15:00 timecode, and the chips the release passes through, joined by the muted SVG arrow (turned downward on desktop, where the chips stack). The visual slot is hidden from assistive tech and replaced by one spoken sentence ("The 15:00 release: to approve, then scheduled.").
@@ -273,10 +273,10 @@ A header row bounded below by a rule: the logo on a 40px disc with the wordmark 
 On How it's built: toolkit, Drive and the app in a row with Calendar (dashed) leading in from the other side, then the approval gate across the full width (2px teal border, on-air wash), forking into an Approved and a Missed outcome, each with its chip. On phones Drive and Calendar sit side by side above the app. Arrows are hidden from assistive tech; the list order and the chips carry the meaning.
 
 ### Home's close
-A frame-radius panel with the 2px teal border and on-air wash of the gate, stating the rule again with two buttons (How it's built, Features). Shown while the waitlist is off.
+A frame-radius panel with the 2px teal border and on-air wash of the gate, saying how many features are in use and how many are only built (counted from `src/data/features.ts`), with two buttons (Features, How it's built). Shown while the waitlist is off.
 
 ### Section index
-On the Read pages (`SectionIndex.astro`). From 1024px, a sticky list beside the text; below, a 48px canvas bar with 1px rules that sticks to the top, reads "Jump to section" with the current section in muted at the right, and opens a surface panel over the page. The section being read is Semibold ink with `aria-current`, on surface in the desktop list.
+On the Read pages (`SectionIndex.astro`). From 1024px, a sticky list beside the text; below, a 48px canvas bar with 1px rules that sticks to the top, reads "Jump to section" with the current section (the first one at the top of the page) in muted at the right, and opens a surface panel over the page. The section being read is Semibold ink with `aria-current`, on surface in the desktop list.
 
 ## Do's and Don'ts
 

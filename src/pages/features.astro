@@ -1,13 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import SectionIndex from '../components/SectionIndex.astro';
-import { sections, byHand } from '../data/features';
+import { sections, byHand, inUse, total } from '../data/features';
 import { asOf, waitlistHref, waitlistOpen } from '../data/site';
-const rows = sections.flatMap((s) => s.rows);
-const total = rows.length;
-const inUse = rows.filter((r) => r.state.kind === 'in-use').length;
 ---
-<Base title="Features · Faceless Manager"
+<Base title="YouTube and Facebook publishing features · Faceless Manager"
   description="Everything Faceless Manager does today, each feature marked In use (used for real on a live channel) or Built (tested against simulated platform answers)."
   current="features">
   <div class="mx-auto max-w-[1328px] px-5 pt-12 sm:px-10 lg:pt-16">

@@ -2,23 +2,23 @@
 /**
  * The sample running order: the app's demo day, Wednesday 23 December, just after 15:00, in the app's own words for
  * a release's state. Its markup holds the final state; the CSS plays the 15:00 row once through its states
- * (To approve → Scheduled → Published), one chip leaving before the next arrives. Under reduced motion the final
+ * (To approve → Approved by you → Scheduled → Published), one chip leaving before the next arrives. Under reduced motion the final
  * state shows at once. The script holds the row at To approve until it is in view, so phones see it change too; without
  * scripts the final state shows. Data is made up, and
  * matches the app's demo (the screens further down the page).
  * Rows lay out by the running order's own width (container query), not the window's.
  */
-type Status = 'published' | 'scheduled' | 'wait' | 'missed';
-interface Row { time: string; title: string; where: string; status: Status; from?: [Status, Status]; live?: boolean }
+type Status = 'published' | 'scheduled' | 'wait' | 'approved' | 'missed';
+interface Row { time: string; title: string; where: string; status: Status; from?: [Status, Status, Status]; live?: boolean }
 const rows: Row[] = [
   { time: '09:00', title: 'Why the Bridge Sang', where: 'Lantern Atlas · YouTube Short', status: 'missed' },
-  { time: '15:00', title: 'The Lighthouse That Moved Inland', where: 'Lantern Atlas · YouTube', status: 'published', from: ['wait', 'scheduled'], live: true },
+  { time: '15:00', title: 'The Lighthouse That Moved Inland', where: 'Lantern Atlas · YouTube', status: 'published', from: ['wait', 'approved', 'scheduled'], live: true },
   { time: '16:30', title: 'The Lighthouse That Moved Inland', where: 'Lantern Atlas · Facebook Reel', status: 'scheduled' },
   { time: '18:00', title: 'Salt Roads of the North', where: 'Tidewater Stories · YouTube', status: 'scheduled' },
   { time: '21:00', title: 'Salt Roads of the North', where: 'Tidewater Stories · Facebook Reel', status: 'scheduled' },
 ];
-const label: Record<Status, string> = { published: 'Published', scheduled: 'Scheduled', wait: 'To approve', missed: 'Missed' };
-const chip: Record<Status, string> = { published: 'chip chip-on', scheduled: 'chip chip-ok', wait: 'chip chip-wait', missed: 'chip chip-miss' };
+const label: Record<Status, string> = { published: 'Published', scheduled: 'Scheduled', wait: 'To approve', approved: 'Approved by you', missed: 'Missed' };
+const chip: Record<Status, string> = { published: 'chip chip-on', scheduled: 'chip chip-ok', wait: 'chip chip-wait', approved: 'chip chip-ok', missed: 'chip chip-miss' };
 ---
 <figure class="rundown frame @container" aria-labelledby="rundown-cap">
   <div class="flex flex-wrap items-center justify-between gap-x-4 border-b border-line px-4 py-3.5 sm:px-6">
@@ -36,8 +36,8 @@ const chip: Record<Status, string> = { published: 'chip chip-on', scheduled: 'ch
           <span class="block font-semibold leading-snug text-ink">{r.title}</span>
           <span class="block text-sm text-muted">{r.where}</span>
         </span>
-        <span class="status relative col-start-2 justify-self-start @max-[15rem]:col-start-1 @[30rem]:col-start-3 @[30rem]:justify-self-end">
-          {r.from?.map((f, n) => <span class:list={[chip[f], `from from-${n + 1} absolute right-0 top-0`]} aria-hidden="true">{label[f]}</span>)}
+        <span class="status grid justify-items-start col-start-2 justify-self-start @max-[15rem]:col-start-1 @[30rem]:col-start-3 @[30rem]:justify-self-end @[30rem]:justify-items-end">
+          {r.from?.map((f, n) => <span class:list={[chip[f], `from from-${n + 1}`]} aria-hidden="true">{label[f]}</span>)}
           <span class:list={[chip[r.status], r.from && 'to']}>{label[r.status]}</span>
         </span>
       </li>
@@ -62,17 +62,20 @@ const chip: Record<Status, string> = { published: 'chip chip-on', scheduled: 'ch
 </script>
 
 <style>
+  /* All of a row's chips share one cell, so the row keeps room for the widest and the title never runs under it. */
+  .rundown .status > * { grid-area: 1 / 1; }
   .rundown .from { opacity: 0; }
+  @container (width < 18rem) { .rundown .from { white-space: normal; } } /* large text on a phone */
   .rundown .is-live { background: var(--c-accent-soft); }
-  @container (width < 30rem) { .rundown .from { left: 0; right: auto; } }
   @media (prefers-reduced-motion: no-preference) {
     .rundown[data-play="wait"] .from-1 { opacity: 1; }
     .rundown[data-play="wait"] .to { opacity: 0; }
     .rundown[data-play="wait"] .is-live { background: transparent; }
     .rundown[data-play="run"] .from-1 { animation: out .2s ease-in 1.2s backwards; }
-    .rundown[data-play="run"] .from-2 { animation: pass 1.6s linear 1.4s; }
-    .rundown[data-play="run"] .to { animation: in .35s var(--ease-out-expo) 3s backwards; }
-    .rundown[data-play="run"] .is-live { animation: live .6s var(--ease-out-expo) 3s backwards; }
+    .rundown[data-play="run"] .from-2 { animation: pass 1.5s linear 1.4s; }
+    .rundown[data-play="run"] .from-3 { animation: pass 1.3s linear 2.9s; }
+    .rundown[data-play="run"] .to { animation: in .35s var(--ease-out-expo) 4.2s backwards; }
+    .rundown[data-play="run"] .is-live { animation: live .6s var(--ease-out-expo) 4.2s backwards; }
     .rundown[data-play="run"] .tally { animation: tally 1.2s ease-in-out 4 alternate; }
   }
   @keyframes out { from { opacity: 1; } to { opacity: 0; transform: translateY(-4px); } }

@@ -80,7 +80,7 @@ test('the running order ends on Published, Scheduled and Missed', async ({ page 
   const rundown = page.getByRole('figure', { name: /Sample running order/ });
   await expect(rundown.getByText('Missed', { exact: true })).toBeVisible();
   await expect(rundown.getByText('Scheduled', { exact: true }).first()).toBeVisible();
-  await expect(rundown.getByText('Published', { exact: true })).toBeVisible({ timeout: 5000 });
+  await expect(rundown.getByText('Published', { exact: true })).toBeVisible({ timeout: 8000 });
 });
 
 // WCAG 1.4.10 Reflow: no sideways scrolling at any width, nor with a larger default text size (125%, 150%).
@@ -113,6 +113,31 @@ test('running order chips are not clipped', async ({ page, isMobile }) => {
         .filter((c) => { const r = c.getBoundingClientRect(); return r.right > frame.right + 0.5 || r.left < frame.left - 0.5; }).length;
     });
     expect(clipped, `at ${width}px`).toBe(0);
+  }
+});
+
+// With larger default text on a phone, every chip stays inside the frame, the passing "Approved by you" too.
+test('running order chips are not clipped on phones with larger text', async ({ playwright, baseURL }, info) => {
+  test.skip(info.project.name !== 'phone-light', 'one run is enough');
+  for (const size of [16, 18, 20, 22, 24]) {
+    const browser = await playwright.chromium.launch({ args: [`--blink-settings=defaultFontSize=${size}`] });
+    try {
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+      for (const width of [320, 360, 390, 412]) {
+        await page.setViewportSize({ width, height: 844 });
+        await page.goto(`${baseURL}/`);
+        const clipped = await page.evaluate(async () => {
+          await document.fonts.ready;
+          const frame = document.querySelector('.rundown')!.getBoundingClientRect();
+          return [...document.querySelectorAll('.rundown .status .chip')]
+            .filter((c) => { const r = c.getBoundingClientRect(); return r.width > 0 && (r.right > frame.right + 0.5 || r.left < frame.left - 0.5); })
+            .map((c) => c.textContent!.trim());
+        });
+        expect(clipped, `${size}px text at ${width}px`).toEqual([]);
+      }
+    } finally {
+      await browser.close();
+    }
   }
 });
 
@@ -207,6 +232,20 @@ test('every page names its own address as canonical', async ({ page }) => {
   }
 });
 
+test('titles say what each page is about, and Home names the site for search engines', async ({ page }) => {
+  await page.goto('/');
+  await expect(page).toHaveTitle('Faceless Manager: YouTube and Facebook publishing you approve');
+  const markup = page.locator('script[type="application/ld+json"]');
+  expect(JSON.parse((await markup.textContent())!)).toEqual({
+    '@context': 'https://schema.org', '@type': 'WebSite', name: 'Faceless Manager', url: 'https://facelessmgr.com/', inLanguage: 'en',
+  });
+  await page.goto('/features');
+  await expect(page).toHaveTitle('YouTube and Facebook publishing features · Faceless Manager');
+  await expect(markup).toHaveCount(0);
+  await page.goto('/how-its-built');
+  await expect(page).toHaveTitle('How I built an approval-first publishing app · Faceless Manager');
+});
+
 test('an unknown address gets our own not-found page', async ({ page }) => {
   const res = await page.goto('/no-such-page');
   expect(res?.status()).toBe(404);
@@ -229,7 +268,8 @@ test('the 15:00 row waits to be seen before it changes', async ({ page, isMobile
   await expect(rundown.locator('.from-1')).toHaveCSS('opacity', '1');
   await page.locator('.is-live').evaluate((e) => e.scrollIntoView({ block: 'center' }));
   await expect(rundown).toHaveAttribute('data-play', 'run');
-  await expect(rundown.locator('.to')).toHaveCSS('opacity', '1');
+  await expect(rundown.locator('.from-2')).toHaveText('Approved by you');
+  await expect(rundown.locator('.to')).toHaveCSS('opacity', '1', { timeout: 8000 });
   await expect(rundown.locator('.from-1')).toHaveCSS('opacity', '0');
 });
 
@@ -326,5 +366,22 @@ test('the footer marks the page you are on', async ({ page }) => {
     const current = page.locator('footer [aria-current="page"]');
     await expect(current).toHaveCount(1);
     await expect(current).toHaveAttribute('href', path);
+  }
+});
+
+test('no chip of the 15:00 row, passing ones included, covers its title', async ({ page }) => {
+  for (const width of [390, 768, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    const over = await page.locator('.is-live').evaluate((row) => {
+      const text = document.createRange();
+      text.selectNodeContents(row.querySelector('.font-semibold')!);
+      const lines = [...text.getClientRects()];
+      return [...row.querySelectorAll('.chip')].filter((c) => {
+        const b = c.getBoundingClientRect();
+        return lines.some((l) => b.left < l.right && b.right > l.left && b.top < l.bottom && b.bottom > l.top);
+      }).map((c) => c.textContent);
+    });
+    expect(over, `at ${width}px`).toEqual([]);
   }
 });

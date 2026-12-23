@@ -43,7 +43,7 @@ const link = 'block rounded-md px-2.5 text-[0.9375rem] text-muted no-underline h
       // The section being read: the last heading at or above where a jump lands (a small margin added),
       // so a short section isn't passed over for the next one.
       const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 24;
-      let now = heads.findLast((h) => h.getBoundingClientRect().top <= line);
+      let now = heads.findLast((h) => h.getBoundingClientRect().top <= line) ?? heads[0];
       // At the end of the page the last sections can't reach the top: take the one asked for if it shows, else the last.
       if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
         const asked = heads.find((h) => `#${h.id}` === location.hash);
